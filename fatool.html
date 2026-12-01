@@ -84,6 +84,8 @@ input[type=search]{width:100%;font:16px/1.3 inherit;padding:9px 10px;border:1px 
 h3.cmph{margin-top:20px}.out{color:var(--bad);text-decoration:line-through}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.ctl{position:static;order:2}.res{order:1}.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){th,td{padding:6px 4px;font-size:13px}.tr,.axis{grid-template-columns:40px minmax(0,1fr) 78px;gap:8px}}
+.cmpn{margin:4px 0 0;font-size:13px;line-height:1.55;color:var(--muted,#5b6170)}
+.cmpn b{color:var(--ink,inherit)}
 </style>
 </head>
 <body>
@@ -113,6 +115,7 @@ h3.cmph{margin-top:20px}.out{color:var(--bad);text-decoration:line-through}
         <div class="tracks" id="tracks"></div>
         <div class="scroll"><table><thead><tr><th>類別</th><th>加入前</th><th>加入後</th><th>變化</th><th>名次</th></tr></thead><tbody id="tb"></tbody></table></div>
         <h3 class="cmph" id="cmph"></h3>
+        <p class="cmpn" id="cmpn" hidden></p>
         <div class="scroll" style="margin-top:6px"><table class="cmp"><thead id="cmphd"></thead><tbody id="cmp"></tbody></table></div>
         <div class="cols">
           <div><h3>健康前 10 人（加入後）</h3><ol id="top10"></ol></div>
@@ -193,8 +196,16 @@ function run(){
   $('tb').innerHTML=CAT.map((c,i)=>{const d=ca[i]-cb[i];const good=i===8?d<0:d>0;const cls=Math.abs(d)<(i<2?.0005:.05)?'':good?'up':'dn';
     return`<tr><td>${c}</td><td>${fmt(i,cb[i])}</td><td>${fmt(i,ca[i])}</td><td class="${cls}">${dfmt(i,d)}</td><td>${rb[i]} → ${ra[i]}</td></tr>`;}).join('');
   $('top10').innerHTML=ta.map(p=>`<li class="${p.isNew?'in':''}">${esc(p.n)}<span>${p.v>=0?'+':'−'}${Math.abs(p.v).toFixed(1)} · ${p.g} 場</span></li>`).join('');
-  const dP=drop?before.find(p=>p.n===drop):null;
-  $('cmph').textContent=`撿進 vs 放掉（近 ${per} 天每場）`;
+  const dropP=drop?before.find(p=>p.n===drop):null;
+  const out0=tb.filter(p=>!ta.includes(p));
+  let dP=dropP,note='';
+  if(!inTop){note=`${esc(add)} 進不了健康前 10，團隊九類不變；下表只是兩人單純比較。`;}
+  else if(out0.length&&!(dropP&&tb.includes(dropP))){
+    dP=out0[0];
+    note=`${dropP?`<b>${esc(dropP.n)}</b> 原本就不在健康前 10${dropP.ok?'':'（場次不足或傷停）'}，放掉他不影響九類；`:''}真正被擠出先發 10 人的是 <b>${esc(dP.n)}</b>，所以上方團隊變化 = ${esc(add)} − ${esc(dP.n)}，下表也改比這兩人。`;
+  }else if(dropP){note=`${esc(dropP.n)} 原本在健康前 10，上方團隊變化 = ${esc(add)} − ${esc(dropP.n)}，和下表的「差」一致。`;}
+  $('cmph').textContent=dP&&dP!==dropP?`撿進 vs 實際被擠出先發（近 ${per} 天每場）`:`撿進 vs 放掉（近 ${per} 天每場）`;
+  $('cmpn').innerHTML=note;$('cmpn').hidden=!note;
   $('cmphd').innerHTML=`<tr><th>項目</th><th>${esc(add)}</th>${dP?`<th>${esc(dP.n)}</th><th>差</th>`:''}</tr>`;
   const rowsC=[['場次',s=>null]].concat(CAT.map((c,i)=>[c,i]));
   const sv=(s,i)=>!s?null:i===0?(s[1]?s[0]/s[1]:0):i===1?(s[3]?s[2]/s[3]:0):s[i+2];
