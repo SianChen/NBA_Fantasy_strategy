@@ -91,7 +91,7 @@ h3.cmph{margin-top:20px}.out{color:var(--bad);text-decoration:line-through}
 <body>
 <div class="wrap">
   <div class="top"><h1>撿人模擬</h1><a href="./">← 回週報</a></div>
-  <p class="lede" id="lede">選一隊、要撿的可撿球員和要放掉的人，比較加入前後「健康前 10 人」每場九類合計，以及在 12 隊中的名次變化。</p>
+  <p class="lede" id="lede">選一隊、要撿的可撿球員和要放掉的人，比較加入前後「所有健康球員」每場九類合計，以及在 12 隊中的名次變化。</p>
   <div class="grid">
     <div class="panel ctl">
       <label for="team">隊伍</label><select id="team"></select>
@@ -118,7 +118,7 @@ h3.cmph{margin-top:20px}.out{color:var(--bad);text-decoration:line-through}
         <p class="cmpn" id="cmpn" hidden></p>
         <div class="scroll" style="margin-top:6px"><table class="cmp"><thead id="cmphd"></thead><tbody id="cmp"></tbody></table></div>
         <div class="cols">
-          <div><h3>健康前 10 人（加入後）</h3><ol id="top10"></ol></div>
+          <div><h3>計入的健康球員（加入後）</h3><ol id="top10"></ol></div>
           <div><h3>這筆異動</h3><div id="move"></div></div>
         </div>
       </div>
@@ -142,10 +142,10 @@ const tm=t=>`<span class="tm" style="--tc:light-dark(${t.c},${t.d})">${esc(t.n)}
 const st=(p,k)=>k===7?{g:p[5],s:p[6]}:{g:p[7],s:p[8]};
 const fst=(f,k)=>k===7?{g:f[5],s:f[6]}:{g:f[7],s:f[8]};
 function val(s){if(!s)return null;const c=[s[0]-D.fgp*s[1],s[2]-D.ftp*s[3],s[4],s[5],s[6],s[7],s[8],s[9],-s[10]];return c.reduce((z,x,i)=>z+(x-D.mu[i])/D.sd[i],0);}
-function top10(list){return list.filter(x=>x.s&&x.ok).sort((a,b)=>b.v-a.v).slice(0,10);}
+function top10(list){return list.filter(x=>x.s&&x.ok).sort((a,b)=>b.v-a.v);}  // 所有健康球員（有該期間數據）
 function sum(list){const a=Array(11).fill(0);list.forEach(x=>x.s.forEach((v,i)=>a[i]+=v));return a;}
 function cats(a){return[a[1]?a[0]/a[1]:0,a[3]?a[2]/a[3]:0,a[4],a[5],a[6],a[7],a[8],a[9],a[10]];}
-function pool(t,k){return t.p.map(p=>{const x=st(p,k);return{n:p[0],nba:p[1],slot:p[2],st:p[3],s:x.s,g:x.g,v:val(x.s),ok:p[4]&&x.s&&x.g>=MIN[k]};});}
+function pool(t,k){return t.p.map(p=>{const x=st(p,k);return{n:p[0],nba:p[1],slot:p[2],st:p[3],s:x.s,g:x.g,v:val(x.s),ok:!!(p[4]&&x.s&&x.g>=1)};});}
 function ranks(vals,i){const o=vals.map((v,j)=>[v,j]).sort((a,b)=>i===8?a[0]-b[0]:b[0]-a[0]);const r=[];o.forEach((x,k)=>r[x[1]]=k+1);return r;}
 function fmt(i,v){return i<2?v.toFixed(3).replace(/^0/,''):v.toFixed(1);}
 function dfmt(i,d){if(Math.abs(d)<(i<2?.0005:.05))return'—';return(d>0?'+':'−')+(i<2?Math.abs(d).toFixed(3).replace(/^0/,''):Math.abs(d).toFixed(1));}
@@ -183,7 +183,7 @@ function run(){
   const up=ra.filter((r,i)=>r<rb[i]).length,dn=ra.filter((r,i)=>r>rb[i]).length;
   const dropTxt=drop?`換掉 ${esc(drop)}`:'用空位';
   const inTop=ta.includes(addP);
-  $('head').innerHTML=inTop?`${tm(me)} 撿 ${esc(add)}、${dropTxt}：九類名次 ${up} 升 ${dn} 降`:`${esc(add)} 進不了 ${tm(me)} 的健康前 10，九類不變`;
+  $('head').innerHTML=inTop?`${tm(me)} 撿 ${esc(add)}、${dropTxt}：九類名次 ${up} 升 ${dn} 降`:`${esc(add)} 目前傷停或沒有近 ${per} 天數據，不計入 ${tm(me)} 的九類`;
   $('sub').textContent=`近 ${per} 天每場合計，資料讀取於 ${D.date}。`;
   const w=[];
   if(F[3]==='O')w.push(`${add} 目前標示 O（傷停），不算進健康陣容。`);
@@ -199,7 +199,7 @@ function run(){
   const dP=drop?before.find(p=>p.n===drop):null;
   $('cmph').textContent=`撿進 vs 放掉（近 ${per} 天每場）`;
   const out0=tb.filter(p=>!ta.includes(p));
-  const note=inTop&&dP&&!tb.includes(dP)&&out0.length?`註：${esc(dP.n)} 原本不在健康前 10，上方團隊數字的實際變化是 ${esc(add)} 取代 ${esc(out0[0].n)}。`:'';
+  const note=dP&&!tb.includes(dP)?`註：${esc(dP.n)} 目前傷停或沒有近 ${per} 天數據，本來就沒算進團隊九類，放掉他不會減少團隊數字。`:'';
   $('cmpn').innerHTML=note;$('cmpn').hidden=!note;
   $('cmphd').innerHTML=`<tr><th>項目</th><th>${esc(add)}</th>${dP?`<th>${esc(dP.n)}</th><th>差</th>`:''}</tr>`;
   const rowsC=[['場次',s=>null]].concat(CAT.map((c,i)=>[c,i]));
@@ -213,7 +213,7 @@ function run(){
   html+=`<tr><td><b>價值（總分）</b></td><td><b>${av===null?'—':(av>=0?'+':'−')+Math.abs(av).toFixed(1)}</b></td>${dP?`<td><b>${bv===null?'—':(bv>=0?'+':'−')+Math.abs(bv).toFixed(1)}</b></td><td class="${av!==null&&bv!==null?(av>bv?'up':'dn'):''}"><b>${av!==null&&bv!==null?(av-bv>=0?'+':'−')+Math.abs(av-bv).toFixed(1):'—'}</b></td>`:''}</tr>`;
   $('cmp').innerHTML=html;
   const outP=tb.filter(p=>!ta.includes(p));
-  $('move').innerHTML=`<p>撿進 <b>${esc(add)}</b>（${esc(F[1])}，近 ${per} 天 ${addP.v===null?'無數據':(addP.v>=0?'+':'−')+Math.abs(addP.v).toFixed(1)}，${fx.g} 場）${drop?`，放掉 <b>${esc(drop)}</b>`:''}。</p>`+(inTop?`<p>擠出前 10：${outP.length?outP.map(p=>`<span class="out">${esc(p.n)}</span>`).join('、'):'無（放掉的人原本就在前 10）'}</p>`:`<p>撿進的人價值低於現有第 10 人（${ta.length?ta[ta.length-1].v.toFixed(1):'—'}），只增加板凳深度。</p>`);
+  $('move').innerHTML=`<p>撿進 <b>${esc(add)}</b>（${esc(F[1])}，近 ${per} 天 ${addP.v===null?'無數據':(addP.v>=0?'+':'−')+Math.abs(addP.v).toFixed(1)}，${fx.g} 場）${drop?`，放掉 <b>${esc(drop)}</b>`:''}。</p>`+`<p>計入團隊的健康球員：加入前 ${tb.length} 人 → 加入後 ${ta.length} 人。</p>`;
 }
 function go(){fill();run();}
 $('team').addEventListener('change',e=>{team=+e.target.value;drop=null;add=null;go();});
