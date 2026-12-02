@@ -223,6 +223,10 @@ $('q').addEventListener('input',e=>{q=e.target.value;renderPicker();});
 $('drop').addEventListener('change',e=>{drop=e.target.value;run();});
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{per=+b.dataset.p;drop=null;add=null;go();}));
 $('reset').addEventListener('click',()=>{add=null;drop=null;posF='ALL';q='';$('q').value='';go();});
+(function(){let want=null;try{want=localStorage.getItem('fatoolAdd');localStorage.removeItem('fatoolAdd');}catch(e){}
+  if(!want){const h=(location.hash.match(/^#add-([a-z0-9-]+)$/)||[])[1];if(h){const f=D.fa.find(f=>norm(f[0]).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')===h);if(f)want=f[0];}}
+  if(!want)return;const f=D.fa.find(f=>f[0]===want);if(!f)return;add=want;
+  if(val(fst(f,per).s)===null&&val(fst(f,per===7?14:7).s)!==null)per=per===7?14:7;})();
 go();
 }
 </script>
