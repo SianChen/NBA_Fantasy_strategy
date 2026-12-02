@@ -2190,7 +2190,12 @@ main section[id], main details[id], main [id].sec, #history { scroll-margin-top:
     });
   }
   var main=document.querySelector('main')||document.body;
-  (window.requestIdleCallback||function(f){setTimeout(f,30);})(function(){ wrap(main); },{timeout:1500});
+  var busy=false, tW=0;
+  function rewrap(){ busy=true; try{ wrap(main); }finally{ busy=false; } }
+  (window.requestIdleCallback||function(f){setTimeout(f,30);})(rewrap,{timeout:1500});
+  if('MutationObserver' in window){ new MutationObserver(function(ms){ if(busy) return;
+      for(var i=0;i<ms.length;i++){ var t=ms[i].target; if(t.closest&&t.closest('.plpop')) continue; clearTimeout(tW); tW=setTimeout(rewrap,120); return; } })
+    .observe(main,{childList:true,subtree:true,characterData:true}); }
 
   var pop=document.createElement('div'); pop.className='plpop'; pop.hidden=true; pop.setAttribute('role','dialog'); document.body.appendChild(pop);
   var cur=null, tOpen=0, tClose=0;
