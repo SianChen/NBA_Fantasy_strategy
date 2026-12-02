@@ -2216,14 +2216,16 @@ main section[id], main details[id], main [id].sec, #history { scroll-margin-top:
     var x=Math.min(Math.max(12,r.left), vw-pw-12), y=r.bottom+8; if(y+ph>vh-8 && r.top-ph-8>8) y=r.top-ph-8; if(y+ph>vh-8) y=Math.max(8,vh-ph-8);
     pop.style.left=x+'px'; pop.style.top=y+'px'; }
   function open(el){ var n=el.dataset.p; if(!D[n]) return; if(cur) cur.classList.remove('on'); cur=el; el.classList.add('on');
-    pop.innerHTML=html(n); pop.hidden=false; place(el); if(window.gcTrack) window.gcTrack('player/'+slug(n),'球員卡：'+n,true); }
+    pop.innerHTML=html(n); pop.hidden=false; place(el); if(window.gcTrack){ window.gcTrack('player/'+slug(n),'球員卡：'+n,true); window.gcTrack('player-open/'+(fine?'hover':'tap'),'球員卡開啟方式'); if(D[n].fa&&!D[n].sim) window.gcTrack('player-nosim/'+slug(n),'球員卡：無法模擬 '+n,true); } }
   function close(){ pop.hidden=true; if(cur) cur.classList.remove('on'); cur=null; }
   var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.addEventListener('mouseover',function(e){ if(!fine) return; var el=e.target.closest&&e.target.closest('.pl');
     if(el){ clearTimeout(tClose); clearTimeout(tOpen); tOpen=setTimeout(function(){ open(el); },140); }
     else if(!(e.target.closest&&e.target.closest('.plpop'))){ clearTimeout(tOpen); clearTimeout(tClose); tClose=setTimeout(close,220); } else clearTimeout(tClose); },{passive:true});
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.plpop a[data-add]');
-    if(a){ try{ localStorage.setItem('fatoolAdd',a.dataset.add); }catch(_){} return; }
+    if(a){ try{ localStorage.setItem('fatoolAdd',a.dataset.add); }catch(_){} if(window.gcTrack) window.gcTrack('player-sim/'+slug(a.dataset.add),'球員卡→撿人模擬：'+a.dataset.add,false,true); return; }
+    var y=e.target.closest&&e.target.closest('.plpop a[href*="sports.yahoo.com"]');
+    if(y){ if(window.gcTrack&&cur) window.gcTrack('player-yahoo/'+slug(cur.dataset.p),'球員卡→Yahoo：'+cur.dataset.p,false,true); return; }
     var el=e.target.closest&&e.target.closest('.pl'); if(el){ if(cur===el&&!pop.hidden) close(); else open(el); return; }
     if(!(e.target.closest&&e.target.closest('.plpop'))) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
@@ -2240,15 +2242,16 @@ main section[id], main details[id], main [id].sec, #history { scroll-margin-top:
   window.goatcounter = window.goatcounter || {};
   window.goatcounter.no_onload = true;      // 頁面瀏覽由下面自己送（可帶自訂路徑）
   window.goatcounter.allow_frame = true;    // 被嵌在 iframe 裡也計
-  function push(item) {
-    if (ready && window.goatcounter.count) idle(function () { try { window.goatcounter.count(item); } catch (e) {} });
+  function push(item, now) {
+    if (ready && window.goatcounter.count && now) { try { window.goatcounter.count(item); } catch (e) {} }
+    else if (ready && window.goatcounter.count) idle(function () { try { window.goatcounter.count(item); } catch (e) {} });
     else if (Q.length < 200) Q.push(item);
   }
-  function ev(name, title, once) {
+  function ev(name, title, once, now) {
     var path = PAGE + '/' + String(name).replace(/\s+/g, '-').slice(0, 120);
     if (once) { if (seen[path]) return; seen[path] = 1; }
     var now = Date.now(); if (last[path] && now - last[path] < 1200) return; last[path] = now;
-    push({ path: path, title: (title || name) + '', event: true });
+    push({ path: path, title: (title || name) + '', event: true }, now);
   }
   window.gcTrack = ev;   // 其他腳本也可呼叫 gcTrack('名稱', '說明')
   function load() {
@@ -2276,9 +2279,9 @@ main section[id], main details[id], main [id].sec, #history { scroll-margin-top:
     if (a) {
       var href = a.getAttribute('href');
       if (href.charAt(0) === '#') { ev('nav/' + href.slice(1), '章節：' + txt(a)); return; }
-      if (/fatool\.html/.test(href)) { ev('go/fatool', '前往撿人模擬'); return; }
-      if (/index|\.\/$|^\.\.?\/?$/.test(href) || /report/.test(href)) { ev('go/report', '回到戰報'); return; }
-      if (/^https?:/.test(href)) { try { ev('out/' + new URL(href).hostname, '外連：' + href); } catch (_) {} return; }
+      if (/fatool\.html/.test(href)) { ev('go/fatool', '前往撿人模擬', false, true); return; }
+      if (/index|\.\/$|^\.\.?\/?$/.test(href) || /report/.test(href)) { ev('go/report', '回到戰報', false, true); return; }
+      if (/^https?:/.test(href)) { try { ev('out/' + new URL(href).hostname, '外連：' + href, false, true); } catch (_) {} return; }
       ev('link/' + href, txt(a)); return;
     }
     var b = t.closest('button, [role=button], summary, li[data-owner], td.mx button');

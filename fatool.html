@@ -226,7 +226,7 @@ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',(
 $('reset').addEventListener('click',()=>{add=null;drop=null;posF='ALL';q='';$('q').value='';go();});
 (function(){let want=null;try{want=localStorage.getItem('fatoolAdd');localStorage.removeItem('fatoolAdd');}catch(e){}
   if(!want){const h=(location.hash.match(/^#add-([a-z0-9-]+)$/)||[])[1];if(h){const f=D.fa.find(f=>norm(f[0]).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')===h);if(f)want=f[0];}}
-  if(!want)return;const f=D.fa.find(f=>f[0]===want);if(!f){const b=document.createElement('p');b.className='miss';b.textContent=want+' 近 14 天沒有出賽數據，無法模擬，先顯示可撿第一名。';const h=$('head');h.parentNode.insertBefore(b,h);return;}add=want;
+  if(!want)return;const f=D.fa.find(f=>f[0]===want);const sl=norm(want).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const tk=(k,t)=>addEventListener('load',()=>{if(window.gcTrack)window.gcTrack(k,t,true);});if(!f){tk('from-card-miss/'+sl,'從球員卡帶入失敗：'+want);const b=document.createElement('p');b.className='miss';b.textContent=want+' 近 14 天沒有出賽數據，無法模擬，先顯示可撿第一名。';const h=$('head');h.parentNode.insertBefore(b,h);return;}add=want;tk('from-card/'+sl,'從球員卡帶入：'+want);
   if(val(fst(f,per).s)===null&&val(fst(f,per===7?14:7).s)!==null)per=per===7?14:7;})();
 go();
 }
@@ -240,15 +240,16 @@ go();
   window.goatcounter = window.goatcounter || {};
   window.goatcounter.no_onload = true;      // 頁面瀏覽由下面自己送（可帶自訂路徑）
   window.goatcounter.allow_frame = true;    // 被嵌在 iframe 裡也計
-  function push(item) {
-    if (ready && window.goatcounter.count) idle(function () { try { window.goatcounter.count(item); } catch (e) {} });
+  function push(item, now) {
+    if (ready && window.goatcounter.count && now) { try { window.goatcounter.count(item); } catch (e) {} }
+    else if (ready && window.goatcounter.count) idle(function () { try { window.goatcounter.count(item); } catch (e) {} });
     else if (Q.length < 200) Q.push(item);
   }
-  function ev(name, title, once) {
+  function ev(name, title, once, now) {
     var path = PAGE + '/' + String(name).replace(/\s+/g, '-').slice(0, 120);
     if (once) { if (seen[path]) return; seen[path] = 1; }
     var now = Date.now(); if (last[path] && now - last[path] < 1200) return; last[path] = now;
-    push({ path: path, title: (title || name) + '', event: true });
+    push({ path: path, title: (title || name) + '', event: true }, now);
   }
   window.gcTrack = ev;   // 其他腳本也可呼叫 gcTrack('名稱', '說明')
   function load() {
@@ -276,9 +277,9 @@ go();
     if (a) {
       var href = a.getAttribute('href');
       if (href.charAt(0) === '#') { ev('nav/' + href.slice(1), '章節：' + txt(a)); return; }
-      if (/fatool\.html/.test(href)) { ev('go/fatool', '前往撿人模擬'); return; }
-      if (/index|\.\/$|^\.\.?\/?$/.test(href) || /report/.test(href)) { ev('go/report', '回到戰報'); return; }
-      if (/^https?:/.test(href)) { try { ev('out/' + new URL(href).hostname, '外連：' + href); } catch (_) {} return; }
+      if (/fatool\.html/.test(href)) { ev('go/fatool', '前往撿人模擬', false, true); return; }
+      if (/index|\.\/$|^\.\.?\/?$/.test(href) || /report/.test(href)) { ev('go/report', '回到戰報', false, true); return; }
+      if (/^https?:/.test(href)) { try { ev('out/' + new URL(href).hostname, '外連：' + href, false, true); } catch (_) {} return; }
       ev('link/' + href, txt(a)); return;
     }
     var b = t.closest('button, [role=button], summary, li[data-owner], td.mx button');
