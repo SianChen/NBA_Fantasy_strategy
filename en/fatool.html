@@ -138,7 +138,7 @@ h3.cmph{margin-top:20px}.out{color:var(--bad);text-decoration:line-through}
       <label for="q">Add</label>
       <input id="q" type="search" placeholder="Search players or NBA teams (e.g. Caruso, OKC)" autocomplete="off">
       <div class="chips" id="pos" role="group" aria-label="Pos"></div>
-      <div class="srt" role="group" aria-label="Sort">Sort<button type="button" data-sort="v" aria-pressed="true">Value</button><button type="button" data-sort="r">Net rank gain</button><button type="button" data-sort="g">Games left this week</button></div>
+      <div class="srt" role="group" aria-label="Sort">Sort<button type="button" data-sort="v" aria-pressed="true">Value</button><button type="button" data-sort="r">Net rank</button><button type="button" data-sort="g">Games left</button></div>
       <div class="phd"><span id="phd"></span><span id="pval"></span></div>
       <div class="plist" id="plist" role="listbox" aria-label="Available players"></div>
       <label for="drop">Drop</label><select id="drop"></select>
@@ -254,7 +254,7 @@ function renderPicker(fa){
   if(sortBy==='r')L.sort((a,b)=>((b.m.up-b.m.dn)-(a.m.up-a.m.dn))||(b.m.pts-a.m.pts)||b.v-a.v);
   else if(sortBy==='g')L.sort((a,b)=>b.r-a.r||b.v-a.v);
   document.querySelectorAll('.srt button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sort===sortBy)));
-  $('phd').textContent=`${L.length} players, sorted by ${sortBy==='r'?'Net rank gain':sortBy==='g'?'Games left this week':`Last ${per} days value`}`;
+  $('phd').textContent=`${L.length} players, sorted by ${sortBy==='r'?'Net rank':sortBy==='g'?'Games left':`last-${per}-day value`}`;
   $('pval').textContent=drop?`Up/down if dropping ${drop}`:'Up/down using the open slot';
   const st0=$('plist').scrollTop;
   $('plist').innerHTML=L.length?L.map(x=>`<button type="button" class="pk" role="option" data-n="${esc(x.f[0])}" aria-selected="${x.f[0]===add}"><b>${esc(x.f[0])}</b><span class="ud" title="Category ranks: up ${x.m.up}, down ${x.m.dn}">${udHtml(x.m)}</span><small>${esc(x.f[1])} · ${esc(x.f[2])} · last ${per} days ${x.v>=0?'+':'−'}${Math.abs(x.v).toFixed(1)}, ${x.g} G · ${x.r} G left this week${x.f[3]?' · '+esc(x.f[3]):''} · ${esc(x.f[4])}</small></button>`).join(''):'<p class="empty">No matching players. Try another name or position.</p>';
