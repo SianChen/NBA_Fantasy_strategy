@@ -1,0 +1,14 @@
+[
+ {
+  "code": "zh-Hant",
+  "dir": "",
+  "label": "中文",
+  "default": true
+ },
+ {
+  "code": "en",
+  "dir": "en",
+  "label": "English",
+  "punct": "latin"
+ }
+]

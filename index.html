@@ -586,6 +586,8 @@ main section[id], main details[id], main [id].sec, #history { scroll-margin-top:
 .plpop .acts a.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .plpop .tw{overflow-x:auto}
 </style>
+<link rel="alternate" hreflang="zh-Hant" href="index.html"><link rel="alternate" hreflang="en" href="en/index.html"><script>(function(){try{var l=localStorage.getItem('lang'),m={"en": "en"};if(l&&m[l]&&!/[?&]lang=/.test(location.search))location.replace(m[l]+'/index.html'+location.hash)}catch(e){}})();</script>
+<style id="langsw-css">.langsw{display:flex;justify-content:flex-end;gap:4px;margin:0 0 6px;font:13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}.langsw a{padding:4px 10px;border:1px solid currentColor;border-radius:999px;color:inherit;opacity:.65;text-decoration:none}.langsw a[aria-current=page]{opacity:1;font-weight:700}.langsw a:hover{opacity:1}</style>
 </head>
 <body>
 <header class="mast">
@@ -598,6 +600,7 @@ main section[id], main details[id], main [id].sec, #history { scroll-margin-top:
     <circle cx="150" cy="36" r="7"/>
   </svg>
   <div class="wrap">
+    <nav class="langsw" aria-label="Language"><a href="index.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant" aria-current="page">中文</a><a href="en/index.html" hreflang="en" lang="en" data-lang="en">English</a></nav><script>document.querySelectorAll('.langsw a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})});</script>
     <p class="eyebrow">幫你吹再幫你煎🐐 · 2026-27 賽季 · 第 6 週結算 · 第 7 週即時戰況</p>
     <h1>2026/12/04 週報</h1>
     <p class="lede">先看第 7 週（11/30–12/13，兩週一輪）六組對戰的即時比分與勝率預估、前 40 名傷兵的預估歸隊時間，再看各隊該補哪一類、可以撿誰、該放誰；第 6 週回顧與六週累計的實際戰績、運氣、戰力分級、對戰矩陣放在後半段的歷史分析。</p>
@@ -2284,6 +2287,7 @@ main section[id], main details[id], main [id].sec, #history { scroll-margin-top:
     if (a) {
       var href = a.getAttribute('href');
       if (href.charAt(0) === '#') { ev('nav/' + href.slice(1), '章節：' + txt(a)); return; }
+      if (a.hasAttribute('hreflang')) { ev('lang/' + a.getAttribute('hreflang'), '切換語言：' + txt(a), false, true); return; }
       if (/fatool\.html/.test(href)) { ev('go/fatool', '前往撿人模擬', false, true); return; }
       if (/index|\.\/$|^\.\.?\/?$/.test(href) || /report/.test(href)) { ev('go/report', '回到戰報', false, true); return; }
       if (/^https?:/.test(href)) { try { ev('out/' + new URL(href).hostname, '外連：' + href, false, true); } catch (_) {} return; }
@@ -2300,6 +2304,8 @@ main section[id], main details[id], main [id].sec, #history { scroll-margin-top:
     if (b.matches('summary')) return;   // 由 toggle 事件記錄
     if (b.matches('.seg button')) { ev('period/' + (b.dataset.p || txt(b)), '統計期間：' + txt(b)); return; }
     if (b.matches('#pos button')) { ev('pos/' + (b.dataset.pos || txt(b)), '位置篩選'); return; }
+    if (b.matches('.srt button')) { ev('sort/' + (b.dataset.sort || txt(b)), '可撿名單排序：' + txt(b)); return; }
+    if (b.matches('.sg')) { ev('suggest/' + (b.dataset.k || '') + '/' + (b.dataset.a || '') + '--' + (b.dataset.d || ''), '前三建議 #' + (b.dataset.k || '') + '：' + (b.dataset.a || '') + ' ↔ ' + (b.dataset.d || '')); return; }
     if (b.matches('.pk')) { ev('pick/' + (b.dataset.n || txt(b)), '選擇撿進：' + (b.dataset.n || txt(b))); return; }
     if (b.id === 'reset') { ev('reset', '重設'); return; }
     ev('click/' + sec + '/' + (b.id || txt(b)), '點擊：' + txt(b));

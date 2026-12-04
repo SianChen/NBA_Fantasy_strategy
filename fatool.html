@@ -121,10 +121,12 @@ h3.cmph{margin-top:20px}.out{color:var(--bad);text-decoration:line-through}
 .plpop .acts a.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .plpop .tw{overflow-x:auto}
 </style>
+<link rel="alternate" hreflang="zh-Hant" href="fatool.html"><link rel="alternate" hreflang="en" href="en/fatool.html"><script>(function(){try{var l=localStorage.getItem('lang'),m={"en": "en"};if(l&&m[l]&&!/[?&]lang=/.test(location.search))location.replace(m[l]+'/fatool.html'+location.hash)}catch(e){}})();</script>
+<style id="langsw-css">.langsw{display:flex;justify-content:flex-end;gap:4px;margin:0 0 6px;font:13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}.langsw a{padding:4px 10px;border:1px solid currentColor;border-radius:999px;color:inherit;opacity:.65;text-decoration:none}.langsw a[aria-current=page]{opacity:1;font-weight:700}.langsw a:hover{opacity:1}</style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><h1>撿人模擬</h1><a href="./">← 回週報</a></div>
+  <div class="top" style="row-gap:6px"><nav class="langsw" style="order:3;flex-basis:100%;margin:0" aria-label="Language"><a href="fatool.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant" aria-current="page">中文</a><a href="en/fatool.html" hreflang="en" lang="en" data-lang="en">English</a></nav><script>document.querySelectorAll('.langsw a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})});</script><h1>撿人模擬</h1><a href="./">← 回週報</a></div>
   <p class="lede" id="lede">選一隊、要撿的可撿球員和要放掉的人，比較加入前後「所有健康球員」每場九類合計，以及在 12 隊中的名次變化。</p>
   <div class="grid">
     <div class="panel ctl">
@@ -442,6 +444,7 @@ go();
     if (a) {
       var href = a.getAttribute('href');
       if (href.charAt(0) === '#') { ev('nav/' + href.slice(1), '章節：' + txt(a)); return; }
+      if (a.hasAttribute('hreflang')) { ev('lang/' + a.getAttribute('hreflang'), '切換語言：' + txt(a), false, true); return; }
       if (/fatool\.html/.test(href)) { ev('go/fatool', '前往撿人模擬', false, true); return; }
       if (/index|\.\/$|^\.\.?\/?$/.test(href) || /report/.test(href)) { ev('go/report', '回到戰報', false, true); return; }
       if (/^https?:/.test(href)) { try { ev('out/' + new URL(href).hostname, '外連：' + href, false, true); } catch (_) {} return; }
