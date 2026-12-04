@@ -74,6 +74,7 @@
 - 預設繁體中文（根目錄 index.html、fatool.html）；其他語言放子資料夾（en/index.html、en/fatool.html）。語言清單在 `gen/i18n/langs.json`（code、dir、label、default、punct），加新語言＝加一列＋一份翻譯記憶 `i18n/<code>.json`＋該語言的轉播。
 - 每頁頂端有語言切換列（中文／English）；選過的語言存在 localStorage，之後開預設中文頁會自動轉到該語言；切回中文即取消。head 有 hreflang alternate。
 - 產生方式：中文頁產好後由 `i18n.py` 後製。翻譯單位＝區塊內連續文字＋行內元素（隊名 {T}/{N}、球員名等拉丁字串 {L}、數字 {n}、標籤 <n>、JS 樣板 ${}→{E}），屬性 title/aria-label/placeholder/data-tip/meta、JS 字串都翻；data-* 值與隊名當識別字不翻。全形標點在英文版改半形。
+- 字典分兩層：`glossary.<lang>.json`＝固定詞（九類名稱、NBA 30 隊、傷病部位），句子裡換成 {G} 自動帶入，不必逐句翻；`<lang>.json`＝句子翻譯記憶，固定樣板（標題、說明、表頭、按鈕、撿人模擬句型、傷兵備註句型）翻一次永久沿用，數字／球員名／隊名／類別不同也算同一句。每次只需翻當次新寫的內文。
 - 每次重產流程：`i18n.py extract en` → 把 `missing_en.tsv` 逐句翻成 `id<TAB>譯文` → `i18n.py merge en <檔>`（會檢查記號是否一致）→ deploy_pages.sh（有缺句會中止部署）。
 - 隊名一律保留原文（各語言都不翻），隊色標記照舊。
 - 本週轉播不是翻譯：每個語言在 `bcast.py` 的 `BCAST_I18N[lang]` 另寫，用該語言讀者熟悉的最新時事梗，規則同中文（約 300 字元級、中立、每隊最多一句、要幽默），同時套用到該語言頁面的轉播方框與 meta/og description。

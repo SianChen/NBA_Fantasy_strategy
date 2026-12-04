@@ -31,11 +31,19 @@ tag_text = _ns['tag_text']
 
 def norm(s): return re.sub(r'[ \t\r\n]+', ' ', s).strip()
 
+# 詞彙表：類別、NBA 隊名、傷病部位等固定詞 → {Gn}，譯文由 glossary.<lang>.json 自動帶入，不必逐句翻
+GLOSS = {}
+for _f in os.listdir(I18N):
+    _m = re.match(r'glossary\.(.+)\.json$', _f)
+    if _m: GLOSS[_m.group(1)] = json.load(open(I18N + _f, encoding='utf-8'))
+GTERMS = sorted({t for g in GLOSS.values() for t in g}, key=len, reverse=True)
+_GL_RX = re.compile('|'.join(('(?<![A-Za-z0-9])' + re.escape(t) + '(?![A-Za-z])') if re.match(r'[A-Za-z0-9]', t) else re.escape(t) for t in GTERMS)) if GTERMS else None
+CUR_LANG = [None]
 _TEAM_RX = re.compile('|'.join(sorted((re.escape(n) for n in TEAMNAMES), key=len, reverse=True)))
 _LAT = re.compile(r"(?<![\w{])[A-Za-z][\w.'’\-]*(?:[ \u00a0]+(?:[A-Za-z][\w.'’\-]*|&(?:amp|#x?[0-9a-fA-F]+);[\w.'’\-]*))*")
-PROT = re.compile(r'&#?\w+;|<[^>]*>|\{(?:[TE]\d+|\d+)\}|\x00\w\d+\x00')
+PROT = re.compile(r'&#?\w+;|<[^>]*>|\{(?:[TEGNL]\d+|\d+)\}|\x00\w\d+\x00')
 
-def ctx(): return {'n': [], 'l': [], 't': []}
+def ctx(): return {'n': [], 'l': [], 't': [], 'g': []}
 
 def numify(s, c, latin=True):
     """隊名→{Nk}、拉丁字串（球員名、ESPN…）→{Lk}、數字→{k}；保護 HTML 標籤、實體與既有記號。c＝同一句共用的 ctx()。"""
@@ -56,14 +64,21 @@ def numify(s, c, latin=True):
         def r(m): c['n'].append(m.group(0)); return '{%d}' % (len(c['n']) - 1)
         return NUM.sub(r, x)
     s = seg(t_team, s)
+    if _GL_RX:
+        def t_gl(x):
+            def r(m): c['g'].append(m.group(0)); return '\x00G%d\x00' % (len(c['g']) - 1)
+            return _GL_RX.sub(r, x)
+        s = seg(t_gl, s)
     if latin: s = seg(t_lat, s)
     s = seg(t_num, s)
-    return re.sub(r'\x00([NL])(\d+)\x00', lambda m: '{%s%s}' % (m.group(1), m.group(2)), s)
+    return re.sub(r'\x00([NLG])(\d+)\x00', lambda m: '{%s%s}' % (m.group(1), m.group(2)), s)
 
 def unnum(s, c):
     g = lambda arr, m: arr[int(m.group(1))] if int(m.group(1)) < len(arr) else m.group(0)
     s = re.sub(r'\{L(\d+)\}', lambda m: g(c['l'], m), s)
     s = re.sub(r'\{N(\d+)\}', lambda m: g(c['t'], m), s)
+    gl = GLOSS.get(CUR_LANG[0], {})
+    s = re.sub(r'\{G(\d+)\}', lambda m: gl.get(c['g'][int(m.group(1))], c['g'][int(m.group(1))]) if int(m.group(1)) < len(c['g']) else m.group(0), s)
     return re.sub(r'\{(\d+)\}', lambda m: g(c['n'], m), s)
 
 # ---------- HTML 掃描 ----------
@@ -163,7 +178,7 @@ def html_units(S):
         while b >= a and T[b][0] == 'text' and not T[b][4].strip(): b -= 1
         for x in range(a, b + 1): done.add(x)
         key, data = unit_key(T, a, b, match)
-        if not CJK.search(re.sub(r'\{T\d+\}', '', key)): continue
+        if not CJK.search(re.sub(r'\{T\d+\}', '', key)) and '{G' not in key: continue
         # 保留頭尾空白
         s0, e0 = T[a][2], T[b][3]
         raw = S[s0:e0]; lead = len(raw) - len(raw.lstrip()); trail = len(raw) - len(raw.rstrip())
@@ -173,7 +188,8 @@ def html_units(S):
 def attr_units(S, T):
     out = []
     for k, tag, s, e, t in T:
-        if k not in ('open', 'void'): continue
+        if k == 'raw' and tag == 'svg': t = re.match(r'<svg\b[^>]*>', t).group(0)
+        elif k not in ('open', 'void'): continue
         for m in re.finditer(r'\s([a-zA-Z:-]+)\s*=\s*("([^"]*)"|\'([^\']*)\')', t):
             name = m.group(1).lower(); val = m.group(3) if m.group(3) is not None else m.group(4)
             if name not in ATTRS or not CJK.search(val): continue
@@ -262,7 +278,7 @@ def js_units(S, T, idents):
                     parts.append(numify(code[pos:xa], nums, latin=False)); ex.append((body_s + xa, body_s + xb)); parts.append('{E%d}' % (len(ex) - 1)); pos = xb
                 parts.append(numify(code[pos:b - 1], nums, latin=False))
                 key = ''.join(parts)
-                if not CJK.search(re.sub(r'\{E\d+\}', '', key)): continue
+                if not CJK.search(re.sub(r'\{E\d+\}', '', key)) and '{G' not in key: continue
                 raw = key; key = norm(key)
                 ld = raw[:len(raw) - len(raw.lstrip())]; tl = raw[len(raw.rstrip()):]
                 out.append((body_s + a + 1, body_s + b - 1, key, ('B', ex, nums), ld, tl))
@@ -298,6 +314,7 @@ def load_tm(lang):
     p = I18N + lang + '.json'
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 
+STATS = {'hit': set()}
 def translate(S, tm, miss, units=None, rng=None):
     units = all_units(S) if units is None else units
     s0, e0 = rng or (0, len(S))
@@ -310,8 +327,13 @@ def translate(S, tm, miss, units=None, rng=None):
     for u in top:
         s, e, key = u[0], u[1], u[2]
         sub = lambda a, b: translate(S, tm, miss, units, (a, b))
-        if not CJK.search(re.sub(r'\{[A-Z]?\d+\}', '', key)): continue
-        tr = tm.get(key)
+        if not CJK.search(re.sub(r'\{[A-Z]?\d+\}', '', key)):
+            if '{G' not in key: continue
+            tr = key
+            if re.fullmatch(r'\{G\d+\}', key): tr = '\x01' + key   # 單獨一個詞：首字大寫
+        else:
+            tr = tm.get(key)
+            if tr is not None: STATS['hit'].add(key)
         if tr is None:
             miss.setdefault(key, 0); miss[key] += 1
             if u[3][0] == 'B':   # 外層缺譯，內層照樣處理
@@ -319,7 +341,10 @@ def translate(S, tm, miss, units=None, rng=None):
                 for (a, b) in u[3][1]: out.append(S[last:a]); out.append(sub(a, b)); last = b
                 out.append(S[last:e]); pos = e
             continue
-        out.append(S[pos:s]); out.append(render(u, tr, sub)); pos = e
+        cap = tr.startswith('\x01'); tr = tr.lstrip('\x01')
+        r = render(u, tr, sub)
+        if cap: r = re.sub(r'^(\s*)(\w)', lambda m: m.group(1) + m.group(2).upper(), r, count=1)
+        out.append(S[pos:s]); out.append(r); pos = e
     out.append(S[pos:e0])
     return ''.join(out)
 
@@ -367,13 +392,19 @@ def bcast_override(S, lang):
     S = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*(")', lambda m: m.group(1) + esc + m.group(2), S)
     return S, True
 
+def strip_i18n(S):
+    S = re.sub(r'<style id="langsw-css">.*?</style>\n?', '', S, flags=re.S)
+    S = re.sub(r'\n?\s*<nav class="langsw".*?</nav><script>.*?</script>', '', S, flags=re.S)
+    S = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', S)
+    S = re.sub(r"<script>\(function\(\)\{try\{var l=localStorage.getItem\('lang'\).*?</script>\n?", '', S, flags=re.S)
+    return S.replace('<div class="top" style="row-gap:6px">', '<div class="top">')
+
 def build(lang, write=True):
     L = next(l for l in LANGS if l['code'] == lang)
-    tm = load_tm(lang); miss = {}
+    tm = load_tm(lang); miss = {}; CUR_LANG[0] = lang
     for page in PAGES:
-        S = open(SITE + page, encoding='utf-8').read()
+        S = strip_i18n(open(SITE + page, encoding='utf-8').read())
         if L.get('default'):
-            if 'class="langsw"' in S: continue
             S = S.replace('</head>', alt_links(page) + redirect_js(page) + '\n</head>', 1)
             S = add_switcher(S, lang, page)
             if write: open(SITE + page, 'w', encoding='utf-8').write(S)
@@ -401,14 +432,15 @@ def build(lang, write=True):
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'extract':
-        lang = sys.argv[2]; tm = load_tm(lang); miss = {}
+        lang = sys.argv[2]; tm = load_tm(lang); miss = {}; CUR_LANG[0] = lang
         for page in PAGES:
-            S = open(SITE + page, encoding='utf-8').read()
+            S = strip_i18n(open(SITE + page, encoding='utf-8').read())
             S, _ = bcast_override(S, lang)
             translate(S, tm, miss)
         keys = sorted(miss)
         with open(I18N + f'missing_{lang}.tsv', 'w', encoding='utf-8') as f:
             for i, k in enumerate(keys): f.write(f'{i}\t{k.replace(chr(10), "⏎")}\n')
+        print(f'{lang}: 字典沿用 {len(STATS["hit"])} 句（字典共 {len(tm)} 句）')
         print(f'{lang}: 缺 {len(keys)} 句、{sum(len(k) for k in keys)} 字 → i18n/missing_{lang}.tsv')
     elif cmd == 'merge':
         lang, tsv = sys.argv[2], sys.argv[3]
@@ -420,7 +452,7 @@ if __name__ == '__main__':
             if '\t' not in l: continue
             i, tr = l.rstrip('\n').split('\t', 1)
             if i in keys:
-                ph = lambda x: sorted(re.findall(r'\{(?:[TNLE]?\d+)\}|</?\d+/?>', x))
+                ph = lambda x: sorted(re.findall(r'\{(?:[TNLEG]?\d+)\}|</?\d+/?>', x))
                 if ph(keys[i]) != ph(tr): print('!! 記號不符', i, keys[i][:60], '→', tr[:60]); continue
                 tm[keys[i]] = tr.replace('⏎', '\n'); n += 1
         json.dump(tm, open(I18N + lang + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
