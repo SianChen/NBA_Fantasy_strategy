@@ -686,6 +686,11 @@ main section[id], main details[id], main [id].sec, #history { scroll-margin-top:
 .fm .fms{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.4rem;align-items:center;margin-bottom:.5rem}
 .fm select{width:100%;font:inherit;font-size:.9rem;padding:.35rem .4rem;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:6px;background:var(--panel);color:var(--ink)}
 .fm .fms span{font-size:.8rem;color:var(--muted)}
+/* 間距：區塊之間至少留 0.55–0.8rem，不要貼在一起 */
+#fmout{display:grid;gap:.55rem}
+.fabox .intro{margin-bottom:.8rem}
+details > header + .rngbar{margin-top:.8rem}
+.tlegend + .rngv{margin-top:.7rem}
 /* 卡片格線：電腦版一排最多三張，三張平分全寬；窄螢幕自動變兩張、一張 */
 .w3grid,.advgrid,.cards,.mvgrid,.finds{grid-template-columns:repeat(auto-fill,minmax(max(min(100%,20rem),calc((100% - 2.4rem)/3)),1fr))}
 </style><div class="w3grid">
@@ -1905,8 +1910,7 @@ opts();draw();
   <span class="bar"><span class="trk"><i style="width:32.4%"></i></span><b class="num">35</b></span>
   <span class="rec num">0-11</span>
   <span class="depth"><i class="d sw num">0</i><i class="d nw num">0</i><i class="d nl num">1</i><i class="d sl num">10</i></span>
-</li></ol></section></div></div><div class="rngv on" data-rng="all"><div class="tiers"</div>
->
+</li></ol></section></div></div><div class="rngv on" data-rng="all"><div class="tiers">
 <section class="tier"><header class="tier-h"><h3>領先</h3><p class="rng num">Roto 75.5–81</p></header>
   <p class="tier-d"><span class="tm tm8">TWCA</span> Roto 81、<span class="tm tm11">波波</span> 75.5，模擬戰績 11-0 和 10-1。上週還只差 1 分，<span class="tm tm8">TWCA</span> 第 6 週 8-1 後拉開到 5.5 分。</p><ol class="trows"><li class="trow">
   <span class="rk num">1</span>
@@ -1987,7 +1991,7 @@ opts();draw();
   <span class="rec num">2-9</span>
   <span class="depth"><i class="d sw num">0</i><i class="d nw num">2</i><i class="d nl num">1</i><i class="d sl num">8</i></span>
 </li></ol></section>
-  </div>
+  </div></div>
 </details>
 </section>
 

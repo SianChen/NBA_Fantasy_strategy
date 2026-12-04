@@ -14,6 +14,7 @@
 - 每個新功能都要加 GoatCounter 事件（gcount.py，站碼 fantasy-shit），回覆時列出新事件路徑。
 - 發佈：deploy_pages.sh（GitHub Pages：SianChen/NBA_Fantasy_strategy）＋ publish_files 更新 artifact（先 list_files，帶 base_version）。
 - 卡片格線（即時戰況、各隊建議、異動、各隊點評、可撿推薦）電腦版一排最多三張、三張平分全寬；約 1000px 兩張、更窄一張。
+- 間距：區塊之間不可貼齊（至少約 0.55rem）；重產後跑 gaps.js 檢查同欄上下相鄰區塊間距 <4px 的地方（清單項目、表頭標籤除外）。
 - 檢查：shot4.js、shot10.js 無錯誤；手機 390px 不得橫向捲動。
 
 ## 本週轉播（頁首方框＝meta/og description＝發佈說明，三處同一段）
