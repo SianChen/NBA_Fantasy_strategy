@@ -675,6 +675,8 @@ main section[id], main details[id], main [id].sec, #history { scroll-margin-top:
 .w3s td b{font-weight:500}.w3s td.win{background:color-mix(in srgb,var(--good) 18%,transparent)}.w3s td.win b{font-weight:800}
 .w3s td small{margin:0 .35rem;font-size:.7rem;color:var(--muted)}
 .w3s td:first-child small{float:right}.w3s td:last-child small{float:left}
+/* 卡片格線：電腦版一排最多三張，三張平分全寬；窄螢幕自動變兩張、一張 */
+.w3grid,.advgrid,.cards,.mvgrid,.finds{grid-template-columns:repeat(auto-fill,minmax(max(min(100%,20rem),calc((100% - 2.4rem)/3)),1fr))}
 </style><div class="w3grid">
 <article class="w3">
   <div class="w3t"><span class=""><span class="tm tm6">啞唬</span></span><b class="num">19<small>%</small> · 81<small>%</small></b><span class="ld"><span class="tm tm12">瑰骰</span></span></div>
