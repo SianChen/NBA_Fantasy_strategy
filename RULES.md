@@ -85,3 +85,10 @@
 - 本週轉播不是翻譯：每個語言在 `bcast.py` 的 `BCAST_I18N[lang]` 另寫，用該語言讀者熟悉的最新時事梗，規則同中文（約 300 字元級、中立、每隊最多一句、要幽默），同時套用到該語言頁面的轉播方框與 meta/og description。
 - 發佈：GitHub Pages 與 artifact 都要包含所有語言檔（artifact 用 as: en/index.html、en/fatool.html）。
 - GoatCounter：英文頁的路徑前綴 en/（en/report、en/fatool 及其事件）；切換語言事件 report/lang/<code>、fatool/lang/<code>。
+
+## 第 7 週即時戰況資料驗證（12/5 事故後新增）
+- 12/5 曾把瑰骰的累計數據掛到啞唬名下，頁面寫成「2-7 翻成 7-2」，實際仍是 2-7。
+- 對戰數據一律從 `/nba/67857/matchup?week=N&mid1=a&mid2=b` 抓，記錄左右兩隊隊名；`/{team}/matchup` 永遠回傳自己隊的對戰，不能用來抓別組。
+- 同時把 Yahoo 頁面顯示的比分寫進 `r17_score.txt`（a,b|W-L-T），`r17check.py` 會用累計數據重算九類勝負並比對，不符就讓 build.py 和 deploy_pages.sh 直接中止。
+- 不准用「數據相等」去猜配對或手動對調 a/b。
+- 任何一組比分隔夜變動 ≥ 3 類，或勝率變動 ≥ 30 個百分點，寫進文字前先回 Yahoo 頁面確認。
