@@ -512,6 +512,7 @@
 "給各隊的建議": "Advice for each team",
 "統計期間": "Stat period",
 "總分": "Total",
+"美國時間 {0} 的比賽（台灣 {1} 上午打完），依單場價值排出前 {2} 名。價值用和全頁相同的九類模型算單場表現（{G0}、{G1} 依出手數加權，{G2}越少越好）。前 {3} 名都已有人持有。": "Games of US date {0} (finished Taiwan morning {1}), top {2} by single-game value. Value uses the same nine-category model as the rest of the page ({G0} and {G1} weighted by attempts, fewer {G2} is better). All top {3} are rostered.",
 "美國時間 {0} 的比賽（台灣 {1} 上午打完），共 {2} 人出賽。價值用和全頁相同的九類模型算單場表現（{G0}、{G1} 依出手數加權，{G2}越少越好）。{L0}、{L1} 目前在可撿名單上。": "Games of {0} US time (finished on the morning of {1} in Taiwan), {2} players took the floor. Value uses the same nine-category model as the rest of the page for single-game lines ({G0} and {G1} weighted by attempts, fewer {G2} is better). {L0} and {L1} are currently on the available list.",
 "美國時間 {0} 的比賽（台灣 {1} 上午打完），共 {2} 人出賽。價值用和全頁相同的九類模型算單場表現（{G0}、{G1} 依出手數加權，{G2}越少越好）。{L0}、{L1}、{L2}、{L3}、{L4}、{L5}、{L6}、{L7}、{L8}、{L9}、{L10}、{L11}、{L12}、{L13}、{L14}、{L15} 目前在可撿名單上。": "Games of US date {0} (finished Taiwan morning {1}), {2} players in total. Value uses the same nine-category model as the rest of the page for single-game output ({G0} and {G1} weighted by attempts, fewer {G2} is better). {L0}, {L1}, {L2}, {L3}, {L4}, {L5}, {L6}, {L7}, {L8}, {L9}, {L10}, {L11}, {L12}, {L13}, {L14}, {L15} are currently available.",
 "聯盟前 {0} 名球員": "League top {0} players",
