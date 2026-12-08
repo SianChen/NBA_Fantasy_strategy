@@ -105,7 +105,7 @@
     log('perT ' + perT.split('\n').length);
     // 全聯盟各期間（含自由球員）175 人
     let rkr = '';
-    for (const q of ['S_AL7', 'S_AL14', 'S_AL30', 'S_AS_2026']) { const L4 = await plist(`status=ALL&stat1=${q}&${P}`, q === 'S_AS_2026' ? 350 : 175);  // 季榜抓到 350 名，給傷兵前 40 用（derive.py 只把前 175 名寫進 rk 檔） for (const p of L4) rkr += `${q}|${p.n}|${p.tp.replace(' ', ' - ')}|${p.st}|${p.own}|${p.gp}|${p.rk}|${p.mpg}|${p.raw || '-'}\n`; }
+    for (const q of ['S_AL7', 'S_AL14', 'S_AL30', 'S_AS_2026']) { const L4 = await plist(`status=ALL&stat1=${q}&${P}`, q === 'S_AS_2026' ? 350 : 175); /* 季榜抓到 350 名給傷兵前 40 用（derive.py 只把前 175 名寫進 rk 檔） */ for (const p of L4) rkr += `${q}|${p.n}|${p.tp.replace(' ', ' - ')}|${p.st}|${p.own}|${p.gp}|${p.rk}|${p.mpg}|${p.raw || '-'}\n`; }
     log('rk ' + rkr.split('\n').length);
     // 單日：一定要翻完全部頁數（約 700 人），只收當天有上場分鐘的球員。12/7 曾因只抓前 300 名而漏掉 Ace Bailey 等人。
     let day = '';
