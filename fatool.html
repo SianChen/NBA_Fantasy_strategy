@@ -219,7 +219,7 @@ function suggest(){
   const base=pool(T[team],per);const M=D.mx[team];const B=M?mxProb(M.fa):null;
   const drops=base.filter(p=>p.slot!=='IL'&&p.slot!=='IL+');
   const rows=[];
-  D.fa.forEach(F=>{const x=fst(F,per);if(F[3]==='O'||!x.s||val(x.s)===null)return;const ra=remF(F);
+  D.fa.forEach(F=>{const x=fst(F,per);if(F[3]==='O'||F[5]<2||F[7]<4||!x.s||val(x.s)===null)return;/* 出賽門檻：近 7 天 ≥2、近 14 天 ≥4 場才推薦 */const ra=remF(F);
     drops.forEach(p=>{const m=evalMove(F,p.n,base);const w=M?mxMove(F,p.n):null;const dpw=w?w.pw-B.pw:0,dew=w?w.ew-B.ew:0;
       if(w?(dew<=0.001&&dpw<=0.0005):(m.pts<=0||m.up<=m.dn))return;rows.push({F,p,m,w,dpw,dew,ra,rd:remP(p.nba)});});});
   rows.sort((a,b)=>(Math.abs(b.dpw-a.dpw)>=.005?b.dpw-a.dpw:0)||(b.dew-a.dew)||(b.m.pts-a.m.pts)||(b.ra-b.rd)-(a.ra-a.rd));
