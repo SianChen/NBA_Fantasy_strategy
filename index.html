@@ -2214,6 +2214,22 @@ opts();draw();
 })();
 </script>
 
+
+<script>
+(function(){
+  var KEY='rrSel';
+  function apply(k){
+    document.querySelectorAll('.rrv').forEach(function(x){ x.classList.toggle('on', x.dataset.rng===k); });
+    document.querySelectorAll('.rrbar button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.rng===k ? 'true':'false'); });
+    try{ localStorage.setItem(KEY,k); }catch(e){}
+  }
+  var init='w2'; try{ init=localStorage.getItem(KEY)||'w2'; }catch(e){}
+  if(!document.querySelector('.rrbar button[data-rng="'+init+'"]')) init='w2';
+  document.querySelectorAll('.rrbar button').forEach(function(b){ b.addEventListener('click',function(){ apply(b.dataset.rng); }); });
+  apply(init);
+})();
+</script>
+
 <script>
 (function(){
   var KEY='rngSel';
