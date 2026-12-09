@@ -8,6 +8,8 @@
   const tx = c => (c ? c.textContent.replace(/\s+/g, ' ').trim() : '');
   const s11 = parts => { const s = parts.join(' ').replace(/\//g, ' ').trim(); return /(^| )-( |$)/.test(s) || !/\d/.test(s) ? null : s.split(' ').map(Number); };
   const f1 = a => a.map(v => v.toFixed(1)).join(' ');
+  // 12/9 起 Yahoo 在表格多了 Pos Rank 欄，分鐘與九類欄位往右移一格；依表頭判斷位移
+  const kOf = tb => [...tb.querySelectorAll('thead th')].some(th => /Pos Rank/.test(th.textContent)) ? 1 : 0;
   const PID = {};
   const pid = a => { const m = (a && a.getAttribute('href') || '').match(/players\/(\d+)/); if (m) PID[tx(a)] = m[1]; };
   try {
@@ -18,16 +20,17 @@
       for (const per of ['AS_2026', 'AL7']) {
         const d = await get(`${base}/${t}?stat1=S&stat2=${per}`);
         const tb = d.querySelector('#statTable0'); if (!tb) { log('no table ' + t); continue; }
+        const k = kOf(tb);
         for (const r of tb.querySelectorAll('tbody tr')) {
           const x = [...r.cells]; const pi = x.findIndex(c => c.querySelector('a.name')); if (pi < 0) continue;
           const o = pi === 2 ? 0 : 1; const pc = x[pi]; const a = pc.querySelector('a.name'); pid(a);
-          const st = s11([tx(x[10 + o]), tx(x[12 + o]), ...[14, 15, 16, 17, 18, 19, 20].map(k => tx(x[k + o]))]);
+          const st = s11([tx(x[10 + o + k]), tx(x[12 + o + k]), ...[14, 15, 16, 17, 18, 19, 20].map(j => tx(x[j + o + k]))]);
           const gp = +tx(x[3 + o]) || 0;
           if (per === 'AS_2026') {
             const [nba, pos] = tx(pc.querySelector('span.Fz-xxs:not(.ysf-player-status)')).split(' - ');
             const slot = (tx(x[0]).match(/^(PG|SG|G|SF|PF|F|C|Util|BN|IL\+|IL)/) || [, tx(x[0])])[1];
-            rows.push([slot, tx(a), (nba || '') + ' ' + (pos || ''), tx(pc.querySelector('.ysf-player-status')), gp || '-', tx(x[5 + o]), tx(x[6 + o]), gp ? tx(x[9 + o]) : '-', st && gp ? f1(st) : '-'].join('|'));
-          } else l7.push(gp && st ? `${gp}|${tx(x[9 + o])}|${f1(st)}` : '0|-|-');
+            rows.push([slot, tx(a), (nba || '') + ' ' + (pos || ''), tx(pc.querySelector('.ysf-player-status')), gp || '-', tx(x[5 + o]), tx(x[6 + o]), gp ? tx(x[9 + o + k]) : '-', st && gp ? f1(st) : '-'].join('|'));
+          } else l7.push(gp && st ? `${gp}|${tx(x[9 + o + k])}|${f1(st)}` : '0|-|-');
         }
       }
       T += `T${t}\n` + rows.join('\n') + '\n'; Ls += `L${t}\n` + l7.join('\n') + '\n';
@@ -62,18 +65,19 @@
           d = await get(`${base}/players?${q}&count=${c}`);
           const tb0 = [...d.querySelectorAll('table')].find(x => /FGM\/A/.test(x.textContent)); if (!tb0) break;
           const rr = [...tb0.querySelectorAll('tbody tr')].map(r => [...r.cells]).filter(x => x.length >= 21);
-          if (rr.length === 0 || rr.some(x => /\d/.test(tx(x[15])))) break;
+          const k0 = kOf(tb0); if (rr.length === 0 || rr.some(x => /\d/.test(tx(x[15 + k0])))) break;
           log('retry ' + q + ' ' + c); await sleep(1500);
         }
         const tb = [...d.querySelectorAll('table')].find(x => /FGM\/A/.test(x.textContent)); if (!tb) break;
+        const k = kOf(tb);
         let n = 0;
         for (const r of tb.querySelectorAll('tbody tr')) {
           const x = [...r.cells]; if (x.length < 21) continue; n++;
           const pc = x[2]; const a = pc.querySelector('a.name'); pid(a);
           const [nba, pos] = tx(pc.querySelector('span.Fz-xxs:not(.ysf-player-status)')).split(' - ');
-          const rawp = [tx(x[10]), tx(x[12]), ...[14, 15, 16, 17, 18, 19, 20].map(i => tx(x[i]))].join(' ');
-          res.push({ n: tx(a), tp: (nba || '') + ' ' + (pos || ''), st: tx(pc.querySelector('.ysf-player-status')), own: tx(x[4]), gp: +tx(x[5]) || 0, rk: tx(x[7]), pct: tx(x[8]), mpg: tx(x[9]), raw: /\d/.test(rawp) && !/(^| )-( |$)/.test(rawp) ? rawp : null,
-            s: s11([tx(x[10]), tx(x[12]), ...[14, 15, 16, 17, 18, 19, 20].map(i => tx(x[i]))]) });
+          const rawp = [tx(x[10 + k]), tx(x[12 + k]), ...[14, 15, 16, 17, 18, 19, 20].map(i => tx(x[i + k]))].join(' ');
+          res.push({ n: tx(a), tp: (nba || '') + ' ' + (pos || ''), st: tx(pc.querySelector('.ysf-player-status')), own: tx(x[4]), gp: +tx(x[5]) || 0, rk: tx(x[7]), pct: tx(x[8]), mpg: tx(x[9 + k]), raw: /\d/.test(rawp) && !/(^| )-( |$)/.test(rawp) ? rawp : null,
+            s: s11([tx(x[10 + k]), tx(x[12 + k]), ...[14, 15, 16, 17, 18, 19, 20].map(i => tx(x[i + k]))]) });
         }
         if (n < 25) break;
       }
