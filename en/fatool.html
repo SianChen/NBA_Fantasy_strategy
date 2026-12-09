@@ -491,12 +491,12 @@ go();
   document.addEventListener('copy', function (e) { ev('copy/' + secOf(e.target && e.target.parentElement || document.body), '複製文字'); }, { passive: true });
   addEventListener('beforeprint', function () { ev('print', '列印'); });
 
-  // ---- 章節曝光 (看到 40% 以上記一次)＋ 最後停留章節
+  // ---- 章節曝光 (章節經過畫面中間就記一次)＋ 最後停留章節
   var lastSec = 'top';
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (x) { if (x.isIntersecting) { var id = x.target.id; lastSec = id; ev('view/' + id, '看到章節: ' + id, true); } });
-    }, { threshold: 0.4 });
+    }, { rootMargin: '-35% 0px -60% 0px', threshold: 0 });   // 畫面中間 5% 的帶狀區: 長章節也記得到 (12/10 起; 之前用 40% 門檻, 長章節在手機上永遠記不到)
     idle(function () { document.querySelectorAll('section[id], .histdiv[id], main > [id]').forEach(function (s) { io.observe(s); }); });
   }
 
