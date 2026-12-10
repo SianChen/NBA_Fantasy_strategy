@@ -113,7 +113,7 @@
     log('rk ' + rkr.split('\n').length);
     // 單日：一定要翻完全部頁數（約 700 人），只收當天有上場分鐘的球員。12/7 曾因只抓前 300 名而漏掉 Ace Bailey 等人。
     let day = '';
-    { const L5 = await plist(`status=ALL&stat1=S_L&date=${DAYQ}&pos=P&sort=OR&sdir=1`, 750); for (const p of L5) if (p.mpg && p.mpg !== '-' && p.mpg !== '0' && p.s) day += `${p.n}|${p.tp}|${p.st}|${p.own}|${p.mpg}|${p.s.join(' ')}\n`; }
+    if (!window.__SKIPDAY) { try { const L5 = await plist(`status=ALL&stat1=S_L&date=${DAYQ}&pos=P&sort=OR&sdir=1`, 750); for (const p of L5) if (p.mpg && p.mpg !== '-' && p.mpg !== '0' && p.s) day += `${p.n}|${p.tp}|${p.st}|${p.own}|${p.mpg}|${p.s.join(' ')}\n`; } catch (e) { log('day failed ' + e.message); } }  // 單日失敗不擋其他資料
     log('day ' + day.split('\n').length);
     const A = `@@FILE r23_rost.txt\n${rost}@@FILE r17_w7.txt\n${mw}@@FILE r17_score.txt\n${msc}`;
     const B = `@@FILE fa.txt\n${fa}@@FILE fa_per1206.txt\n${faper}@@FILE txraw.txt\n${txr}@@FILE pids_new.txt\n${pids}@@FILE fa_l30_1205.txt\n${l30}`;
