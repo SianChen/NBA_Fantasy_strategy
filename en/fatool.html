@@ -127,7 +127,7 @@ h3.cmph{margin-top:20px}.out{color:var(--bad);text-decoration:line-through}
 <body>
 <div class="wrap">
   <div class="top" style="row-gap:6px"><nav class="langsw" style="order:3;flex-basis:100%;margin:0" aria-label="Language"><a href="../fatool.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">中文</a><a href="../en/fatool.html" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a></nav><script>document.querySelectorAll('.langsw a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})});</script><h1>Waiver Sim</h1><a href="index.html">← Back to report</a></div>
-  <p class="lede" id="lede">Pick a team, an available player to add and a player to drop, and compare the per-game nine-category totals of "all healthy players" before and after, plus the rank change among 12 teams.</p>
+  <p class="lede" id="lede">Pick a team, a player to pick up and a player to drop, and compare the nine-category totals of the "top 13 by per-game value" before and after the move, plus the change in rank among the 12 teams.</p>
   <div class="grid">
     <div class="panel ctl">
       <label for="team">Team</label><select id="team"></select>
@@ -143,7 +143,7 @@ h3.cmph{margin-top:20px}.out{color:var(--bad);text-decoration:line-through}
       <div class="plist" id="plist" role="listbox" aria-label="Available players"></div>
       <label for="drop">Drop</label><select id="drop"></select>
       <p class="warn" id="warn" hidden></p>
-      <p class="note">Healthy = not marked O and not on IL (Q still counts). A player counts once he has at least 1 game in the period; small samples get a warning. The available list is the season top 50 plus the best available players over the last 7 days.</p>
+      <p class="note">When comparing categories with other teams, every team uses its top 13 by per-game value (injured and IL players count too), so nobody is reduced to a healthy-only roster because of injuries. Only this week's matchup simulation starts healthy players alone (not tagged O, not on IL; Q still counts), because injured players won't play. Any player with at least 1 game in the period counts; small samples get a warning. The pickup list is the season's top 50 plus the best available players over the last 7 days.</p>
       <p class="note" id="schn"></p>
       <button type="button" class="reset" id="reset">Reset to this team's default</button>
     </div>
@@ -158,7 +158,7 @@ h3.cmph{margin-top:20px}.out{color:var(--bad);text-decoration:line-through}
         <p class="cmpn" id="cmpn" hidden></p>
         <div class="scroll" style="margin-top:6px"><table class="cmp"><thead id="cmphd"></thead><tbody id="cmp"></tbody></table></div>
         <div class="cols">
-          <div><h3>Healthy players counted (after)</h3><ol id="top10"></ol></div>
+          <div><h3>The top 13 counted (after the move)</h3><ol id="top10"></ol></div>
           <div><h3>This move</h3><div id="move"></div></div>
         </div>
       </div>
@@ -182,7 +182,7 @@ const tm=t=>`<span class="tm" style="--tc:light-dark(${t.c},${t.d})">${esc(t.n)}
 const st=(p,k)=>k===7?{g:p[5],s:p[6]}:{g:p[7],s:p[8]};
 const fst=(f,k)=>k===7?{g:f[5],s:f[6]}:{g:f[7],s:f[8]};
 function val(s){if(!s)return null;const c=[s[0]-D.fgp*s[1],s[2]-D.ftp*s[3],s[4],s[5],s[6],s[7],s[8],s[9],-s[10]];return c.reduce((z,x,i)=>{const q=(x-D.mu[i])/D.sd[i];return z+(i===8?Math.min(q,0):q);},0);}/* 失誤只扣不加 */
-function top10(list){return list.filter(x=>x.s&&x.ok).sort((a,b)=>b.v-a.v);}  // 所有健康球員 (有該期間數據)
+function top10(list){return list.filter(x=>x.s).sort((a,b)=>b.v-a.v).slice(0,13);}  // 球隊九類比較: 每場價值前 13 人, 含傷停, IL (和其他隊同一標準)
 function sum(list){const a=Array(11).fill(0);list.forEach(x=>x.s.forEach((v,i)=>a[i]+=v));return a;}
 function cats(a){return[a[1]?a[0]/a[1]:0,a[3]?a[2]/a[3]:0,a[4],a[5],a[6],a[7],a[8],a[9],a[10]];}
 function pool(t,k){return t.p.map(p=>{const x=st(p,k);return{n:p[0],nba:p[1],slot:p[2],st:p[3],s:x.s,g:x.g,v:val(x.s),ok:!!(p[4]&&x.s&&x.g>=1)};});}
@@ -274,10 +274,10 @@ function run(){
   const up=ra.filter((r,i)=>r<rb[i]).length,dn=ra.filter((r,i)=>r>rb[i]).length;
   const dropTxt=drop?`drop ${esc(drop)}`:'Use open slot';
   const inTop=ta.includes(addP);
-  $('head').innerHTML=inTop?`${tm(me)} adds ${esc(add)}, ${dropTxt}: category ranks ${up} up, ${dn} down`:`${esc(add)} is injured or has no stats in the last ${per} days, so he does not count toward ${tm(me)}'s categories`;
+  $('head').innerHTML=inTop?`${tm(me)} adds ${esc(add)}, ${dropTxt}: category ranks ${up} up, ${dn} down`:`${esc(add)} has no last-${per}-day stats or doesn't make ${tm(me)}'s top 13, so the categories don't change`;
   $('sub').textContent=`Last ${per} days, per-game totals; data read ${D.date}.`;
   const w=[];
-  if(F[3]==='O')w.push(`${add} is marked O (out) and is not counted in the healthy roster.`);
+  if(F[3]==='O')w.push(`${add} is listed O (out): he still counts in the category comparison, but this week's matchup simulation won't start him.`);
   if(fx.g<MIN[per])w.push(`${add} has only ${fx.g} games in the last ${per} days; small sample.`);
   if(F[4].startsWith('waiver'))w.push(`${add} is on waivers until ${F[4].slice(7)}.`);
   $('warn').hidden=!w.length;$('warn').textContent=w.join(' ');
@@ -305,7 +305,7 @@ function run(){
   html+=`<tr><td><b>Value (total)</b></td><td><b>${av===null?'—':(av>=0?'+':'−')+Math.abs(av).toFixed(1)}</b></td>${dP?`<td><b>${bv===null?'—':(bv>=0?'+':'−')+Math.abs(bv).toFixed(1)}</b></td><td class="${av!==null&&bv!==null?(av>bv?'up':'dn'):''}"><b>${av!==null&&bv!==null?(av-bv>=0?'+':'−')+Math.abs(av-bv).toFixed(1):'—'}</b></td>`:''}</tr>`;
   $('cmp').innerHTML=html;
   const outP=tb.filter(p=>!ta.includes(p));
-  $('move').innerHTML=`<p>Add <b>${esc(add)}</b> (${esc(F[1])}, last ${per} days ${addP.v===null?'No data':(addP.v>=0?'+':'−')+Math.abs(addP.v).toFixed(1)}, ${fx.g} G)${drop?`, dropping <b>${esc(drop)}</b>`:''}.</p>`+(dP?`<p>This week (${D.wk}): ${esc(add)} has ${rA} games left, ${esc(dP.n)} has ${rD}: ${rA===rD?'same number of games':rA>rD?`${rA-rD} more game(s)`:`${rD-rA} fewer game(s)`}.</p>`:`<p>This week (${D.wk}): ${esc(add)} has ${rA} games left.</p>`)+(()=>{const M=D.mx[team];if(!M)return'';const B0=mxProb(M.fa),A0=mxMove(F,drop);const lab=['FG%','FT%','3PM','PTS','REB','AST','STL','BLK','TO'];const ch=lab.map((c,i)=>[c,A0.ps[i]-B0.ps[i]]).filter(x=>Math.abs(x[1])>=.02).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,4).map(x=>`${x[0]} ${sgn(x[1]*100,0)}%`).join(', ');return`<p>This week vs ${tm(T[M.o])}: win odds ${pct(B0.pw)} → <b>${pct(A0.pw)}</b>, expected categories ${B0.ew.toFixed(1)} → ${A0.ew.toFixed(1)}${ch?` (${ch})`:''}. In the daily-lineup simulation ${esc(add)} starts ${A0.gs} games${drop?`; ${esc(drop)} was projected to start ${A0.gd}`:''}.</p>`;})()+`<p>Healthy players counted: ${tb.length} before → ${ta.length} after.</p>`;
+  $('move').innerHTML=`<p>Add <b>${esc(add)}</b> (${esc(F[1])}, last ${per} days ${addP.v===null?'No data':(addP.v>=0?'+':'−')+Math.abs(addP.v).toFixed(1)}, ${fx.g} G)${drop?`, dropping <b>${esc(drop)}</b>`:''}.</p>`+(dP?`<p>This week (${D.wk}): ${esc(add)} has ${rA} games left, ${esc(dP.n)} has ${rD}: ${rA===rD?'same number of games':rA>rD?`${rA-rD} more game(s)`:`${rD-rA} fewer game(s)`}.</p>`:`<p>This week (${D.wk}): ${esc(add)} has ${rA} games left.</p>`)+(()=>{const M=D.mx[team];if(!M)return'';const B0=mxProb(M.fa),A0=mxMove(F,drop);const lab=['FG%','FT%','3PM','PTS','REB','AST','STL','BLK','TO'];const ch=lab.map((c,i)=>[c,A0.ps[i]-B0.ps[i]]).filter(x=>Math.abs(x[1])>=.02).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,4).map(x=>`${x[0]} ${sgn(x[1]*100,0)}%`).join(', ');return`<p>This week vs ${tm(T[M.o])}: win odds ${pct(B0.pw)} → <b>${pct(A0.pw)}</b>, expected categories ${B0.ew.toFixed(1)} → ${A0.ew.toFixed(1)}${ch?` (${ch})`:''}. In the daily-lineup simulation ${esc(add)} starts ${A0.gs} games${drop?`; ${esc(drop)} was projected to start ${A0.gd}`:''}.</p>`;})()+`<p>The category comparison uses the top 13 by per-game value (injured included): ${ta.length} players before and after.</p>`;
 }
 function go(){fill();run();}
 $('schn').textContent=`Games left this week: ${D.wk} (US Eastern dates, including today's games not yet played), from the ESPN schedule; ${D.tbd}. Waiver players only count games from the day they clear.`;
@@ -398,8 +398,6 @@ go();
   addEventListener('resize',function(){ if(cur&&!pop.hidden) place(cur); });
 })();
 </script>
-
-
 
 <script id="gc-track">
 /* GoatCounter 埋點: 腳本延後到 load＋閒置時才非同步載入; 所有事件用委派監聽 (passive), 送出排在 requestIdleCallback, 不阻塞主線程 */

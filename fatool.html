@@ -127,7 +127,7 @@ h3.cmph{margin-top:20px}.out{color:var(--bad);text-decoration:line-through}
 <body>
 <div class="wrap">
   <div class="top" style="row-gap:6px"><nav class="langsw" style="order:3;flex-basis:100%;margin:0" aria-label="Language"><a href="fatool.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant" aria-current="page">中文</a><a href="en/fatool.html" hreflang="en" lang="en" data-lang="en">English</a></nav><script>document.querySelectorAll('.langsw a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}})});</script><h1>撿人模擬</h1><a href="./">← 回週報</a></div>
-  <p class="lede" id="lede">選一隊、要撿的可撿球員和要放掉的人，比較加入前後「所有健康球員」每場九類合計，以及在 12 隊中的名次變化。</p>
+  <p class="lede" id="lede">選一隊、要撿的可撿球員和要放掉的人，比較加入前後「每場價值前 13 人」的九類合計，以及在 12 隊中的名次變化。</p>
   <div class="grid">
     <div class="panel ctl">
       <label for="team">隊伍</label><select id="team"></select>
@@ -143,7 +143,7 @@ h3.cmph{margin-top:20px}.out{color:var(--bad);text-decoration:line-through}
       <div class="plist" id="plist" role="listbox" aria-label="可撿球員"></div>
       <label for="drop">放掉</label><select id="drop"></select>
       <p class="warn" id="warn" hidden></p>
-      <p class="note">健康＝沒有標示 O、不在 IL（Q 照算）。該期間至少出賽 1 場就計入；場次太少會提醒。可撿名單是本季前 50 名加上近 7 天表現最好的可撿球員。</p>
+      <p class="note">和其他隊比較九類時，每隊一律取每場價值前 13 人（傷停、IL 也算），不會因為有人受傷就只比健康陣容。本週對戰模擬才只排健康球員（沒有標示 O、不在 IL，Q 照算），因為傷停的人不會上場。該期間至少出賽 1 場就計入；場次太少會提醒。可撿名單是本季前 50 名加上近 7 天表現最好的可撿球員。</p>
       <p class="note" id="schn"></p>
       <button type="button" class="reset" id="reset">換回這隊的預設</button>
     </div>
@@ -158,7 +158,7 @@ h3.cmph{margin-top:20px}.out{color:var(--bad);text-decoration:line-through}
         <p class="cmpn" id="cmpn" hidden></p>
         <div class="scroll" style="margin-top:6px"><table class="cmp"><thead id="cmphd"></thead><tbody id="cmp"></tbody></table></div>
         <div class="cols">
-          <div><h3>計入的健康球員（加入後）</h3><ol id="top10"></ol></div>
+          <div><h3>計入的前 13 人（加入後）</h3><ol id="top10"></ol></div>
           <div><h3>這筆異動</h3><div id="move"></div></div>
         </div>
       </div>
@@ -182,7 +182,7 @@ const tm=t=>`<span class="tm" style="--tc:light-dark(${t.c},${t.d})">${esc(t.n)}
 const st=(p,k)=>k===7?{g:p[5],s:p[6]}:{g:p[7],s:p[8]};
 const fst=(f,k)=>k===7?{g:f[5],s:f[6]}:{g:f[7],s:f[8]};
 function val(s){if(!s)return null;const c=[s[0]-D.fgp*s[1],s[2]-D.ftp*s[3],s[4],s[5],s[6],s[7],s[8],s[9],-s[10]];return c.reduce((z,x,i)=>{const q=(x-D.mu[i])/D.sd[i];return z+(i===8?Math.min(q,0):q);},0);}/* 失誤只扣不加 */
-function top10(list){return list.filter(x=>x.s&&x.ok).sort((a,b)=>b.v-a.v);}  // 所有健康球員（有該期間數據）
+function top10(list){return list.filter(x=>x.s).sort((a,b)=>b.v-a.v).slice(0,13);}  // 球隊九類比較：每場價值前 13 人，含傷停、IL（和其他隊同一標準）
 function sum(list){const a=Array(11).fill(0);list.forEach(x=>x.s.forEach((v,i)=>a[i]+=v));return a;}
 function cats(a){return[a[1]?a[0]/a[1]:0,a[3]?a[2]/a[3]:0,a[4],a[5],a[6],a[7],a[8],a[9],a[10]];}
 function pool(t,k){return t.p.map(p=>{const x=st(p,k);return{n:p[0],nba:p[1],slot:p[2],st:p[3],s:x.s,g:x.g,v:val(x.s),ok:!!(p[4]&&x.s&&x.g>=1)};});}
@@ -274,10 +274,10 @@ function run(){
   const up=ra.filter((r,i)=>r<rb[i]).length,dn=ra.filter((r,i)=>r>rb[i]).length;
   const dropTxt=drop?`換掉 ${esc(drop)}`:'用空位';
   const inTop=ta.includes(addP);
-  $('head').innerHTML=inTop?`${tm(me)} 撿 ${esc(add)}、${dropTxt}：九類名次 ${up} 升 ${dn} 降`:`${esc(add)} 目前傷停或沒有近 ${per} 天數據，不計入 ${tm(me)} 的九類`;
+  $('head').innerHTML=inTop?`${tm(me)} 撿 ${esc(add)}、${dropTxt}：九類名次 ${up} 升 ${dn} 降`:`${esc(add)} 沒有近 ${per} 天數據，或排不進 ${tm(me)} 的前 13 人，不影響九類`;
   $('sub').textContent=`近 ${per} 天每場合計，資料讀取於 ${D.date}。`;
   const w=[];
-  if(F[3]==='O')w.push(`${add} 目前標示 O（傷停），不算進健康陣容。`);
+  if(F[3]==='O')w.push(`${add} 目前標示 O（傷停）：九類比較照算，但本週對戰模擬不會排他上場。`);
   if(fx.g<MIN[per])w.push(`${add} 近 ${per} 天只有 ${fx.g} 場，樣本很小。`);
   if(F[4].startsWith('waiver'))w.push(`${add} 在 waiver，${F[4].slice(7)} 才清空。`);
   $('warn').hidden=!w.length;$('warn').textContent=w.join(' ');
@@ -305,7 +305,7 @@ function run(){
   html+=`<tr><td><b>價值（總分）</b></td><td><b>${av===null?'—':(av>=0?'+':'−')+Math.abs(av).toFixed(1)}</b></td>${dP?`<td><b>${bv===null?'—':(bv>=0?'+':'−')+Math.abs(bv).toFixed(1)}</b></td><td class="${av!==null&&bv!==null?(av>bv?'up':'dn'):''}"><b>${av!==null&&bv!==null?(av-bv>=0?'+':'−')+Math.abs(av-bv).toFixed(1):'—'}</b></td>`:''}</tr>`;
   $('cmp').innerHTML=html;
   const outP=tb.filter(p=>!ta.includes(p));
-  $('move').innerHTML=`<p>撿進 <b>${esc(add)}</b>（${esc(F[1])}，近 ${per} 天 ${addP.v===null?'無數據':(addP.v>=0?'+':'−')+Math.abs(addP.v).toFixed(1)}，${fx.g} 場）${drop?`，放掉 <b>${esc(drop)}</b>`:''}。</p>`+(dP?`<p>本週（${D.wk}）${esc(add)} 剩 ${rA} 場、${esc(dP.n)} 剩 ${rD} 場：${rA===rD?'出賽數打平':rA>rD?`多打 ${rA-rD} 場`:`少打 ${rD-rA} 場`}。</p>`:`<p>本週（${D.wk}）${esc(add)} 剩 ${rA} 場。</p>`)+(()=>{const M=D.mx[team];if(!M)return'';const B0=mxProb(M.fa),A0=mxMove(F,drop);const lab=['FG%','FT%','三分','得分','籃板','助攻','抄截','阻攻','失誤'];const ch=lab.map((c,i)=>[c,A0.ps[i]-B0.ps[i]]).filter(x=>Math.abs(x[1])>=.02).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,4).map(x=>`${x[0]} ${sgn(x[1]*100,0)}%`).join('、');return`<p>本週對 ${tm(T[M.o])}：勝率 ${pct(B0.pw)} → <b>${pct(A0.pw)}</b>，期望贏 ${B0.ew.toFixed(1)} → ${A0.ew.toFixed(1)} 類${ch?`（${ch}）`:''}。依每日先發模擬，${esc(add)} 預計先發 ${A0.gs} 場${drop?`，${esc(drop)} 原本預計先發 ${A0.gd} 場`:''}。</p>`;})()+`<p>計入團隊的健康球員：加入前 ${tb.length} 人 → 加入後 ${ta.length} 人。</p>`;
+  $('move').innerHTML=`<p>撿進 <b>${esc(add)}</b>（${esc(F[1])}，近 ${per} 天 ${addP.v===null?'無數據':(addP.v>=0?'+':'−')+Math.abs(addP.v).toFixed(1)}，${fx.g} 場）${drop?`，放掉 <b>${esc(drop)}</b>`:''}。</p>`+(dP?`<p>本週（${D.wk}）${esc(add)} 剩 ${rA} 場、${esc(dP.n)} 剩 ${rD} 場：${rA===rD?'出賽數打平':rA>rD?`多打 ${rA-rD} 場`:`少打 ${rD-rA} 場`}。</p>`:`<p>本週（${D.wk}）${esc(add)} 剩 ${rA} 場。</p>`)+(()=>{const M=D.mx[team];if(!M)return'';const B0=mxProb(M.fa),A0=mxMove(F,drop);const lab=['FG%','FT%','三分','得分','籃板','助攻','抄截','阻攻','失誤'];const ch=lab.map((c,i)=>[c,A0.ps[i]-B0.ps[i]]).filter(x=>Math.abs(x[1])>=.02).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,4).map(x=>`${x[0]} ${sgn(x[1]*100,0)}%`).join('、');return`<p>本週對 ${tm(T[M.o])}：勝率 ${pct(B0.pw)} → <b>${pct(A0.pw)}</b>，期望贏 ${B0.ew.toFixed(1)} → ${A0.ew.toFixed(1)} 類${ch?`（${ch}）`:''}。依每日先發模擬，${esc(add)} 預計先發 ${A0.gs} 場${drop?`，${esc(drop)} 原本預計先發 ${A0.gd} 場`:''}。</p>`;})()+`<p>九類比較取每場價值前 13 人（含傷停），加入前後都是 ${ta.length} 人。</p>`;
 }
 function go(){fill();run();}
 $('schn').textContent=`本週剩餘場次：${D.wk}（美東日期，含今天未開打的比賽），依 ESPN 賽程；${D.tbd}。waiver 球員只算清空日起的場次。`;
@@ -398,8 +398,6 @@ go();
   addEventListener('resize',function(){ if(cur&&!pop.hidden) place(cur); });
 })();
 </script>
-
-
 
 <script id="gc-track">
 /* GoatCounter 埋點：腳本延後到 load＋閒置時才非同步載入；所有事件用委派監聽（passive），送出排在 requestIdleCallback，不阻塞主線程 */
