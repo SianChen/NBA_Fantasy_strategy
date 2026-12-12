@@ -2,6 +2,7 @@
 "\">到撿人模擬試撿 →</a>": "\">Try it in Waiver Sim →</a>",
 "/\" target=\"_blank\" rel=\"noopener\">Yahoo 球員頁 ↗</a>": "/\" target=\"_blank\" rel=\"noopener\">Yahoo player page ↗</a>",
 "</b>：預估": "</b>: est.",
+"</td><td>{0}</td><td colspan=\"10\" class=\"pm\">這段期間沒有出賽</td></tr>": "</td><td>{0}</td><td colspan=\"10\" class=\"pm\">No games in this period</td></tr>",
 "<0></0><2><3>第 {0}</3><5>第 {1}</5></2><8></8>": "<0></0><2><3>#{0}</3><5>#{1}</5></2><8></8>",
 "<0>{0} 之後</0>": "<0>after {0}</0>",
 "<0>{0} 人預估 {1} 前回來</0>（{L0} 加上 {2} 那一大批）；<2>{3} 人 {4}–{5}，還趕得上第 {6} 週</2>（{L1} {7}，{L2}、{L3} {8}）；<4>{9} 人缺到第 {10} 週以後，這週直接當他們不存在</4>：{L4}、{L5} {11}，{L6} {12}，{L7} {13}，{L8}、{L9} {14}，{L10}、{L11}、{L12} {15} 月，{L13} {16}，{L14}、{L15} {17} 月底，{L16}、{L17} {18} 月。": "<0>{0} expected back by {1}</0> (the {L0} crowd plus the big {2} batch); <2>{3} between {4} and {5}, still in time for week {6}</2> ({L1} {7}; {L2}, {L3} {8}); <4>{9} out beyond week {10}, so just pretend they don't exist this week</4>: {L4}, {L5} {11}; {L6} {12}; {L7} {13}; {L8}, {L9} {14}; {L10}, {L11}, {L12} month {15}; {L13} {16}; {L14}, {L15} end of month {17}; {L16}, {L17} month {18}.",
