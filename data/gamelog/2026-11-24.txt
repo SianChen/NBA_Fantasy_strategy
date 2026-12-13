@@ -1,0 +1,70 @@
+Nikola Jokić|32|6/14|5/5|1|18|11|5|1|0|5
+Jayson Tatum|37|13/25|9/14|6|41|6|8|1|2|3
+Cooper Flagg|31|8/17|7/9|1|24|6|12|0|0|1
+Anthony Davis|37|12/21|8/10|1|33|13|1|2|1|2
+Jamal Murray|36|6/17|6/6|2|20|2|3|0|2|2
+Franz Wagner|38|9/20|2/2|0|20|9|6|0|1|2
+Paul George|33|11/20|0/0|6|28|4|9|1|0|1
+Kyrie Irving|34|5/19|0/0|1|11|5|6|1|1|1
+Desmond Bane|34|8/13|1/1|4|21|1|5|1|0|4
+Trae Young|35|4/9|8/9|1|17|0|12|2|0|1
+Derrick White|30|2/10|0/0|2|6|7|5|1|0|0
+Ausar Thompson|31|3/3|0/0|0|6|10|7|1|4|2
+Kyshawn George|38|9/20|2/2|4|24|9|3|1|0|1
+Payton Pritchard|28|4/14|2/2|4|14|4|2|1|0|2
+Anthony Black|28|2/8|1/3|0|5|4|2|0|1|5
+AJ Dybantsa|41|7/18|4/5|2|20|11|7|0|0|3
+Alex Sarr|24|3/6|0/0|1|7|2|0|0|1|0
+Christian Braun|29|5/8|2/2|3|15|2|4|1|1|1
+Wendell Carter Jr.|38|3/10|2/2|1|9|13|2|3|0|1
+Daniss Jenkins|35|6/16|2/2|1|15|4|10|2|0|5
+John Collins|26|3/5|4/5|2|12|4|0|0|2|2
+Daniel Gafford|27|6/8|1/4|0|13|6|3|1|2|2
+Neemias Queta|25|9/11|3/3|0|21|5|2|1|2|2
+P.J. Washington|25|6/11|1/2|1|14|6|0|2|1|0
+Jalen Suggs|33|2/8|0/0|0|4|3|5|2|0|3
+Tristan da Silva|33|6/13|0/0|4|16|3|1|0|0|1
+Cameron Johnson|34|5/15|3/4|4|17|5|3|0|0|2
+Paul Reed|22|3/6|3/5|0|9|6|1|2|0|2
+Aaron Gordon|24|0/3|1/2|0|1|3|3|0|1|0
+Naji Marshall|22|6/13|1/1|1|14|1|2|1|0|1
+DeMar DeRozan|17|4/8|1/1|0|9|5|1|1|0|2
+Bilal Coulibaly|22|4/7|0/0|2|10|3|1|0|0|1
+Deandre Ayton|5|0/1|0/0|0|0|2|0|0|0|1
+Hugo González|9|0/1|0/0|0|0|5|0|0|1|0
+Zaccharie Risacher|21|5/8|1/2|1|12|6|1|1|1|1
+Morez Johnson Jr.|19|4/7|0/0|1|9|10|1|1|0|2
+Baylor Scheierman|19|2/7|2/2|2|8|4|1|0|0|1
+Sam Hauser|22|1/4|1/2|1|4|3|1|1|1|0
+Kevin Huerter|32|6/10|0/0|1|13|6|5|1|0|1
+Will Riley|5|2/4|0/0|1|5|0|0|0|0|0
+Jase Richardson|1|0/0|0/0|0|0|0|0|0|0|0
+Tre Johnson|8|0/3|0/0|0|0|1|0|0|0|2
+Marvin Bagley III|12|4/7|0/0|1|9|3|0|0|0|0
+Trevon Brazile|12|0/0|0/0|0|0|3|0|0|1|1
+Bub Carrington|7|0/1|0/0|0|0|2|0|0|1|0
+Isaiah Joe|30|8/15|0/0|5|21|4|0|1|0|2
+Javonte Green|27|2/5|0/0|2|6|2|1|4|0|1
+Max Christie|4|0/0|2/2|0|2|1|0|0|0|1
+Goga Bitadze|13|1/3|0/0|0|2|8|1|0|1|3
+Ronald Holland II|17|5/9|1/2|2|13|3|1|1|0|0
+Santi Aldama|10|1/2|0/0|1|3|1|0|0|0|1
+Jordan Walsh|5|0/1|0/0|0|0|2|1|0|0|0
+Luka Garza|18|3/3|0/0|1|7|4|0|1|0|1
+Walter Clayton Jr.|14|2/5|0/0|1|5|2|2|1|0|1
+Caleb Martin|30|5/8|0/0|3|13|4|4|5|2|1
+Khris Middleton|18|0/2|0/0|0|0|5|0|0|0|2
+Jevon Carter|19|3/6|0/0|3|9|0|0|2|1|1
+Spencer Jones|22|2/4|2/2|1|7|3|1|1|0|1
+Tyus Jones|12|1/4|0/0|0|2|2|1|0|1|2
+Jamal Cain|1|0/0|0/0|0|0|0|0|0|0|0
+Zeke Nnaji|3|0/3|1/2|0|1|1|0|1|0|0
+Elijah Harkless|14|2/9|1/1|2|7|1|2|0|0|1
+Tre Mann|1|0/0|0/0|0|0|0|1|0|0|0
+Moussa Cisse|2|0/0|0/0|0|0|0|0|0|0|0
+Ron Harper Jr.|8|1/3|0/2|0|2|0|0|0|0|0
+Chaz Lanier|7|1/1|0/0|0|2|2|0|0|0|0
+DaRon Holmes II|3|0/1|0/0|0|0|0|0|1|0|0
+Alex Morales|1|0/2|0/0|0|0|0|0|0|0|0
+Chris Cenac Jr.|6|0/1|0/0|0|0|2|1|1|0|0
+Alpha Diallo|3|1/1|0/0|0|2|1|1|0|0|2

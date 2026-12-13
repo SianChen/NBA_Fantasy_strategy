@@ -1,0 +1,41 @@
+Victor Wembanyama|35|11/24|9/11|4|35|14|1|0|3|4
+Jayson Tatum|37|10/17|6/7|7|33|10|3|2|0|4
+Jalen Johnson|37|5/14|3/3|1|14|7|4|0|0|5
+Dyson Daniels|36|4/10|3/3|0|11|10|4|2|0|4
+Paul George|34|3/15|2/2|1|9|5|3|3|0|2
+N. Alexander-Walker|36|5/16|9/10|1|20|6|4|0|1|2
+Cedric Coward|34|7/17|0/0|3|17|8|4|1|1|3
+Derrick White|32|5/12|4/6|2|16|1|5|1|1|0
+Onyeka Okongwu|37|7/15|0/0|5|19|14|8|0|0|4
+Dylan Harper|8|2/3|1/1|0|5|1|0|1|0|0
+Stephon Castle|32|4/12|10/11|2|20|4|4|1|1|0
+Payton Pritchard|33|9/19|0/0|2|20|2|5|1|0|2
+De'Aaron Fox|32|4/8|3/4|2|13|4|7|0|0|2
+Devin Vassell|35|6/11|1/1|3|16|3|5|3|3|3
+Zach Edey|19|2/6|1/2|0|5|11|1|1|0|2
+Neemias Queta|27|3/3|1/2|1|8|6|3|0|1|2
+Kingston Flemings|25|1/5|2/2|1|5|0|3|1|0|2
+Jaylen Wells|26|3/13|0/0|1|7|4|1|0|0|2
+Julian Champagnie|32|2/10|0/0|2|6|7|2|0|0|0
+Hugo González|12|3/3|3/4|2|11|1|0|0|1|0
+Scotty Pippen Jr.|18|4/9|1/1|2|11|1|1|0|0|1
+Aaron Wiggins|34|6/18|0/0|4|16|0|2|1|0|0
+Baylor Scheierman|19|1/2|0/0|0|2|2|2|1|0|1
+Isaiah Stewart|20|3/6|2/4|0|8|6|0|0|2|2
+Mitchell Robinson|21|2/3|3/4|0|7|15|0|1|1|1
+Sam Hauser|13|1/5|0/0|1|3|2|1|2|0|0
+Cam Spencer|37|5/13|4/4|1|15|6|6|2|0|1
+Keldon Johnson|16|2/8|2/2|0|6|2|1|1|0|0
+Harrison Barnes|11|0/3|0/2|0|0|2|3|0|0|0
+Jordan Walsh|13|1/3|0/0|0|2|0|0|1|0|0
+Kris Murray|23|2/4|0/0|1|5|1|1|0|0|1
+Taylor Hendricks|28|4/10|2/2|0|10|7|2|0|0|1
+Corey Kispert|24|4/8|2/2|1|11|8|0|0|0|0
+Javon Small|11|1/5|2/2|1|5|3|3|0|0|1
+Quinten Post|1|0/0|0/0|0|0|1|0|0|0|0
+Carter Bryant|17|0/1|0/0|0|0|2|1|0|1|0
+Jordan McLaughlin|11|3/3|0/0|2|8|1|0|1|0|0
+Jahmai Mashack|11|0/1|0/0|0|0|2|2|0|0|0
+Zuby Ejiofor|11|0/2|1/2|0|1|1|0|0|0|0
+Tarris Reed Jr.|11|0/3|0/0|0|0|6|0|0|0|2
+David Jones Garcia|1|0/1|0/0|0|0|2|0|0|0|1

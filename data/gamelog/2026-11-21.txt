@@ -1,0 +1,126 @@
+Victor Wembanyama|32|20/29|5/6|5|50|18|1|4|5|3
+Cooper Flagg|36|6/16|7/13|3|22|6|8|0|1|3
+Tyrese Maxey|36|4/11|9/10|0|17|4|4|0|1|1
+Jalen Brunson|36|11/23|2/3|6|30|7|5|0|0|3
+Deni Avdija|36|7/13|4/7|2|20|9|5|0|2|2
+Domantas Sabonis|32|5/10|5/5|0|15|17|4|0|1|7
+Donovan Clingan|31|9/11|1/1|3|22|13|4|1|1|1
+LaMelo Ball|32|5/10|1/2|1|12|5|7|1|1|3
+Paul George|37|6/21|5/6|2|19|8|5|4|1|3
+Kyrie Irving|35|8/24|6/7|3|25|6|4|0|0|0
+Jaden McDaniels|36|11/17|2/2|1|25|5|4|1|0|3
+Tyler Herro|40|15/23|13/13|7|50|11|7|1|0|2
+LeBron James|35|9/14|3/3|0|21|6|6|3|1|1
+Damian Lillard|33|5/16|4/4|1|15|3|3|0|1|1
+Cedric Coward|30|8/16|3/5|4|23|7|2|4|0|6
+Ty Jerome|27|7/17|1/1|3|18|4|6|2|0|5
+Ayo Dosunmu|34|9/14|0/0|1|19|2|2|3|0|5
+Joel Embiid|34|7/17|12/14|0|26|17|9|0|1|1
+Darius Acuff Jr.|40|7/23|5/7|2|21|6|8|0|0|1
+Stephon Castle|29|7/12|0/0|5|19|3|6|0|0|2
+VJ Edgecombe|38|5/12|5/5|1|16|3|6|2|1|0
+Kel'el Ware|22|3/6|0/0|0|6|8|3|1|1|0
+Ryan Rollins|28|4/9|0/0|0|8|6|1|0|1|1
+Payton Pritchard|34|4/17|1/2|0|9|6|8|0|0|0
+Darius Garland|32|5/10|4/4|2|16|1|2|0|2|3
+Jeremiah Fears|34|9/17|9/10|2|29|5|4|2|0|5
+Zach LaVine|30|4/10|3/4|2|13|3|0|1|1|3
+De'Aaron Fox|26|1/4|3/3|0|5|2|10|0|0|3
+Devin Vassell|26|2/7|4/5|2|10|4|2|0|2|1
+Rudy Gobert|32|2/2|3/4|0|7|11|2|1|3|1
+Josh Hart|35|0/7|0/0|0|0|8|6|2|0|1
+Mikal Bridges|28|5/8|0/0|2|12|2|3|1|0|3
+Zach Edey|23|4/4|0/0|0|8|2|0|2|0|1
+Derik Queen|35|7/16|1/2|0|15|15|0|1|0|3
+Daniel Gafford|31|4/5|2/2|0|10|10|3|2|1|1
+Saddiq Bey|32|1/12|0/1|0|2|4|2|0|0|0
+Neemias Queta|30|5/9|4/10|1|15|7|1|0|2|2
+Jrue Holiday|31|6/14|0/0|1|13|9|7|2|0|2
+Jonathan Kuminga|37|6/9|2/2|2|16|4|2|0|1|4
+Toumani Camara|34|2/10|1/1|1|6|5|0|0|1|3
+Keegan Murray|40|7/14|1/2|0|15|12|0|1|0|4
+Brook Lopez|25|8/15|4/4|1|21|6|0|0|1|4
+Rui Hachimura|29|7/12|1/2|4|19|8|1|0|0|2
+Yves Missi|35|3/8|3/6|0|9|14|1|2|1|0
+Myles Turner|26|1/8|2/2|1|5|6|5|1|4|1
+Jaime Jaquez Jr.|25|4/7|0/0|1|9|0|1|0|0|0
+Kris Dunn|19|1/5|0/0|1|3|4|5|3|0|0
+Brayden Burries|26|12/20|0/1|2|26|8|4|0|1|1
+Scoot Henderson|23|1/8|1/2|0|3|1|1|1|0|3
+Terrence Shannon Jr.|26|6/11|0/0|3|15|5|2|1|0|3
+Jordan Poole|31|9/16|4/4|3|25|3|2|0|0|2
+Jaylen Wells|25|3/11|2/2|0|8|1|0|1|0|0
+Naji Marshall|14|0/5|4/6|0|4|3|1|1|0|0
+Joan Beringer|16|0/0|0/0|0|0|4|0|1|3|1
+Isaiah Jackson|4|0/1|0/0|0|0|0|0|0|1|2
+Kasparas Jakučionis|10|1/6|0/0|0|2|3|3|0|0|3
+Keaton Wagler|19|1/8|4/4|1|7|7|3|1|0|1
+Julian Champagnie|25|3/10|0/0|3|9|3|3|0|1|0
+Derrick Jones Jr.|26|1/7|1/4|1|4|7|1|0|0|1
+Herbert Jones|25|1/8|0/2|0|2|4|2|3|0|2
+Hugo González|17|2/4|0/0|1|5|4|1|0|1|0
+Kyle Kuzma|33|4/16|2/2|2|12|5|1|0|0|0
+Robert Williams III|17|2/2|0/0|0|4|3|0|1|1|0
+Zaccharie Risacher|29|5/11|0/0|1|11|7|1|1|0|0
+Anfernee Simons|26|6/13|2/2|4|18|0|1|0|0|0
+Precious Achiuwa|22|2/2|1/2|0|5|7|1|0|1|1
+De'Andre Hunter|41|5/11|8/9|2|20|6|2|0|1|1
+Morez Johnson Jr.|17|4/9|0/0|1|9|7|2|2|0|1
+Bones Hyland|16|3/8|0/0|1|7|0|4|0|0|0
+Baylor Scheierman|18|2/11|0/0|0|4|3|1|0|0|1
+Isaiah Stewart|21|4/8|2/2|0|10|2|1|0|3|2
+Dylan Cardwell|6|0/0|0/0|0|0|1|0|0|0|0
+Miles McBride|14|1/4|0/0|1|3|0|1|0|1|0
+Sam Hauser|31|5/13|0/0|4|14|6|2|0|0|0
+Malik Monk|10|0/0|3/3|0|3|0|1|0|1|1
+Cam Spencer|30|4/8|1/1|0|9|5|5|2|0|0
+Max Strus|29|1/6|2/2|1|5|6|3|0|0|1
+Gradey Dick|16|3/8|0/0|0|6|5|2|1|0|1
+Kobe Sanders|19|3/10|0/0|3|9|3|1|0|0|0
+Keldon Johnson|23|3/8|2/4|2|10|4|4|0|0|0
+Andre Drummond|23|3/10|0/0|1|7|13|1|1|3|2
+Luke Kornet|10|0/0|0/0|0|0|3|0|0|0|0
+Max Christie|24|5/7|0/0|3|13|4|0|3|1|1
+AJ Green|12|3/3|0/0|3|9|0|0|0|0|0
+K. Caldwell-Pope|35|4/6|0/0|3|11|1|2|0|0|0
+Harrison Barnes|21|1/7|1/2|0|3|5|2|0|0|0
+Dominick Barlow|11|5/6|1/1|1|12|4|1|0|0|1
+Landry Shamet|36|7/14|0/0|6|20|1|3|0|0|0
+Karlo Matković|15|1/4|0/0|1|3|3|0|0|1|1
+Santi Aldama|9|0/2|0/0|0|0|1|0|0|0|0
+Jordan Walsh|8|0/3|1/2|0|1|4|0|0|0|0
+Jose Alvarado|15|3/7|0/0|2|8|2|2|0|1|1
+Kris Murray|12|3/4|0/0|1|7|0|0|1|0|0
+Sidy Cissoko|23|3/8|2/2|3|11|2|1|1|0|1
+Luka Garza|17|2/6|1/2|0|5|5|1|0|0|2
+Taylor Hendricks|27|2/9|1/2|0|5|7|2|0|0|1
+Walter Clayton Jr.|25|5/8|4/6|2|16|5|1|1|0|1
+Mike Conley|18|6/7|3/3|4|19|4|2|3|0|1
+Caleb Martin|20|0/3|0/0|0|0|4|3|0|0|2
+Olivier-Maxence Prosper|23|3/11|1/3|0|7|6|0|1|0|1
+Caris LeVert|5|0/1|0/0|0|0|1|0|0|1|0
+Leaky Black|4|1/2|0/0|0|2|0|0|1|0|0
+Jabari Walker|19|4/7|1/2|0|9|7|4|0|0|0
+Tyler Kolek|13|3/7|1/1|0|7|3|0|1|0|1
+Carter Bryant|20|3/8|0/0|2|8|3|0|0|0|2
+Trey Lyles|12|1/3|0/0|1|3|3|1|0|0|2
+Jordan McLaughlin|18|0/3|0/0|0|0|3|2|1|1|1
+Branden Carlson|9|1/2|0/0|0|2|1|0|0|1|0
+Dalton Knecht|3|0/1|0/0|0|0|0|0|0|0|0
+Emanuel Sharp|16|1/6|0/0|1|3|0|0|1|0|0
+Jahmai Mashack|22|0/1|0/0|0|0|2|1|1|1|0
+Y. Konan Niederhäuser|16|2/3|2/2|0|6|6|1|1|2|0
+Devin Carter|4|0/1|0/0|0|0|2|0|0|0|1
+Nate Ament|14|1/2|0/0|0|2|1|0|0|0|0
+Ron Harper Jr.|13|1/4|0/0|1|3|0|1|0|0|0
+Baba Miller|3|0/0|1/2|0|1|0|1|0|0|1
+James Wiseman|25|2/3|1/2|0|5|6|2|0|3|1
+Pacôme Dadiet|11|2/3|0/0|1|5|0|2|1|0|0
+Cam Christie|3|1/1|0/0|1|3|0|1|0|1|0
+AJ Johnson|8|0/2|0/0|0|0|0|0|0|0|0
+Labaron Philon Jr.|6|1/2|0/0|0|2|0|0|0|0|0
+Jayson Kent|3|0/1|0/0|0|0|1|0|0|0|0
+Tarris Reed Jr.|6|0/1|0/0|0|0|4|0|0|0|1
+David Jones Garcia|4|0/0|0/0|0|0|1|0|0|0|0
+Jaron Pierre Jr.|25|2/7|0/0|2|6|5|0|0|0|1
+Chris Cenac Jr.|12|1/5|0/0|0|2|3|0|1|0|1
