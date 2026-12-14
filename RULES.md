@@ -171,3 +171,4 @@
 - mvtab.MVPER／MVEND、build.MVWIN 跟著今天往後推；verify 18d／18g 直接讀 mvtab.MVPER，不另外寫死日期。
 - gm_prev_<上一版>.json 只能在「上一版已發布」時存；重產時先確認 GM_PREV_FILE 指到上一個發布版，測試 build 不能蓋掉它。
 - 瀏覽器傳檔：get_page_text 的內容要用「.」補到 66,000 字以上才會存成檔案（用空白補會被裁掉，內容直接進對話）。
+- 撿人模擬每日先發模擬的日期一律從本週賽程 D.sch 讀（12/14 事故：DAYS 寫死第 7 週日期，第 8 週三筆推薦全空）；verify 第 23 項與 selftest 會擋。
