@@ -176,3 +176,10 @@
 - 週次起訖一律查 ranges.WB 表（第 7 週 11/30–12/13 兩週一輪），不用「每週 7 天」公式推算；verify 第 24 項檢查頁面上所有「第 N 週（起–訖）」（12/14 事故：雙週被算成 11/30–12/6、回顧標成 11/23–11/29、頁首期間停在第 1–6 週）。
 - 盤中陣容重讀後，傷兵表與 injyahoo 的狀態（O/Q）要跟著 Yahoo 最新陣容更新；有人新撿球員要從可撿名單移除並補 per1206 近 14／30 天。
 - GoatCounter dashboard（公開 artifact，30 分鐘寫入限制）：重產時第一步就讀 GoatCounter、更新 dashboard，再做戰報（12/15 使用者要求）。
+
+## 12/16 新增
+- 逐日數據 gamelog：Yahoo 的 S_L&date= 只給「前一個比賽日」，更早的日子回傳全是「-」。沒有重產的那天要補，改從 basketball-reference 每日數據頁（friv/dailyleaders.fcgi?month=&day=&year=）抓，欄位轉成 球員|分鐘|FGM/A|FTM/A|3PTM|PTS|REB|AST|ST|BLK|TO。verify 的 _dl 要跟著推到前一個美東日。
+- 瀏覽器搬資料：get_page_text 沒有 max_chars 了。把資料的換行改成「 ¶ 」、寫進 document.body.textContent、用 '.' 補到 66000 字，結果才會存成檔案；用 <article><pre> 會直接灌進對話。
+- 交易紀錄有「To Free Agent」（同日撿了又放直接回 FA），season.py 已當作釋出處理。
+- ADV 文字裡不要寫「剩 X 對 Y 場」以外又跟 W5HL 一樣的比分格式；selftest 已改成只在 W5HL 範圍內做比分與剩餘場次的變造。
+- 轉播與戰況重點裡，命中率寫成「.397 比 .329」，不要寫「FG% 39.7%」（會被當成類別機率）；累計數字用「比」不用「對」（「X 對 Y」會被當成剩餘場次）。
