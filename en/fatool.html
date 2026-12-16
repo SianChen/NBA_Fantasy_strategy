@@ -277,11 +277,11 @@ function run(){
   const up=ra.filter((r,i)=>r<rb[i]).length,dn=ra.filter((r,i)=>r>rb[i]).length;
   const dropTxt=drop?`drop ${esc(drop)}`:'Use open slot';
   const inTop=ta.includes(addP);
-  $('head').innerHTML=inTop?`${tm(me)} adds ${esc(add)}, ${dropTxt}: category ranks ${up} up, ${dn} down`:`${esc(add)} has no last-${per}-day stats or doesn't make ${tm(me)}'s top 13, so the categories don't change`;
+  $('head').innerHTML=inTop?`${tm(me)} adds ${esc(add)}, ${dropTxt}: category ranks ${up} up, ${dn} down`:(fx.g<MIN[per]?(fx.g?`${esc(add)} has only ${fx.g} games in the last ${per} days, below the ${MIN[per]}-game minimum, so he isn't counted`:`${esc(add)} hasn't played in the last ${per} days, so he isn't counted`):`${esc(add)} doesn't make ${tm(me)}'s top 13, so he isn't counted`)+(drop?(up||dn?`; every change below comes from dropping ${esc(drop)}: category ranks ${up} up, ${dn} down`:`; dropping ${esc(drop)} doesn't move any category rank either`):'');
   $('sub').textContent=`Last ${per} days, per-game totals; data read ${D.date}.`;
   const w=[];
   if(F[3]==='O')w.push(`${add} is listed O (out): he still counts in the category comparison, but this week's matchup simulation won't start him.`);
-  if(fx.g<MIN[per])w.push(`${add} has only ${fx.g} games in the last ${per} days; small sample.`);
+  if(fx.g<MIN[per])w.push(`${add} has ${fx.g} games in the last ${per} days, below the ${MIN[per]}-game minimum, so by rule he counts as no data (zero); the Add vs drop table below shows his actual ${fx.g} games for reference only.`);
   if(F[4].startsWith('waiver'))w.push(`${add} is on waivers until ${F[4].slice(7)}.`);
   $('warn').hidden=!w.length;$('warn').textContent=w.join(' ');
   const pos=r=>(12-r)/11*100;

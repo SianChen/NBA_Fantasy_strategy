@@ -277,11 +277,11 @@ function run(){
   const up=ra.filter((r,i)=>r<rb[i]).length,dn=ra.filter((r,i)=>r>rb[i]).length;
   const dropTxt=drop?`換掉 ${esc(drop)}`:'用空位';
   const inTop=ta.includes(addP);
-  $('head').innerHTML=inTop?`${tm(me)} 撿 ${esc(add)}、${dropTxt}：九類名次 ${up} 升 ${dn} 降`:`${esc(add)} 沒有近 ${per} 天數據，或排不進 ${tm(me)} 的前 13 人，不影響九類`;
+  $('head').innerHTML=inTop?`${tm(me)} 撿 ${esc(add)}、${dropTxt}：九類名次 ${up} 升 ${dn} 降`:(fx.g<MIN[per]?(fx.g?`${esc(add)} 近 ${per} 天只有 ${fx.g} 場，未達 ${MIN[per]} 場門檻，不算進九類`:`${esc(add)} 近 ${per} 天沒有出賽，不算進九類`):`${esc(add)} 排不進 ${tm(me)} 的前 13 人，不算進九類`)+(drop?(up||dn?`；下面的變化全部來自${dropTxt}：九類名次 ${up} 升 ${dn} 降`:`；${dropTxt}也不影響九類名次`):'');
   $('sub').textContent=`近 ${per} 天每場合計，資料讀取於 ${D.date}。`;
   const w=[];
   if(F[3]==='O')w.push(`${add} 目前標示 O（傷停）：九類比較照算，但本週對戰模擬不會排他上場。`);
-  if(fx.g<MIN[per])w.push(`${add} 近 ${per} 天只有 ${fx.g} 場，樣本很小。`);
+  if(fx.g<MIN[per])w.push(`${add} 近 ${per} 天 ${fx.g} 場，未達 ${MIN[per]} 場門檻，依規則視為沒有數據（算 0）；下方「撿進 vs 放掉」列出的是他實際打的 ${fx.g} 場，只供參考。`);
   if(F[4].startsWith('waiver'))w.push(`${add} 在 waiver，${F[4].slice(7)} 才清空。`);
   $('warn').hidden=!w.length;$('warn').textContent=w.join(' ');
   const pos=r=>(12-r)/11*100;
