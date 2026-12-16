@@ -24,7 +24,7 @@
   --line: #CFD7DF;
   --wash: #E1E7EC;
   --good: #1F5FA8;
-  --bad: #D25E0E;
+  --bad: #C62828;
   --f-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --f-num: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --step-0: 0.95rem;
@@ -35,13 +35,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0E151B; --panel: #151F27; --ink: #E3E9EE; --muted: #93A0AC;
-    --line: #283540; --wash: #1D2932; --good: #4F8FD8; --bad: #EE8A3D;
+    --line: #283540; --wash: #1D2932; --good: #4F8FD8; --bad: #F87171;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0E151B; --panel: #151F27; --ink: #E3E9EE; --muted: #93A0AC;
-  --line: #283540; --wash: #1D2932; --good: #4F8FD8; --bad: #EE8A3D;
+  --line: #283540; --wash: #1D2932; --good: #4F8FD8; --bad: #F87171;
   color-scheme: dark;
 }
 body {
@@ -587,7 +587,7 @@ main section[id], main details[id], main [id].sec, #history { scroll-margin-top:
 .plpop th:first-child,.plpop td:first-child{text-align:left}
 .plpop thead th{color:var(--muted);font-weight:600;font-size:11px!important;position:static!important}
 .plpop td.v{font-weight:700}
-.plpop .pos{color:#1e8449}.plpop .neg{color:#c0392b}
+.plpop .pos{color:var(--good)}.plpop .neg{color:var(--bad)}
 .plpop .ij{margin:8px 0 0;padding:6px 8px;border-radius:6px;background:color-mix(in srgb,#c0392b 9%,transparent)}
 .plpop .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .plpop .acts a{font-weight:700;font-size:12px;text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
@@ -1280,7 +1280,7 @@ opts();draw();
 <section class="sec" id="gm">
   <header>
     <h2>最佳 GM 排名（季初至今）</h2>
-    <p class="intro">五個分項各自以百分制評分（聯盟最佳 100、最差 0），總分依權重加總：戰績 30%（第 1–7 週類別勝率）、實力 20%（每週和其他 11 隊各比一次的平均贏類數，排除賽程運氣）、陣容 20%（目前陣容強度：每場價值前 13 人，含傷停）、異動 20%（季初至今所有加入與釋出的淨效益：目前還在名單上的補進，減去選秀名單中被放掉、現在不在隊上的人，每人的每場價值直接相加、不扣替補水準，傷停者依預估缺陣打折；中途撿進又放掉的不計）、紀律 10%（傷停球員排在先發、本季 0 場球員佔名單會扣分）。風格欄的小長條是第 1–8 週每週加入人數（每週上限 4 人；第 7 週兩週一輪；第 8 週只算到 12/16）。分項格子的顏色：越藍越接近聯盟最佳，越橘越接近聯盟最差。</p>
+    <p class="intro">五個分項各自以百分制評分（聯盟最佳 100、最差 0），總分依權重加總：戰績 30%（第 1–7 週類別勝率）、實力 20%（每週和其他 11 隊各比一次的平均贏類數，排除賽程運氣）、陣容 20%（目前陣容強度：每場價值前 13 人，含傷停）、異動 20%（季初至今所有加入與釋出的淨效益：目前還在名單上的補進，減去選秀名單中被放掉、現在不在隊上的人，每人的每場價值直接相加、不扣替補水準，傷停者依預估缺陣打折；中途撿進又放掉的不計）、紀律 10%（傷停球員排在先發、本季 0 場球員佔名單會扣分）。風格欄的小長條是第 1–8 週每週加入人數（每週上限 4 人；第 7 週兩週一輪；第 8 週只算到 12/16）。分項格子的顏色：越藍越接近聯盟最佳，越紅越接近聯盟最差。</p>
   </header>
   <div class="scroll">
     <table class="gmtab">
@@ -1306,7 +1306,7 @@ opts();draw();
 <section class="sec" id="week4">
   <header>
     <h2>第 7 週戰況回顧</h2>
-    <p class="intro">11/30–12/13（第 7 週兩週一輪）六組對戰的九類結果。上方數字是左隊、下方是右隊，藍線標示左隊贏、橘線標示右隊贏，虛線框是差距很小的類別。「對全聯盟」是該週數據和其他 11 隊各比一次平均贏幾類。加入與釋出的評分見上方「異動評比」。</p>
+    <p class="intro">11/30–12/13（第 7 週兩週一輪）六組對戰的九類結果。上方數字是左隊、下方是右隊，藍線標示左隊贏、紅線標示右隊贏，虛線框是差距很小的類別。「對全聯盟」是該週數據和其他 11 隊各比一次平均贏幾類。加入與釋出的評分見上方「異動評比」。</p>
   </header>
   <ul class="highlights">
     <li><b><span class="tm tm8">TWCA</span></b> 5-4 擊敗<span class="tm tm9">金融</span>，前一版模型只給 2%，最後一天 FG% 從 .484 追到 .488 反超。兩週對全聯盟 6.55 類，本季單週第二高；<span class="tm tm8">TWCA</span> 44-19，領先<span class="tm tm11">波波</span> 2.5 場。</li>
@@ -2159,7 +2159,7 @@ opts();draw();
       box.appendChild(row);
     });
     duel.appendChild(box);
-    duel.appendChild(el('p', 'duel-note', '色條長度是差距大小（以該類標準差計，滿格為 2 個標準差）；藍色偏左代表 ' + A.s + ' 勝，橘色偏右代表 ' + B.s + ' 勝。'));
+    duel.appendChild(el('p', 'duel-note', '色條長度是差距大小（以該類標準差計，滿格為 2 個標準差）；藍色偏左代表 ' + A.s + ' 勝，紅色偏右代表 ' + B.s + ' 勝。'));
     document.querySelectorAll('td.mx.sel').forEach(function (x) { x.classList.remove('sel'); });
     var btn = document.querySelector('.rngv.on td.mx button[data-a="' + a + '"][data-b="' + b + '"]');
     window.__MXR_render = render; window.__MXR_cur = [a, b];

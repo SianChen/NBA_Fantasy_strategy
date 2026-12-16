@@ -24,7 +24,7 @@
   --line: #CFD7DF;
   --wash: #E1E7EC;
   --good: #1F5FA8;
-  --bad: #D25E0E;
+  --bad: #C62828;
   --f-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --f-num: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --step-0: 0.95rem;
@@ -35,13 +35,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0E151B; --panel: #151F27; --ink: #E3E9EE; --muted: #93A0AC;
-    --line: #283540; --wash: #1D2932; --good: #4F8FD8; --bad: #EE8A3D;
+    --line: #283540; --wash: #1D2932; --good: #4F8FD8; --bad: #F87171;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0E151B; --panel: #151F27; --ink: #E3E9EE; --muted: #93A0AC;
-  --line: #283540; --wash: #1D2932; --good: #4F8FD8; --bad: #EE8A3D;
+  --line: #283540; --wash: #1D2932; --good: #4F8FD8; --bad: #F87171;
   color-scheme: dark;
 }
 body {
@@ -587,7 +587,7 @@ main section[id], main details[id], main [id].sec, #history { scroll-margin-top:
 .plpop th:first-child,.plpop td:first-child{text-align:left}
 .plpop thead th{color:var(--muted);font-weight:600;font-size:11px!important;position:static!important}
 .plpop td.v{font-weight:700}
-.plpop .pos{color:#1e8449}.plpop .neg{color:#c0392b}
+.plpop .pos{color:var(--good)}.plpop .neg{color:var(--bad)}
 .plpop .ij{margin:8px 0 0;padding:6px 8px;border-radius:6px;background:color-mix(in srgb,#c0392b 9%,transparent)}
 .plpop .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .plpop .acts a{font-weight:700;font-size:12px;text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
@@ -1274,7 +1274,7 @@ opts();draw();
 <section class="sec" id="gm">
   <header>
     <h2>Best GM ranking (season to date)</h2>
-    <p class="intro">Each of the five components is scored on a 100-point scale (league best 100, worst 0) and the total is weighted: record 30% (category win rate in weeks 1–7), strength 20% (average categories won per week against each of the other 11 teams, removing schedule luck), roster 20% (current roster strength: top 13 by per-game value, injured included), moves 20% (season net value of every add and drop: adds still on the roster minus drafted players who were cut and are no longer on the team, each player's per-game value added directly with no replacement level, injured players discounted by expected absence; players added and dropped in between don't count), discipline 10% (points off for injured players in starting slots and for players with 0 games this season taking roster spots). The mini bars in the style column are weekly adds for weeks 1–8 (limit 4 per week; week 7 ran two weeks; week 8 only counts through 12/16). Cell colors: bluer is closer to the league best, more orange is closer to the worst.</p>
+    <p class="intro">Each of the five components is scored on a 100-point scale (league best 100, worst 0) and the total is weighted: record 30% (category win rate in weeks 1–7), strength 20% (average categories won per week against each of the other 11 teams, removing schedule luck), roster 20% (current roster strength: top 13 by per-game value, injured included), moves 20% (season net value of every add and drop: adds still on the roster minus drafted players who were cut and are no longer on the team, each player's per-game value added directly with no replacement level, injured players discounted by expected absence; players added and dropped in between don't count), discipline 10% (points off for injured players in starting slots and for players with 0 games this season taking roster spots). The mini bars in the style column are weekly adds for weeks 1–8 (limit 4 per week; week 7 ran two weeks; week 8 only counts through 12/16). Cell colors: bluer is closer to the league best, more red is closer to the worst.</p>
   </header>
   <div class="scroll">
     <table class="gmtab">
@@ -1300,7 +1300,7 @@ opts();draw();
 <section class="sec" id="week4">
   <header>
     <h2>Week 7 recap</h2>
-    <p class="intro">Category results for the six matchups of 11/30–12/13 (week 7 ran two weeks). The top number is the left team, the bottom the right team; blue lines mark a left-team win, orange a right-team win, and dashed boxes are close categories. "Vs. the field" is that week's stats compared once against each of the other 11 teams, averaged. Add and drop grades are in "Move grades" above.</p>
+    <p class="intro">Category results for the six matchups of 11/30–12/13 (week 7 ran two weeks). The top number is the left team, the bottom the right team; blue lines mark a left-team win, red a right-team win, and dashed boxes are close categories. "Vs. the field" is that week's stats compared once against each of the other 11 teams, averaged. Add and drop grades are in "Move grades" above.</p>
   </header>
   <ul class="highlights">
     <li><b><span class="tm tm8">TWCA</span></b> beat <span class="tm tm9">金融</span> 5-4. The model gave them 2% last edition, then FG% climbed from .484 to .488 on the final day. 6.55 categories won against the field over two weeks, the second-best week this season; <span class="tm tm8">TWCA</span> is 44-19, 2.5 games clear of <span class="tm tm11">波波</span>.</li>
@@ -2153,7 +2153,7 @@ opts();draw();
       box.appendChild(row);
     });
     duel.appendChild(box);
-    duel.appendChild(el('p', 'duel-note', 'Bar length is the size of the gap (in category SDs, full bar = 2 SD); blue to the left means ' + A.s + ' wins; orange to the right means ' + B.s + ' win.'));
+    duel.appendChild(el('p', 'duel-note', 'Bar length is the size of the gap (in category SDs, full bar = 2 SD); blue to the left means ' + A.s + ' wins; red to the right means ' + B.s + ' win.'));
     document.querySelectorAll('td.mx.sel').forEach(function (x) { x.classList.remove('sel'); });
     var btn = document.querySelector('.rngv.on td.mx button[data-a="' + a + '"][data-b="' + b + '"]');
     window.__MXR_render = render; window.__MXR_cur = [a, b];

@@ -12,7 +12,7 @@
    COLOUR same neutral ground and ink as the weekly report, team colour as the lead
    TYPE system sans, tabular figures in tables
    LAYOUT laptop: controls column left, result right; phone: title, result, controls */
-:root{color-scheme:light dark;--bg:light-dark(#f6f7f8,#121417);--panel:light-dark(#ffffff,#1b1e22);--ink:light-dark(#15181c,#e8eaed);--muted:light-dark(#5b6470,#9aa3ad);--line:light-dark(#dde1e6,#2c3137);--good:light-dark(#1f7a4d,#4ade80);--bad:light-dark(#c2410c,#fb923c);--track:light-dark(#e7eaee,#272b31)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f8,#121417);--panel:light-dark(#ffffff,#1b1e22);--ink:light-dark(#15181c,#e8eaed);--muted:light-dark(#5b6470,#9aa3ad);--line:light-dark(#dde1e6,#2c3137);--good:light-dark(#1F5FA8,#4F8FD8);--bad:light-dark(#C62828,#F87171);--track:light-dark(#e7eaee,#272b31)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip}
@@ -52,7 +52,7 @@ select{width:100%;font:16px/1.3 inherit;padding:9px 10px;border:1px solid var(--
 .axis{display:grid;grid-template-columns:46px minmax(0,1fr) 168px;gap:10px;font-size:12px;color:var(--muted);margin-bottom:2px}
 .axis span{display:flex;justify-content:space-between}
 .up{color:var(--good);font-weight:700}.dn{color:var(--bad);font-weight:700}
-.flat{color:var(--muted);font-weight:700}
+.flat{color:inherit;font-weight:400}
 .ln.up{background:var(--good);opacity:.75}
 .ln.dn{background:var(--bad);opacity:.75}
 .scroll{overflow-x:auto;margin-top:18px}
@@ -117,7 +117,7 @@ h3.cmph{margin-top:20px}.out{color:var(--bad);text-decoration:line-through}
 .plpop th:first-child,.plpop td:first-child{text-align:left}
 .plpop thead th{color:var(--muted);font-weight:600;font-size:11px!important;position:static!important}
 .plpop td.v{font-weight:700}
-.plpop .pos{color:#1e8449}.plpop .neg{color:#c0392b}
+.plpop .pos{color:var(--good)}.plpop .neg{color:var(--bad)}
 .plpop .ij{margin:8px 0 0;padding:6px 8px;border-radius:6px;background:color-mix(in srgb,#c0392b 9%,transparent)}
 .plpop .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .plpop .acts a{font-weight:700;font-size:12px;text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
