@@ -1,0 +1,303 @@
+Victor Wembanyama|SAS C||TWCA Paladin|27|10 20 4 4 2 26 16 3 0 8 2
+Luka Dončić|LAL PG,SG||啞唬奇摩管理員|35|13 28 8 10 8 42 4 4 0 0 5
+Shai Gilgeous-Alexander|OKC PG||閃身步 蝦嘎啦嘎嘣|30|6 18 13 16 2 27 5 5 1 0 1
+Giannis Antetokounmpo|MIA PF,C||叫爸爸🥵|34|6 11 0 4 0 12 20 3 1 2 1
+Jayson Tatum|BOS SF,PF||功夫肯尼|40|12 27 8 10 4 36 7 6 2 0 6
+Cooper Flagg|DAL SG,SF,PF||瑰骰狠大|41|8 16 18 20 1 35 7 13 4 1 3
+Karl-Anthony Towns|NYK PF,C||OH MY GAWD 💅|36|5 9 5 6 1 16 11 4 0 1 2
+Donovan Mitchell|CLE PG,SG||功夫肯尼|34|6 15 3 4 3 18 3 7 1 0 1
+Scottie Barnes|TOR SF,PF,C||金融監督管理委員會主委|27|5 11 5 6 0 15 4 3 0 1 2
+Anthony Davis|WAS PF,C||波波維奇娶徒弟前妻|38|12 26 6 7 1 31 19 3 1 1 2
+Tyrese Haliburton|IND PG,SG|Q|波波維奇娶徒弟前妻|19|5 10 1 2 2 13 2 7 0 1 3
+Alperen Şengün|HOU PF,C||閃身步 蝦嘎啦嘎嘣|26|6 9 3 6 0 15 6 5 3 1 2
+Devin Booker|PHX PG,SG||唐粉俱樂部|36|13 29 12 13 2 40 4 4 2 0 2
+Walker Kessler|LAL C||功夫肯尼|34|3 7 1 1 0 7 12 4 0 4 4
+Jalen Brunson|NYK PG||波波維奇娶徒弟前妻|39|8 16 8 9 1 25 1 12 0 0 4
+Austin Reaves|LAL PG,SG,SF||TWCA Paladin|39|11 22 8 8 5 35 10 4 0 0 2
+Bam Adebayo|MIA PF,C||瑰骰狠大|38|10 19 8 8 2 30 5 1 2 0 2
+Trey Murphy III|BKN SG,SF||閃身步 蝦嘎啦嘎嘣|33|6 14 3 3 4 19 5 3 0 1 4
+Domantas Sabonis|SAC PF,C||CBC|21|4 9 4 4 0 12 10 2 0 0 3
+LaMelo Ball|MIN PG||TWCA Paladin|39|8 27 1 1 5 22 5 17 1 0 3
+Kevin Durant|HOU SG,SF,PF||金融監督管理委員會主委|30|7 14 7 8 0 21 1 3 1 0 2
+Jalen Duren|DET C||叫爸爸🥵|17|3 8 3 4 2 11 6 3 0 1 2
+Kyrie Irving|DAL PG,SG|Q|CBC|20|2 9 0 0 1 5 2 4 0 0 1
+Michael Porter Jr.|NOP SG,SF,PF||TWCA Paladin|31|5 9 2 3 3 15 5 1 0 1 0
+Pascal Siakam|IND PF,C||波波維奇娶徒弟前妻|23|5 9 3 4 1 14 2 2 0 1 0
+Amen Thompson|HOU PG,SG,SF||瑰骰狠大|21|4 7 1 4 1 10 4 5 1 0 1
+Evan Mobley|CLE PF,C||啞唬奇摩管理員|35|10 17 1 2 3 24 12 2 0 1 0
+Zion Williamson|NOP PF,C||金融監督管理委員會主委|36|9 16 10 12 0 28 5 2 0 1 4
+Jaden McDaniels|MIN SF||YUMA|39|7 14 0 0 1 15 5 4 1 2 2
+Tyler Herro|MIL PG,SG||啞唬奇摩管理員|28|5 18 2 3 3 15 2 1 0 1 3
+Brandon Miller|CHA SF,PF||叫爸爸🥵|32|7 22 8 9 1 23 13 6 0 1 0
+Desmond Bane|ORL SG,SF||OH MY GAWD 💅|31|7 12 1 2 7 22 3 3 0 0 2
+Keyonte George|UTA PG,SG||啞唬奇摩管理員|28|5 12 3 3 4 17 2 2 0 0 5
+Trae Young|WAS PG||TWCA Paladin|36|5 12 7 9 0 17 2 12 1 0 6
+James Harden|CLE PG,SG||閃身步 蝦嘎啦嘎嘣|33|8 15 6 6 4 26 4 7 3 0 3
+Cedric Coward|MEM SG,SF||金融監督管理委員會主委|33|12 22 1 2 2 27 10 4 0 0 3
+Davion Mitchell|MIA PG||OH MY GAWD 💅|37|7 14 1 1 1 16 6 10 1 1 3
+Ayo Dosunmu|MIN PG,SG||波波維奇娶徒弟前妻|42|12 19 3 4 1 28 10 3 2 1 2
+Ausar Thompson|DET SG,SF,PF||閃身步 蝦嘎啦嘎嘣|28|5 8 2 4 0 12 11 5 2 0 2
+Darius Acuff Jr.|SAC PG||功夫肯尼|34|5 20 0 0 0 10 3 7 1 1 3
+Dylan Harper|SAS PG,SG,SF||波波維奇娶徒弟前妻|32|8 18 0 0 1 17 4 7 1 0 3
+Yaxel Lendeborg|GSW SF,PF||唐粉俱樂部|29|6 16 2 4 1 15 5 4 0 0 5
+Stephon Castle|SAS PG,SG,SF||金融監督管理委員會主委|28|8 13 5 6 0 21 2 8 1 1 2
+Kel'el Ware|MIL C||瑰骰狠大|27|3 13 1 1 0 7 9 3 1 1 1
+Kyshawn George|WAS SG,SF,PF||波波維奇娶徒弟前妻|29|4 11 1 2 0 9 2 1 4 0 2
+OG Anunoby|NYK SF,PF||叫爸爸🥵|34|7 16 4 4 2 20 10 2 0 0 1
+Dejounte Murray|PHX PG,SG||OH MY GAWD 💅|25|3 9 0 0 1 7 4 1 1 0 2
+Immanuel Quickley|TOR PG,SG||CBC|28|4 12 0 0 1 9 5 6 0 0 1
+Matas Buzelis|CHI SF,PF||CBC|28|6 12 4 4 3 19 3 4 0 2 1
+Naz Reid|CHA PF,C||閃身步 蝦嘎啦嘎嘣|32|3 10 0 0 1 7 6 3 1 1 5
+Brandon Ingram|LAC SG,SF,PF||OH MY GAWD 💅|26|4 9 3 4 1 12 4 1 0 0 4
+Lauri Markkanen|UTA SF,PF||OH MY GAWD 💅|26|3 12 2 5 3 11 6 2 0 0 2
+Ryan Rollins|MIL PG,SG||功夫肯尼|23|6 10 3 3 1 16 3 5 1 1 5
+Ivica Zubac|IND C||功夫肯尼|24|3 5 1 2 0 7 8 2 1 0 3
+Julius Randle|BKN PF||瑰骰狠大|35|9 14 8 8 2 28 5 3 2 0 3
+Jusuf Nurkić|UTA C||CBC|22|3 5 0 1 0 6 5 2 2 0 4
+Coby White|CHA PG,SG||OH MY GAWD 💅|28|8 13 2 2 3 21 5 2 0 0 3
+Jalen Smith|CHI PF,C||閃身步 蝦嘎啦嘎嘣|24|4 10 2 2 2 12 8 4 1 1 2
+Ajay Mitchell|OKC PG,SG,SF||叫爸爸🥵|26|7 13 1 2 1 16 3 5 0 0 3
+Josh Giddey|CHI PG,SG||唐粉俱樂部|26|4 6 0 0 1 9 10 6 1 0 2
+Darius Garland|LAC PG||OH MY GAWD 💅|23|3 9 2 3 2 10 1 6 3 0 2
+Jeremiah Fears|NOP PG,SG||瑰骰狠大|29|4 10 3 4 1 12 5 5 1 0 2
+Day'Ron Sharpe|BKN C||TWCA Paladin|34|3 7 3 3 0 9 11 6 1 1 0
+Miles Bridges|PHX PF||啞唬奇摩管理員|25|4 10 1 2 3 12 5 3 0 0 1
+Jabari Smith Jr.|HOU PF,C||功夫肯尼|24|6 11 2 2 0 14 10 2 0 1 0
+Jarrett Allen|CLE C||波波維奇娶徒弟前妻|28|5 9 4 6 0 14 7 3 0 1 0
+Anthony Black|ORL PG,SG,SF||金融監督管理委員會主委|31|1 7 5 7 0 7 3 1 2 1 0
+Zach LaVine|SAC PG,SG,SF||瑰骰狠大|29|5 10 0 0 4 14 3 2 2 0 0
+AJ Dybantsa|WAS SF||YUMA|32|7 16 4 5 1 19 5 4 0 0 2
+Moussa Diabaté|CHA PF,C||TWCA Paladin|25|5 9 0 0 0 10 10 0 0 0 1
+Alex Sarr|WAS C||OH MY GAWD 💅|18|2 9 1 1 0 5 8 1 0 1 1
+Jaren Jackson Jr.|UTA PF,C||YUMA|16|5 13 1 1 1 12 1 1 4 3 2
+Brandin Podziemski|GSW PG,SG||閃身步 蝦嘎啦嘎嘣|31|7 11 10 11 2 26 4 4 3 0 3
+Devin Vassell|SAS SG,SF||金融監督管理委員會主委|27|4 8 3 3 2 13 2 3 2 0 1
+Wendell Carter Jr.|ORL C||叫爸爸🥵|21|4 6 0 0 3 11 8 0 0 0 0
+Duncan Robinson|DET SG,SF||功夫肯尼|30|4 10 6 8 3 17 3 4 0 0 1
+Norman Powell|CHI SG,SF||OH MY GAWD 💅|25|5 12 2 2 2 14 2 2 0 1 0
+Fred VanVleet|HOU PG||唐粉俱樂部|24|4 8 0 0 3 11 3 5 2 1 0
+Rudy Gobert|MIN C||金融監督管理委員會主委|18|2 4 1 2 0 5 5 3 1 0 0
+Daniss Jenkins|DET PG,SG||閃身步 蝦嘎啦嘎嘣|31|5 13 2 2 2 14 5 5 0 1 2
+Josh Hart|NYK SG,SF,PF||唐粉俱樂部|35|6 8 1 1 5 18 4 2 0 0 1
+Ace Bailey|UTA SF,PF||功夫肯尼|30|6 12 1 3 1 14 1 1 1 0 1
+John Collins|DET PF,C||W (Dec 19)|30|5 9 2 2 3 15 5 2 0 1 3
+Klay Thompson|MIA SG,SF||波波維奇娶徒弟前妻|22|4 11 0 0 3 11 2 2 0 0 0
+Andrew Nembhard|IND PG,SG||YUMA|29|4 5 0 0 0 8 2 6 1 0 2
+Mikal Bridges|NYK SF,PF||瑰骰狠大|32|2 13 0 0 1 5 1 3 1 0 2
+Zach Edey|MEM C||W (Dec 20)|26|2 5 2 2 0 6 6 0 0 1 0
+Derik Queen|NOP PF,C||CBC|18|2 7 2 2 0 6 5 1 1 2 1
+Daniel Gafford|DAL C||啞唬奇摩管理員|30|3 6 3 6 0 9 7 3 0 2 1
+Kelly Oubre Jr.|IND SF,PF||CBC|30|12 18 1 1 8 33 2 1 0 0 0
+Saddiq Bey|NOP SF,PF||YUMA|24|6 11 1 1 2 15 5 1 0 0 0
+Neemias Queta|BOS C||唐粉俱樂部|28|6 12 6 8 0 18 11 6 2 4 1
+RJ Barrett|TOR SG,SF,PF||YUMA|33|5 10 5 7 2 17 4 2 0 0 4
+Jalen Suggs|ORL PG,SG||金融監督管理委員會主委|26|2 12 6 6 1 11 3 7 1 0 5
+Jonathan Kuminga|MIN SF,PF||唐粉俱樂部|34|6 11 3 6 3 18 5 2 0 0 3
+Tristan da Silva|ORL SF,PF||OH MY GAWD 💅|25|3 11 0 0 1 7 1 0 0 0 1
+Keegan Murray|SAC SF,PF||W (Dec 18)|12|0 4 0 0 0 0 0 0 0 0 0
+Brook Lopez|LAC C||閃身步 蝦嘎啦嘎嘣|22|3 12 0 0 1 7 3 0 0 2 1
+Rui Hachimura|DEN SF,PF||金融監督管理委員會主委|19|2 7 0 0 2 6 6 0 0 0 1
+Matisse Thybulle|LAL SG,SF||TWCA Paladin|25|0 2 0 0 0 0 4 2 2 0 0
+Jalen Green|NOP SG,SF||W (Dec 18)|29|6 12 3 5 3 18 2 6 1 0 2
+Dillon Brooks|PHX SF,PF||閃身步 蝦嘎啦嘎嘣|33|9 21 8 8 2 28 3 1 1 0 1
+Jakob Poeltl|TOR C||閃身步 蝦嘎啦嘎嘣|30|11 16 2 5 0 24 4 1 1 1 2
+Peyton Watson|CLE SF,PF||FA|18|2 8 2 2 1 7 4 1 2 0 1
+Yves Missi|NOP C||W (Dec 19)|20|1 2 2 2 0 4 1 0 1 1 0
+Grayson Allen|CHA SG,SF||啞唬奇摩管理員|28|2 7 2 2 1 7 3 5 2 0 2
+Kris Dunn|DEN PG,SG||FA|16|0 3 0 0 0 0 2 3 1 0 0
+Aday Mara|OKC C||YUMA|31|10 13 1 2 0 21 8 2 2 5 2
+Brayden Burries|MIL PG,SG||TWCA Paladin|27|7 14 3 4 1 18 3 6 3 0 1
+Jamal Shead|TOR PG||W (Dec 19)|20|0 3 3 4 0 3 3 8 1 0 1
+Tari Eason|HOU SG,SF,PF||瑰骰狠大|20|6 7 2 3 1 15 5 3 1 0 1
+Pelle Larsson|MIA SG,SF||FA|30|2 9 2 2 2 8 4 5 0 0 4
+Ja'Kobe Walter|TOR PG,SG||閃身步 蝦嘎啦嘎嘣|32|3 10 3 3 3 12 2 4 1 1 2
+Egor Dëmin|BKN PG,SG||FA|21|5 13 2 2 4 16 0 2 1 0 3
+Nic Claxton|CHI C||FA|18|3 4 0 0 0 6 5 1 0 1 1
+Andrew Wiggins|MIA SG,SF,PF||W (Dec 19)|16|1 7 0 0 1 3 2 0 0 0 0
+Tre Jones|CHI PG,SG||波波維奇娶徒弟前妻|17|6 8 1 1 0 13 0 11 1 0 4
+Quentin Grimes|LAL SG,SF||瑰骰狠大|32|3 6 5 5 3 14 4 1 2 0 2
+Jared McCain|OKC PG,SG||唐粉俱樂部|29|6 9 2 2 2 16 1 1 1 0 2
+Jordan Poole|BKN PG,SG||FA|16|3 7 0 0 2 8 2 0 0 0 2
+Sandro Mamukelashvili|LAL PF,C||FA|17|2 7 0 0 0 4 0 3 0 0 0
+Reed Sheppard|HOU PG,SG||W (Dec 19)|21|4 10 3 3 2 13 3 4 2 1 0
+Khaman Maluach|PHX C||FA|21|6 6 3 4 0 15 7 0 0 0 0
+Jaylen Wells|MEM SG,SF||FA|24|4 15 1 1 2 11 5 2 1 0 0
+Obi Toppin|IND SF,PF||FA|24|6 7 0 0 3 15 4 2 1 1 1
+Brice Sensabaugh|UTA SG,SF,PF||瑰骰狠大|25|5 13 2 2 1 13 13 0 0 0 0
+Mikel Brown Jr.|BKN PG||金融監督管理委員會主委|31|7 16 2 2 5 21 2 1 1 0 2
+Naji Marshall|DAL SG,SF,PF||FA|29|7 11 7 8 3 24 0 1 3 0 2
+Aaron Nesmith|IND SG,SF||啞唬奇摩管理員|23|5 7 0 0 3 13 1 2 0 0 4
+Collin Sexton|LAL PG,SG||FA|11|3 7 0 0 0 6 1 1 0 0 1
+Isaiah Jackson|LAC C||啞唬奇摩管理員|17|1 5 2 4 0 4 7 3 2 0 1
+Gui Santos|GSW SF,PF||FA|25|6 12 2 2 2 16 2 2 0 0 0
+Jaxson Hayes|UTA C||功夫肯尼|16|1 4 0 0 0 2 2 1 0 0 2
+Dennis Schröder|CHA PG,SG||FA|18|1 3 3 4 0 5 2 2 0 0 0
+Kevin Porter Jr.|ORL PG,SG||W (Dec 18)|21|6 8 1 1 2 15 4 6 0 0 3
+Bilal Coulibaly|WAS SG,SF||FA|24|3 7 0 0 0 6 3 1 3 0 1
+Oso Ighodaro|PHX C||FA|25|2 2 0 0 0 4 4 5 4 1 2
+Jaylin Williams|OKC PF,C||FA|21|0 3 0 0 0 0 8 2 1 1 1
+Keaton Wagler|LAC SG||FA|26|5 13 3 6 1 14 3 2 1 0 0
+Isaiah Collier|UTA PG,SG||FA|16|2 3 1 2 0 5 1 4 0 0 1
+Julian Champagnie|SAS SF,PF||YUMA|31|2 9 0 0 2 6 7 2 1 1 0
+Jerami Grant|MEM SF,PF||叫爸爸🥵|21|4 10 2 3 1 11 0 3 0 0 1
+Draymond Green|GSW PF,C||FA|25|0 4 0 0 0 0 2 5 1 0 2
+Jake LaRavia|LAL SF,PF||叫爸爸🥵|28|3 6 0 0 0 6 4 4 1 0 1
+Derrick Jones Jr.|DEN SF,PF||W (Dec 19)|20|3 5 2 2 0 8 3 0 0 1 0
+Herbert Jones|NOP SG,SF||FA|29|3 8 2 2 1 9 3 0 3 0 1
+Hugo González|BOS SG,SF||FA|11|0 1 0 0 0 0 2 0 1 0 2
+Scotty Pippen Jr.|MEM PG||FA|12|1 3 0 0 1 3 4 2 2 0 3
+Keon Ellis|BKN SG,SF||FA|4|1 3 0 0 0 2 0 0 0 0 0
+Nikola Vučević|ORL C||FA|12|5 8 2 2 1 13 6 2 0 0 0
+Al Horford|GSW PF,C||FA|15|2 4 0 0 1 5 0 1 1 0 1
+Kyle Filipowski|UTA PF,C||FA|7|0 1 1 2 0 1 0 0 0 0 0
+Zaccharie Risacher|DAL SF,PF||FA|26|5 6 2 3 1 13 3 1 1 0 0
+Bobby Portis|MIA PF,C||FA|16|2 5 0 0 2 6 4 1 1 1 0
+Precious Achiuwa|SAC PF,C||YUMA|17|4 5 4 6 0 12 8 1 0 2 3
+De'Andre Hunter|SAC SF,PF||CBC|33|5 10 0 0 4 14 7 1 0 1 2
+Morez Johnson Jr.|DAL PF||金融監督管理委員會主委|30|6 12 0 0 0 12 9 1 2 2 1
+Jaylon Tyson|CLE SG,SF,PF||FA|3|0 0 0 0 0 0 0 0 0 0 0
+Baylor Scheierman|BOS SG,SF||瑰骰狠大|30|4 8 4 4 2 14 7 2 1 0 3
+Isaiah Stewart|MEM PF,C||FA|20|4 8 1 1 2 11 5 0 1 2 3
+Dylan Cardwell|SAC PF,C||FA|4|0 1 0 0 0 0 1 0 0 0 0
+Allen Graves|TOR PF||FA|32|2 8 0 0 0 4 7 0 0 0 0
+Mitchell Robinson|BOS C||FA|20|1 1 7 10 0 9 5 2 1 4 1
+Alex Caruso|OKC SG,SF|Q|啞唬奇摩管理員|8|2 5 0 0 0 4 3 1 1 0 0
+Sam Hauser|BOS SF,PF||YUMA|34|5 12 0 0 3 13 4 1 0 0 2
+Kevin Huerter|DET SG,SF||FA|22|4 9 1 1 1 10 3 3 2 0 3
+Malik Monk|SAC PG,SG||FA|19|3 4 5 5 1 12 2 2 1 0 3
+Will Riley|WAS SF,PF||FA|28|7 12 0 0 1 15 1 0 2 0 0
+Cam Spencer|MEM PG,SG||波波維奇娶徒弟前妻|32|5 15 7 8 3 20 4 11 3 0 2
+Max Strus|LAC SF,PF||FA|20|1 5 0 0 1 3 3 0 0 0 0
+Jase Richardson|ORL PG,SG||FA|8|2 2 0 0 0 4 2 2 1 0 1
+T.J. McConnell|IND PG||FA|16|4 7 0 0 0 8 3 7 1 0 2
+Jarace Walker|IND SF,PF||FA|10|2 3 2 2 0 6 2 2 0 0 1
+Gradey Dick|LAC SG,SF||FA|9|3 4 2 2 1 9 2 0 1 0 0
+Jay Huff|IND C||FA|10|1 3 3 3 0 5 3 0 0 0 1
+Maxime Raynaud|SAC C||FA|23|5 8 0 0 0 10 9 0 0 0 4
+Leonard Miller|CHI SF,PF||FA|7|2 4 3 4 0 7 3 0 0 0 1
+Ziaire Williams|LAL SG,SF||FA|12|1 1 0 0 1 3 3 0 0 0 0
+Kobe Sanders|LAC SG,SF||FA|24|3 8 0 0 3 9 3 2 0 0 1
+Marcus Smart|HOU PG,SG||FA|19|2 5 1 2 2 7 1 5 1 2 1
+Bennett Stirtz|OKC PG||FA|24|2 5 0 0 2 6 3 4 0 0 1
+Tre Johnson|WAS PG,SG,SF||FA|6|0 0 0 0 0 0 0 0 0 0 1
+Nikola Jović|MIA PF,C||FA|9|2 2 0 0 2 6 0 1 0 0 2
+Noah Clowney|BKN PF,C||FA|19|1 5 0 0 1 3 3 0 0 1 0
+Daeqwon Plowden|SAC SG,SF||FA|7|1 3 0 0 1 3 0 1 2 0 0
+Zach Collins|CHI C||FA|6|1 3 0 0 0 2 5 0 0 0 0
+Nique Clifford|OKC SG,SF||FA|23|5 10 0 0 1 11 7 1 1 0 0
+Bub Carrington|WAS PG,SG||FA|14|3 3 0 0 3 9 4 1 0 0 2
+Jordan Goodwin|PHX PG,SG||W (Dec 19)|30|2 3 0 0 2 6 8 7 1 0 1
+Ryan Kalkbrenner|CHA C||FA|21|3 4 1 2 0 7 10 0 0 1 0
+Max Christie|DAL SG,SF||FA|4|0 1 0 0 0 0 1 0 0 0 0
+Sam Merrill|CLE SG,SF||FA|30|4 7 0 0 4 12 3 2 2 1 0
+AJ Green|MIL PG,SG,SF||FA|16|2 5 2 2 2 8 5 1 1 0 0
+Goga Bitadze|ORL C||波波維奇娶徒弟前妻|32|4 10 1 2 0 9 9 0 0 1 0
+Buddy Hield|CHI SG,SF||CBC|16|6 9 0 0 4 16 5 3 0 0 0
+Isaac Okoro|CHI SG,SF||FA|26|6 7 1 2 2 15 2 1 4 0 2
+Ronald Holland II|DET SF,PF||FA|21|4 10 2 2 1 11 3 2 2 0 2
+Gary Payton II|GSW SG,SF||FA|17|2 5 0 0 0 4 4 1 0 0 1
+Landry Shamet|NYK SG,SF||唐粉俱樂部|29|5 10 3 4 4 17 3 1 1 1 0
+Ryan Dunn|PHX SF,PF||FA|16|1 1 0 0 0 2 4 2 1 0 0
+Harrison Barnes|SAS PF||FA|14|0 3 0 0 0 0 0 0 0 0 0
+Jordan Walsh|BOS SF,PF||FA|25|4 5 2 2 2 12 4 0 0 0 3
+Will Richard|GSW SG,SF||FA|21|2 4 2 2 0 6 3 0 2 1 0
+Brandon Williams|GSW PG||FA|17|3 6 4 4 1 11 3 1 1 0 1
+Kenrich Williams|OKC PF,C||FA|28|2 10 2 4 0 6 3 3 1 0 0
+Santi Aldama|DAL PF||FA|15|4 4 1 1 1 10 1 0 0 1 0
+Kris Murray|MEM SG,SF||FA|31|3 4 0 0 1 7 6 2 1 0 1
+Jose Alvarado|NYK PG||FA|1|0 0 0 0 0 0 0 0 0 0 0
+Danny Wolf|BKN PF,C||W (Dec 19)|32|4 6 0 0 2 10 4 2 0 0 3
+Patrick Williams|CHI SF,PF||FA|21|4 6 1 1 2 11 3 0 2 1 1
+Walter Clayton Jr.|DAL PG,SG||FA|8|1 3 2 2 1 5 0 2 0 0 0
+Taylor Hendricks|MEM PF,C||FA|12|1 3 0 0 0 2 2 0 0 1 0
+Javon Small|MEM PG,SG||FA|17|4 7 0 0 3 11 1 6 0 0 3
+Mike Conley|BOS PG||FA|28|3 7 6 6 0 12 4 8 2 0 3
+Svi Mykhailiuk|UTA SG,SF||FA|21|1 5 0 0 1 3 1 2 0 0 0
+Thomas Bryant|CLE C||FA|15|1 2 2 2 1 5 2 2 0 0 1
+Sion James|CHA SG,SF||FA|3|0 1 0 0 0 0 0 0 0 0 0
+Dru Smith|MIA PG,SG||FA|10|0 0 0 0 0 0 1 4 0 0 2
+Craig Porter Jr.|CLE PG,SG||FA|17|4 4 2 2 1 11 3 3 2 1 1
+Caleb Martin|DAL SF,PF||功夫肯尼|36|4 7 1 2 2 11 4 2 1 0 1
+Clint Capela|HOU C||FA|14|2 5 0 0 0 4 6 0 0 0 1
+Josh Okogie|UTA SG,SF||FA|11|2 2 0 1 1 5 2 0 0 0 0
+Khris Middleton|WAS SF,PF||FA|13|1 2 0 0 1 3 0 1 1 0 0
+Jevon Carter|ORL PG,SG||FA|19|3 6 1 2 2 9 0 3 3 0 2
+Charles Bassey|GSW C||叫爸爸🥵|19|2 7 0 0 0 4 6 2 0 0 0
+Trendon Watford|NOP PF||FA|15|2 4 0 0 2 6 3 1 1 0 1
+Caris LeVert|MIL SG,SF||FA|21|0 5 5 6 0 5 3 1 2 1 1
+Leaky Black|SAC SF,PF||FA|3|0 0 0 0 0 0 1 1 0 0 0
+Bryce McGowens|NOP SG,SF||FA|7|0 1 0 0 0 0 1 2 0 0 0
+Jalen Slawson|IND SF,PF||FA|21|2 3 0 0 1 5 7 4 2 1 2
+Ousmane Dieng|MIL SF,PF||FA|27|4 10 2 2 2 12 5 4 1 1 2
+Gary Trent Jr.|MIL SG,SF||FA|12|4 7 1 1 3 12 0 2 0 0 1
+Trey Lyles|MIN PF||FA|26|7 9 3 4 4 21 7 2 1 2 3
+Tyler Kolek|NYK PG,SG||FA|9|1 2 0 0 0 2 0 3 0 0 1
+Carter Bryant|SAS SF,PF||FA|28|3 6 2 2 2 10 2 0 2 0 2
+Meleek Thomas|CLE SG||FA|18|3 5 0 0 2 8 2 0 0 0 3
+Tyrese Proctor|CLE PG,SG||FA|3|0 1 0 0 0 0 2 0 0 0 0
+Kyle Anderson|TOR SF,PF||FA|2|0 1 0 0 0 0 1 0 0 0 0
+Tidjane Salaün|CHA PF,C||FA|14|3 4 0 0 3 9 5 0 0 1 2
+Grant Williams|CHA PF,C||FA|20|2 4 0 0 2 6 2 1 1 1 1
+Larry Nance Jr.|IND PF,C||FA|10|0 2 2 2 0 2 1 1 0 0 0
+Jericho Sims|MIL PF,C||FA|21|1 4 2 2 0 4 7 3 1 0 0
+Mo Bamba|UTA C||FA|6|0 1 0 0 0 0 0 0 0 0 0
+Pat Spencer|PHX PG,SG||FA|2|0 1 0 0 0 0 1 0 0 0 0
+Jaylen Clark|MIN SG,SF||FA|17|2 4 0 1 1 5 0 3 0 0 0
+Pete Nance|MIL SF,PF||FA|30|2 4 1 1 2 7 5 0 0 0 2
+Bogdan Bogdanović|HOU PG,SG,SF||FA|10|0 1 0 0 0 0 0 0 1 0 2
+Ryan Conwell|MIA SG||叫爸爸🥵|27|5 12 0 0 4 14 0 1 2 0 2
+Jordan McLaughlin|SAS PG,SG||FA|17|2 4 0 0 0 4 6 2 1 0 0
+Jamaree Bouyea|PHX PG||FA|23|3 5 0 0 0 6 5 4 1 2 2
+Christian Anderson Jr.|CHA PG||FA|19|5 8 0 0 4 14 2 1 0 0 1
+Steven Adams|HOU C||FA|9|1 1 0 0 0 2 5 1 0 1 2
+Mario Hezonja|CLE SF,PF||FA|3|1 3 1 1 0 3 0 0 0 0 0
+Gabe Vincent|SAC PG,SG||FA|16|3 8 1 2 1 8 0 2 0 0 1
+Georges Niang|GSW PF||FA|14|1 6 0 0 0 2 3 0 0 0 1
+Cam Thomas|UTA PG,SG||FA|16|3 7 1 2 0 7 2 7 0 0 0
+Emanuel Sharp|SAC SG||FA|19|3 6 0 0 1 7 1 1 1 1 0
+Dalton Knecht|NYK SG,SF||FA|12|3 4 0 0 1 7 1 0 0 0 1
+Jamal Cain|ORL SG,SF||FA|7|0 1 1 2 0 1 0 0 0 0 0
+Jahmai Mashack|MEM PG,SG,SF||FA|12|2 2 0 1 0 4 2 1 1 1 0
+Elijah Harkless|DET PG,SG||FA|2|0 0 0 0 0 0 0 0 0 0 0
+LJ Cryer|GSW PG||FA|15|3 6 2 2 2 10 4 0 0 0 1
+Ron Harper Jr.|BOS SF||FA|17|2 4 0 0 1 5 1 2 2 0 0
+Malachi Smith|TOR SG||FA|13|2 3 1 2 1 6 1 0 3 0 0
+Alijah Martin|TOR PG,SG||FA|16|1 6 1 2 0 3 4 0 0 0 1
+Devin Carter|BOS PG,SG||FA|6|0 2 0 0 0 0 2 0 0 0 0
+Baba Miller|LAC PF||FA|16|2 4 0 0 0 4 2 1 1 3 1
+Noa Essengue|CHI PF||FA|8|1 3 1 3 0 3 1 0 0 0 0
+Rasheer Fleming|PHX PF,C||FA|2|0 0 0 0 0 0 0 0 0 0 0
+Malevy Leons|GSW PF||FA|7|2 3 1 2 1 6 0 1 2 1 0
+Duop Reath|PHX PF,C||FA|2|0 1 0 0 0 0 0 0 0 0 0
+Chaz Lanier|DET SG||FA|23|5 7 0 0 4 14 1 3 1 0 0
+Norchad Omier|CLE PF,C||FA|3|1 1 0 0 0 2 0 1 0 0 2
+Brooks Barnhizer|OKC SF,PF||FA|3|0 0 0 0 0 0 1 0 0 0 0
+Cormac Ryan|MIL PG,SG||FA|6|2 2 1 2 2 7 0 0 1 0 1
+Grant Nelson|BKN PF||FA|14|1 2 0 0 0 2 6 4 1 1 1
+Zyon Pullin|MIN PG,SG||FA|18|1 3 0 0 0 2 2 2 1 1 0
+Jae'Sean Tate|HOU SG,SF,PF||FA|6|0 1 0 0 0 0 1 0 0 0 3
+Graham Ike|GSW PF||FA|6|0 1 1 2 0 1 1 2 0 0 1
+Adou Thiero|LAL SF,PF||FA|8|1 1 2 2 0 4 1 0 0 1 0
+James Wiseman|NYK C||FA|12|2 3 0 4 0 4 6 0 1 1 3
+Isaiah Crawford|HOU SF,PF||FA|9|0 2 0 0 0 0 1 0 0 0 0
+Ja'Kobi Gillespie|SAS PG||W (Dec 19)|11|1 3 0 0 1 3 0 0 1 0 1
+Tarris Reed Jr.|SAS C||FA|20|3 6 0 0 0 6 8 0 0 1 4
+Tolu Smith|DET C||W (Dec 18)|16|0 4 0 0 0 0 6 1 0 0 0
+Josh Dix|OKC SG||FA|3|0 0 0 0 0 0 0 0 0 0 0
+Dailyn Swain|CHI SF||FA|13|1 6 0 0 0 2 3 5 0 1 0
+Bruce Thornton|HOU PG||FA|9|3 4 3 4 1 10 0 0 0 1 1
+Colin Castleton|ORL PF,C||FA|3|1 1 1 1 0 3 1 0 0 0 0
+Alex Morales|ORL SG||FA|4|0 1 0 0 0 0 0 1 0 0 0
+David Jones Garcia|SAS SG||FA|2|0 1 0 0 0 0 1 0 0 0 0
+Nikola Topić|OKC PG||FA|14|3 6 0 1 0 6 3 2 0 0 2
+Ebuka Okorie|DET PG||FA|19|2 7 0 0 0 4 0 2 1 0 2
+Nick Martinelli|LAC SF||FA|3|0 2 0 0 0 0 1 0 0 0 0
+Drew Peterson|CHI SF,PF||FA|5|1 2 0 0 0 2 2 0 0 0 0
+Nate Bittle|TOR C||FA|7|0 2 0 0 0 0 3 1 1 0 0
+Maliq Brown|SAS PF||FA|2|0 0 0 0 0 0 1 0 0 0 0
+Johni Broome|MIN C||FA|5|1 2 0 0 0 2 3 0 0 0 0
+Alex Karaban|SAC SF||FA|3|0 0 0 0 0 0 1 0 0 0 0
+Tyler Nickel|NYK SF||FA|1|0 0 0 0 0 0 0 0 0 0 0
+Alex Karaban|SAC SF||FA|3|0 0 0 0 0 0 1 0 0 0 0
+Johni Broome|MIN C||FA|5|1 2 0 0 0 2 3 0 0 0 0
+Nate Bittle|TOR C||FA|7|0 2 0 0 0 0 3 1 1 0 0

@@ -11,9 +11,9 @@
 #   - JS 字串：'…'、"…" 整句；`…${x}…` 樣板把 ${…} 換成 {En}。等於隊名或 data-f/data-owner 值的字串視為識別字，不翻。
 #   - 本週轉播（頁首方框＋meta/og description）不翻譯，直接換成 bcast.py 的 BCAST_I18N[lang]（各語言自己的時事梗）。
 import sys, os, re, json, html as H
-GEN = '/tmp/claude-0/sp/gen/'
-SITE = '/tmp/claude-0/sp/site/'
-I18N = GEN + 'i18n/'
+GEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'gen') + '/'
+SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'
+I18N = os.path.dirname(os.path.abspath(__file__)) + '/'
 LANGS = json.load(open(I18N + 'langs.json', encoding='utf-8'))
 DEFAULT = next(l for l in LANGS if l.get('default'))
 PAGES = ['index.html', 'fatool.html']
