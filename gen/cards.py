@@ -27,7 +27,7 @@ def card(A,B):
   <p class="w3f">勝負手：{"、".join(sw) if sw else "無，各類差距都明顯"}</p>
 </article>
 '''
-pairs=[tuple(map(int,l.split('|')[0].split(','))) for l in open(ROOT+'/data/raw/2026-12-17/r17_w7.txt')]
+pairs=[tuple(map(int,l.split('|')[0].split(','))) for l in open(ROOT+'/data/raw/'+os.environ.get('RAW','2026-12-17')+'/r17_w7.txt')]
 out=[card(a,b) for a,b in pairs]
 out.sort(key=lambda x:abs(x[0]['pw']-.5))
 html=''.join(h for _,h in out)

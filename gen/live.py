@@ -6,8 +6,12 @@ R=os.path.join(os.path.dirname(__file__),'..','data','raw',sys.argv[1] if len(sy
 ROOT=os.path.join(os.path.dirname(__file__),'..')
 def load_js(path,key):
     s=open(path).read(); i=s.find(key); j=s.find(';\n',i); return json.loads(s[i+len(key):j])
-FD=load_js(ROOT+'/fatool.html','const D=')          # 前一版撿人模擬資料（val 常數、上一版陣容）
-s=open(ROOT+'/index.html').read(); i=s.find('const D={"t"'); j=s.find(';\n',i); ID=json.loads(s[i+8:j])  # 前一版自由配對資料
+import subprocess
+BASE=os.environ.get('SEAS_BASE','275e3bc')   # 第 8 週反推「前七週每場產量」用的固定基準版（12/16 20:15 版）
+def gshow(f): return subprocess.run(['git','-C',ROOT,'show',f'{BASE}:{f}'],capture_output=True,text=True,check=True).stdout
+def load_s(s,key): i=s.find(key); j=s.find(';\n',i); return json.loads(s[i+len(key):j])
+FD=load_s(gshow('fatool.html'),'const D=')          # 基準版撿人模擬資料（val 常數、陣容）
+ID=load_s(gshow('index.html'),'const D=')            # 基準版自由配對資料
 def val(x):
     c=[x[0]-FD['fgp']*x[1],x[2]-FD['ftp']*x[3]]+list(x[4:10])+[-x[10]]
     z=0

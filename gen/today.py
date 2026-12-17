@@ -1,5 +1,5 @@
 import json,re,os,html
-ROOT=os.path.join(os.path.dirname(__file__),'..'); R=ROOT+'/data/raw/2026-12-17/'
+ROOT=os.path.join(os.path.dirname(__file__),'..'); R=ROOT+'/data/raw/'+os.environ.get('RAW','2026-12-17')+'/'
 s=open(ROOT+'/fatool.html').read(); i=s.find('const D='); j=s.find(';\n',i); FD=json.loads(s[i+8:j])
 def val(x):
     c=[x[0]-FD['fgp']*x[1],x[2]-FD['ftp']*x[3]]+list(x[4:10])+[-x[10]]; z=0
