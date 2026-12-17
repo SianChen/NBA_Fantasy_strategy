@@ -220,7 +220,7 @@ const pct=x=>(x*100).toFixed(1)+'%';
 const sgn=(x,d)=>(x>=0?'+':'−')+Math.abs(x).toFixed(d);
 function suggest(){
   const base=pool(T[team],per);const M=D.mx[team];const B=M?mxProb(M.fa):null;
-  const drops=base.filter(p=>p.slot!=='IL'&&p.slot!=='IL+');
+  const drops=base.filter(p=>p.slot!=='IL'&&p.slot!=='IL+'&&p.s&&p.g>=MIN[per]);/* 期間沒數據（未達場數門檻）的人不列入建議放掉的名單（12/18 使用者指定） */
   const rows=[];
   D.fa.forEach(F=>{const x=fst(F,per);if(F[3]==='O'||F[5]<2||F[7]<4||!x.s||val(x.s)===null)return;/* 出賽門檻: 近 7 天 ≥2, 近 14 天 ≥4 場才推薦 */const ra=remF(F);
     drops.forEach(p=>{const m=evalMove(F,p.n,base);const w=M?mxMove(F,p.n):null;const dpw=w?w.pw-B.pw:0,dew=w?w.ew-B.ew:0;
