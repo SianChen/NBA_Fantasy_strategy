@@ -1,0 +1,71 @@
+# 前 40 名傷兵：Yahoo 排名（S_AS 本季）裡標 O/Q/D/INJ 的前 40 人；歸隊日取 CBS、ESPN 較晚者，GTD／day-to-day 視為下一個比賽日
+import json,os,re,sys,datetime as dt,html
+ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.environ.get('RAW','2026-12-17b')+'/'
+TODAY=dt.date.fromisoformat(os.environ.get('INJ_TODAY','2026-12-17')); SPAN=29
+SN={'叫爸爸':1,'功夫':2,'YUMA':3,'OH':4,'CBC':5,'啞唬':6,'唐粉':7,'TWCA':8,'金融':9,'閃身步':10,'波波':11,'瑰骰':12}
+FULL={'叫爸爸🥵':'叫爸爸','功夫肯尼':'功夫','YUMA':'YUMA','OH MY GAWD 💅':'OH','CBC':'CBC','啞唬奇摩管理員':'啞唬','唐粉俱樂部':'唐粉','TWCA Paladin':'TWCA','金融監督管理委員會主委':'金融','閃身步 蝦嘎啦嘎嘣':'閃身步','波波維奇娶徒弟前妻':'波波','瑰骰狠大':'瑰骰'}
+PART={'elbow':'手肘','knee':'膝','leg':'腿','ankle':'腳踝','hamstring':'大腿後側','illness':'生病','rest':'輪休','calf':'小腿','hand':'手','back':'背','finger':'手指','foot':'腳','groin':'鼠蹊','lower leg':'小腿','shoulder':'肩','personal':'個人因素'}
+def d(s): m,dd=map(int,s.split('/')); return dt.date(2027 if m<6 else 2026,m,dd)
+def f(x): return f'{x.month}/{x.day}'
+WEEK0=dt.date(2026,12,14)
+def week(x): return 8+(x-WEEK0).days//7
+def tm(n): return f'<span class="tm tm{SN[n]}">{n}</span>'
+# Yahoo 排名與狀態
+rows=[]
+for ln in open(RAW+'rkraw2.txt').read().splitlines()+open(RAW+'rkraw.txt').read().splitlines():
+    p=ln.split('|')
+    if p[0]!='S_AS_2026' or not p[3]: continue
+    rows.append(dict(n=p[1],nba=p[2].split(' - ')[0],st=p[3],own=p[4],rk=int(p[6])))
+rows.sort(key=lambda r:r['rk']); rows=rows[:40]
+SRC={l.split('\t')[0]:l.rstrip('\n').split('\t') for l in open(RAW+'inj_src.tsv') if not l.startswith('#')}
+SLOT={}
+cur=None
+for ln in open(RAW+'r23_rost.txt'):
+    ln=ln.rstrip('\n')
+    if re.fullmatch(r'T\d+',ln): cur=1; continue
+    if re.fullmatch(r'L\d+',ln): cur=None; continue
+    if cur and '|' in ln: q=ln.split('|'); SLOT[q[1]]=q[0]
+out=[]
+for r in rows:
+    s=SRC[r['n']]; _,cd,part,cst,ed,er,est=s
+    dates=[]; bs=[]
+    if cst.startswith('OUT:'): dates.append(d(cst[4:])); bs.append(f'CBS {cd} 列 O、最快 {cst[4:]}')
+    else: bs.append(f'CBS {cd} 列 game-time decision')
+    if est=='-': bs.append('ESPN 沒有列出')
+    else:
+        e=d(er)
+        if est=='DTD': bs.append(f'ESPN {ed} 列 day-to-day、預估 {er}')
+        else: bs.append(f'ESPN {ed}：預估 {er}')
+        dates.append(e)
+    ret=max(dates+[TODAY]) if dates else TODAY
+    if (est=='DTD' or est=='-') and not cst.startswith('OUT:'): ret=TODAY
+    if len(dates)==2 and dates[0]==dates[1] and cst.startswith('OUT:') and est=='Out': bs=[f'CBS {cd}、ESPN {ed} 都預估最快 {f(ret)}']
+    ow=FULL.get(r['own'])
+    if ow: owner=ow
+    elif r['own']=='FA': owner='自由球員'
+    else: owner='waiver'
+    sl=SLOT.get(r['n']) if ow else None
+    tail=''
+    if sl=='IL': tail='在 IL。'
+    elif sl=='BN': tail='在板凳。'
+    elif sl: tail=f'排在先發 {sl}。'
+    elif owner=='waiver': tail=f'在 waiver（{r["own"][3:-1].replace("Dec ","12/")} 清空）。'
+    w=week(ret); cls='lo' if w==8 else 'mid' if w==9 else 'hi'
+    wd=max(1.2,min(100,(ret-TODAY).days/SPAN*100))
+    st=r['st'].lower() if r['st'] in('O','Q','D') else 'o'
+    lab=f'{tm(owner)}' if ow else owner
+    out.append(dict(r=r,owner=owner,ret=ret,w=w,cls=cls,part=PART[part],slot=sl,html=f'<tr data-owner="{owner}"><td class="num">{r["rk"]}</td><th scope="row" class="pn">{html.escape(r["n"])}<em class="st st-{st}">{r["st"]}</em><span class="nba">{r["nba"]} · {lab}</span></th><td class="ij">{PART[part]}</td><td class="rt"><span class="itrk"><i class="{cls}" style="width:{wd:.1f}%"></i></span><b>{f(ret)} 前後</b><span class="wk">第 {w} 週</span></td><td class="bs">{"；".join(bs)}。{tail}</td></tr>'))
+json.dump([dict(n=o['r']['n'],rk=o['r']['rk'],st=o['r']['st'],owner=o['owner'],ret=f(o['ret']),w=o['w'],slot=o['slot'],part=o['part']) for o in out],open(ROOT+'/data/live_inj.json','w'),ensure_ascii=False,indent=0)
+import collections
+cnt=collections.Counter(o['owner'] for o in out)
+order=[k for k,_ in cnt.most_common()]
+btn='<div class="injf" role="group" aria-label="依擁有者篩選"><button type="button" data-f="全部" aria-pressed="true">全部<span class="num">%d</span></button>'%len(out)
+for k in order: btn+=f'<button type="button" data-f="{k}" aria-pressed="false">{tm(k) if k in SN else k}<span class="num">{cnt[k]}</span></button>'
+btn+='</div>'
+summ='<ul class="injsum">'
+for k in order:
+    lg=[o['r']['n'] for o in out if o['owner']==k and o['cls']=='hi']
+    summ+=f'<li data-owner="{k}"><b>{tm(k) if k in SN else k}</b><span class="num">{cnt[k]} 人</span><span>{"長期："+"、".join(html.escape(x) for x in lg) if lg else "沒有長期傷兵"}</span></li>'
+summ+='</ul>'
+json.dump(dict(tbody='\n'.join(o['html'] for o in out),btn=btn,summ=summ),open(ROOT+'/data/live_inj_html.json','w'),ensure_ascii=False)
+for o in out: print(o['r']['rk'],o['r']['n'],o['r']['st'],o['owner'],o['slot'],f(o['ret']),o['w'])
