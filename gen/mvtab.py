@@ -93,6 +93,7 @@ for rk,lab,days in RNG:
                 nowt='又撿回來' if readd else (f'被 {tmh(o)} 撿走' if isinstance(o,int) else ('在 waiver' if o=='W' else '自由球員'))
             a=max(a,gst)
             v,n,z=player_val(G,p,a,b,'val_of_mean') if a<=b else (None,0,None)
+            if v is not None: v=round(v,1)   # 12/18：每人價值取到小數第一位再加權
             rows.append(dict(d=d,act=act,p=p,how=how,v=v,n=n,z=z,cnt=cnt,now=nowt))
             if cnt=='＋': plus.append(rows[-1])
             if cnt=='−': minus.append(rows[-1])
@@ -102,7 +103,7 @@ for rk,lab,days in RNG:
             return sum(f(r)*r['n'] for r in rs if r['v'] is not None)/n if n else 0.0
         net=wavg(plus,lambda r:r['v'])-wavg(minus,lambda r:r['v'])
         cz=[wavg(plus,lambda r,k=k:r['z'][k])-wavg(minus,lambda r,k=k:r['z'][k]) for k in range(9)]
-        teams.append(dict(t=t,rows=rows,plus=plus,minus=minus,net=round(net,1),cz=cz,na=sum(r['act']=='add' for r in rows),nd=sum(r['act']=='drop' for r in rows),g=grade(round(net,1),ndays) if rows else None))
+        teams.append(dict(t=t,rows=rows,plus=plus,minus=minus,net=round(net+1e-9,1),cz=cz,na=sum(r['act']=='add' for r in rows),nd=sum(r['act']=='drop' for r in rows),g=grade(round(net,1),ndays) if rows else None))
     teams.sort(key=lambda x:(x['g'] is None,-x['net'],x['t']))
     RES[rk]=dict(lab=lab,st=st,teams=teams,days=ndays)
 def dump():
@@ -147,8 +148,8 @@ def auto_text(x,rk,rank,n):
     if pl: parts.append(f'撿進來的：{lst(pl[:4])}'+('等' if len(pl)>4 else ''))
     if mi: parts.append(f'送走的：{lst(mi[:4])}'+('等' if len(mi)>4 else ''))
     wa,na=wv(pl); wd,nd=wv(mi)
-    parts.append(f'補進加權每場 {sg(wa)}（{na} 場）' if na else '補進異動後都還沒上場')
-    parts.append(f'送走的 {sg(wd)}（{nd} 場）' if nd else '送走的人之後都沒出賽')
+    parts.append(f'補進 {na} 場加權平均 {sg(wa)}' if na else '補進異動後都還沒上場')
+    parts.append(f'送走的 {nd} 場加權平均 {sg(wd)}' if nd else '送走的人之後都沒出賽')
     if x['cz'][up]>=0.05 or x['cz'][dn]<=-0.05: parts.append(f'{CS[up]} {sg(x["cz"][up])}、{CS[dn]} {sg(x["cz"][dn])}')
     tail=f'淨效益 {sg(x["net"])}'+('，這段期間最高。' if rank==1 else '，這段期間最低。' if rank==n else '。')
     g=x['g']; best=pl[0] if pl and pl[0]['v'] is not None else None; worst=mi[-1] if mi and mi[-1]['v'] is not None else None
@@ -167,10 +168,10 @@ def card(x,rk,rank,n,TXT):
         act=('交易換入' if r['act']=='add' else '交易換出') if r['how']=='trade' else ('加入' if r['act']=='add' else '釋出')
         nowt=r['now'].replace(f'，現在在 {tmh(t)}','')
         if r['how']=='trade' and r['act']=='drop': nowt=re.sub(r'被 (.*) 撿走',r'換到 \1',nowt)
-        trs+=f'<tr class="{"ad" if r["act"]=="add" else "dr"}"><td class="num">{fx(r["d"])}</td><td class="mva">{act}</td><th scope="row" class="pn">{html.escape(r["p"])}</th><td class="num">{(sgt(r["v"])+f'<small class="gp">{r["n"]} 場</small>') if r["v"] is not None else "—"}</td><td class="mvcnt">{r["cnt"]}</td><td class="mvnow">{nowt}</td></tr>'
+        trs+=f'<tr class="{"ad" if r["act"]=="add" else "dr"}"><td class="num">{fx(r["d"])}</td><td class="mva">{act}</td><th scope="row" class="pn">{html.escape(r["p"])}</th><td class="num">{sgt(r["v"]) if r["v"] is not None else "—"}</td><td class="num">{r["n"]}</td><td class="mvcnt">{r["cnt"]}</td><td class="mvnow">{nowt}</td></tr>'
     title,txt=TXT.get(rk,{}).get(SN[t]) or auto_text(x,rk,rank,n)
     return (f'<article class="mv {cls}"><header><h4><span class="mv-r num">{rank}</span>{tmh(t)}</h4><span class="grade g-{x["g"]}" title="淨效益 {sgt(x["net"])}">{x["g"]}</span><span class="mv-net">淨效益 <b class="num">{sgt(x["net"])}</b></span><span class="mv-n num">+{x["na"]} / −{x["nd"]}</span><span class="mvbr"></span><span class="mvsty">{style(x)}</span></header>'
-            f'{imp(x["cz"])}<div class="scroll mvsc"><table class="ptab mvct"><thead><tr><th>日期</th><th>動作</th><th>球員</th><th>異動後每場價值</th><th>計入</th><th>現在</th></tr></thead><tbody>{trs}</tbody></table></div><p class="mv-t"><b>{title}</b><br>{txt}</p></article>')
+            f'{imp(x["cz"])}<div class="scroll mvsc"><table class="ptab mvct"><thead><tr><th>日期</th><th>動作</th><th>球員</th><th>異動後每場價值</th><th>場數</th><th>計入</th><th>現在</th></tr></thead><tbody>{trs}</tbody></table></div><p class="mv-t"><b>{title}</b><br>{txt}</p></article>')
 def render(TXT):
     h=''
     for k,(rk,lab,days) in enumerate(RNG):
