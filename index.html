@@ -2029,6 +2029,40 @@ opts();draw();
 </tbody></table></div>
   </div>
 </details>
+
+<style>#heat th.srt{padding:0}#heat th.srt button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:.35rem .4rem;font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#heat th.srt button:hover,#heat th.srt button:focus-visible{color:var(--good)}#heat th.srt button:focus-visible{outline:2px solid var(--good);outline-offset:-2px}#heat th.srt .ar{display:inline-block;width:1em;margin-left:.15em;text-decoration:none;opacity:.35}#heat th.srt[aria-sort] .ar{opacity:1;color:var(--good)}</style>
+<script>
+(function(){
+  var sec=document.getElementById('heat'); if(!sec) return;
+  sec.querySelectorAll('table').forEach(function(tb){
+    var tbody=tb.tBodies[0]; if(!tbody) return;
+    var ths=[].slice.call(tb.tHead.rows[0].cells);
+    function key(tr,i){
+      var c=tr.cells[i]; if(!c) return 0;
+      if(i===0){ var r=c.querySelector('.rk'); return r?parseFloat(r.textContent):0; }
+      var v=c.querySelector('.v')||c; var t=v.textContent.replace(/[^0-9.\-]/g,''); return parseFloat(t)||0;
+    }
+    function paint(i,dir){
+      ths.forEach(function(th,j){ var ar=th.querySelector('.ar'); if(j===i){ th.setAttribute('aria-sort',dir>0?'ascending':'descending'); ar.textContent=dir>0?'▲':'▼'; } else { th.removeAttribute('aria-sort'); ar.textContent='↕'; } });
+    }
+    function sortBy(i,dir){
+      var rows=[].slice.call(tbody.rows);
+      rows.sort(function(a,b){ return (key(a,i)-key(b,i))*dir || (key(a,0)-key(b,0)); });
+      rows.forEach(function(r){ tbody.appendChild(r); }); paint(i,dir);
+    }
+    var cur=-1,dir=-1, last=ths.length-1;
+    ths.forEach(function(th,i){
+      var lab=th.innerHTML; th.classList.add('srt'); th.innerHTML='<button type="button">'+lab+'<span class="ar" aria-hidden="true">↕</span></button>';
+      th.querySelector('button').addEventListener('click',function(){
+        var lowGood=(i===0)||/^TO$/.test(th.textContent.replace(/[↕▲▼]/g,'').trim());
+        if(cur===i) dir=-dir; else { cur=i; dir=lowGood?1:-1; }
+        sortBy(i,dir);
+      });
+    });
+    cur=last; paint(last,-1);
+  });
+})();
+</script>
 </section>
 
 <section class="sec fold" id="matrix"><details><summary><span class="sum-t">H2H 對戰矩陣</span><span class="sum-h">七週累計 · 點開</span></summary>
