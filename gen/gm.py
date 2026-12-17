@@ -42,7 +42,7 @@ for t,ev in M.EV.items():
         if e[1]=='add':
             dr=next((f for f in ev[i+1:] if f[2]==e[2] and f[1]=='drop'),None)
             if dr and (dr[0]-e[0]).days<=3: quick+=1
-    keep=len([x for x in M.RES['all']['teams'] if x['t']==t][0]['plus'])
+    keep=sum(1 for r in [x for x in M.RES['all']['teams'] if x['t']==t][0]['plus'] if r['now']=='還在隊上')
     ST[t]=dict(n=len(adds),wk=[cnt.get(i,0) for i in range(8)],quick=quick,keep=keep,net=VAR[t])
 json.dump(dict(order=order,G=G,PREV=PREV,ST=ST,pen=pen,ROS=ROS),open(ROOT+'/data/live_gm.json','w'),ensure_ascii=False,indent=0)
 for i,t in enumerate(order): print(i+1,SN[t],round(G[t]['tot'],1),[round(x) for x in G[t]['c']],'prev',PREV[t]['rank'],PREV[t]['tot'],ST[t],'pen',pen[t],'ros',ROS[t])
