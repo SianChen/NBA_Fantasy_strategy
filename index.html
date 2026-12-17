@@ -2057,6 +2057,7 @@ opts();draw();
         var lowGood=(i===0)||/^TO$/.test(th.textContent.replace(/[↕▲▼]/g,'').trim());
         if(cur===i) dir=-dir; else { cur=i; dir=lowGood?1:-1; }
         sortBy(i,dir);
+        if(window.gcTrack){ var v=tb.closest('.rngv'); var col=th.textContent.replace(/[↕▲▼]/g,'').trim(); window.gcTrack('heat-sort/'+(v?v.getAttribute('data-rng'):'all')+'/'+col.replace('%','pct')+'-'+(dir>0?'asc':'desc'),'九類熱度表排序：'+col+(dir>0?' 由小到大':' 由大到小')); }
       });
     });
     cur=last; paint(last,-1);
@@ -2404,6 +2405,7 @@ opts();draw();
     if (b.matches('summary')) return;   // 由 toggle 事件記錄
     if (b.matches('.seg button')) { ev('period/' + (b.dataset.p || txt(b)), '統計期間：' + txt(b)); return; }
     if (b.matches('#pos button')) { ev('pos/' + (b.dataset.pos || txt(b)), '位置篩選'); return; }
+    if (b.matches('#heat th.srt button')) return;   // 熱度表排序由熱度表腳本自己記（排序後才知道方向）
     if (b.matches('.srt button')) { ev('sort/' + (b.dataset.sort || txt(b)), '可撿名單排序：' + txt(b)); return; }
     if (b.matches('.sg')) { ev('suggest/' + (b.dataset.k || '') + '/' + (b.dataset.a || '') + '--' + (b.dataset.d || ''), '前三建議 #' + (b.dataset.k || '') + '：' + (b.dataset.a || '') + ' ↔ ' + (b.dataset.d || '')); return; }
     if (b.matches('.pk')) { ev('pick/' + (b.dataset.n || txt(b)), '選擇撿進：' + (b.dataset.n || txt(b))); return; }

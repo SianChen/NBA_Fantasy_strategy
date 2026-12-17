@@ -43,7 +43,7 @@ def build(PAY, last):
     FEAT = [('player', '球員卡預覽（滑過）', M['report/player-open/hover']), ('playertap', '球員卡（手機點開）', M['report/player-open/tap']),
             ('range', '期間切換（各章節）', sump('report/range/')), ('fold', '展開收合章節', sum(v for k, v in M.items() if k.startswith('report/fold/') and k.endswith('open'))),
             ('matrix', '自由配對選隊（模擬對戰）', sump('report/select/fm')), ('h2h', '對戰矩陣點格子', sump('report/matrix/')), ('injf', '傷兵篩選', sump('report/injury-filter/')), ('nav', '章節目錄跳轉', sump('report/nav/')),
-            ('lang', '切換語言', sump('report/lang/')), ('toc', '手機目錄選單', sump('report/toc/')), ('out', '外連 Yahoo', sump('report/out/')), ('copy', '複製文字', sump('report/copy'))]
+            ('lang', '切換語言', sump('report/lang/')), ('toc', '手機目錄選單', sump('report/toc/')), ('out', '外連 Yahoo', sump('report/out/')), ('copy', '複製文字', sump('report/copy')), ('heatsort', '九類熱度表排序（12/18 新增）', sump('report/heat-sort/'))]
     for k, lab, n in FEAT: add('feature', k, lab, n, R)
     for g, pfx, base, top in [('player', 'report/player/', R, 12), ('injf', 'report/injury-filter/', R, 13), ('pick', 'fatool/pick/', FT, 10), ('range', 'report/range/', R, 20)]:
         for k, v in sorted([(k[len(pfx):], v) for k, v in M.items() if k.startswith(pfx)], key=lambda x: (-x[1], x[0]))[:top]:
@@ -76,7 +76,7 @@ def build(PAY, last):
     for g in ['systems', 'browsers', 'languages', 'referrers']:
         tot = sum(W[g].values())
         for k, v in W[g].items(): add('env_' + g, k, k, v, tot)
-    SUMS = {'range', 'fold', 'matrix', 'h2h', 'injf', 'nav', 'lang', 'toc', 'out', 'copy'}
+    SUMS = {'range', 'fold', 'matrix', 'h2h', 'injf', 'nav', 'lang', 'toc', 'out', 'copy', 'heatsort'}
     for r in rows:
         if (r['group'] == 'feature' and r['key'] in SUMS) or r['group'] in ('fatool', 'player', 'pick', 'sim_left', 'sim_right', 'simday', 'h2hday', 'h2hrow', 'injf', 'range'):
             r['pct'] = None
