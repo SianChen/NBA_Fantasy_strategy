@@ -1,0 +1,60 @@
+Nikola Jokić|DEN C||唐粉俱樂部|39|12 20 3 5 2 29 11 9 2 1 10
+Cooper Flagg|DAL SG,SF,PF||瑰骰狠大|39|7 20 4 4 1 19 13 13 1 2 10
+Tyrese Maxey|PHI PG||YUMA|33|9 16 8 8 5 31 2 4 0 0 0
+Jamal Murray|DEN PG||叫爸爸🥵|39|11 27 7 7 4 33 5 10 2 1 3
+Deni Avdija|POR SG,SF,PF||金融監督管理委員會主委|36|8 20 5 9 1 22 10 7 0 0 3
+Dyson Daniels|ATL SG,SF||瑰骰狠大|35|5 9 2 2 0 12 11 8 5 0 0
+Donovan Clingan|POR C||CBC|30|3 7 3 4 0 9 9 3 1 5 2
+Jaylen Brown|PHI SG,SF,PF||YUMA|25|3 11 0 0 0 6 3 2 0 0 1
+Pascal Siakam|IND PF,C||波波維奇娶徒弟前妻|36|7 16 3 4 1 18 1 3 0 1 2
+N. Alexander-Walker|ATL PG,SG||功夫肯尼|33|10 23 7 7 5 32 4 4 0 1 3
+LeBron James|PHI SF,PF||波波維奇娶徒弟前妻|38|7 11 4 5 3 21 7 6 1 1 2
+Joel Embiid|PHI C||叫爸爸🥵|31|11 19 7 8 1 30 3 1 3 0 3
+Onyeka Okongwu|ATL C||TWCA Paladin|29|7 17 0 0 3 17 8 2 2 3 1
+VJ Edgecombe|PHI PG,SG||唐粉俱樂部|40|6 13 1 2 3 16 5 4 4 0 0
+Ja Morant|POR PG||啞唬奇摩管理員|36|10 17 0 0 1 21 5 13 2 0 5
+Ivica Zubac|IND C||功夫肯尼|28|7 12 2 2 0 16 10 2 1 0 1
+Christian Braun|DEN SG,SF,PF||W (Dec 19)|33|3 6 0 0 0 6 3 3 1 0 2
+Daniel Gafford|DAL C||啞唬奇摩管理員|27|8 9 2 2 0 18 8 0 0 0 1
+Andrew Nembhard|IND PG,SG||YUMA|37|2 8 4 4 2 10 5 9 1 0 2
+Kelly Oubre Jr.|IND SF,PF||CBC|24|4 11 1 4 0 9 3 0 2 0 1
+Toumani Camara|POR SF,PF||叫爸爸🥵|37|6 10 0 0 6 18 6 0 0 0 2
+Cameron Johnson|DEN SF,PF||唐粉俱樂部|27|3 10 0 0 2 8 3 1 3 0 0
+Scoot Henderson|POR PG||TWCA Paladin|22|2 10 0 0 2 6 1 4 2 0 2
+Aaron Nesmith|IND SG,SF||啞唬奇摩管理員|33|7 11 5 6 3 22 2 1 1 0 1
+Kingston Flemings|ATL PG||TWCA Paladin|34|8 13 1 1 2 19 6 3 2 0 6
+Obi Toppin|IND SF,PF||波波維奇娶徒弟前妻|21|3 9 0 0 3 9 1 2 0 0 2
+Naji Marshall|DAL SG,SF,PF||FA|25|5 12 4 4 1 15 4 1 1 0 2
+DeMar DeRozan|DEN SF,PF||CBC|21|2 6 8 9 0 12 4 4 0 1 1
+Robert Williams III|POR C||FA|15|5 6 0 0 0 10 7 1 1 1 2
+Aaron Wiggins|ATL SG,SF|Q|YUMA|11|0 3 2 2 0 2 0 1 1 0 2
+Zaccharie Risacher|DAL SF,PF||FA|22|4 8 2 2 2 12 3 1 0 1 0
+Anfernee Simons|PHI PG,SG||FA|12|1 4 0 0 0 2 1 0 0 0 1
+Morez Johnson Jr.|DAL PF||金融監督管理委員會主委|8|1 6 1 2 0 3 2 1 0 0 0
+Luguentz Dort|ATL SG,SF||金融監督管理委員會主委|33|3 10 5 6 0 11 5 4 2 0 2
+T.J. McConnell|IND PG||FA|16|3 6 0 1 0 6 1 3 2 0 1
+Jarace Walker|IND SF,PF||FA|1|0 0 0 0 0 0 0 0 0 0 0
+Jay Huff|IND C||FA|10|0 3 0 0 0 0 1 1 0 1 0
+Dean Wade|PHI SF,PF||FA|23|1 1 0 0 1 3 5 4 1 0 1
+Marvin Bagley III|DEN PF,C||FA|20|3 4 0 0 0 6 5 0 0 0 0
+Adem Bona|PHI C||FA|4|0 0 0 0 0 0 0 0 0 0 0
+Trevon Brazile|DEN PF||FA|30|5 7 0 0 1 11 9 0 0 2 0
+Max Christie|DAL SG,SF||FA|12|1 3 0 0 1 3 1 0 0 0 0
+K. Caldwell-Pope|PHI SG,SF||FA|16|0 3 0 0 0 0 1 2 1 0 0
+Dominick Barlow|PHI PF,C||啞唬奇摩管理員|18|1 3 0 0 0 2 4 0 0 2 0
+Santi Aldama|DAL PF||FA|39|10 15 0 0 3 23 9 5 0 0 2
+Sidy Cissoko|POR SF,PF||FA|27|2 4 2 2 2 8 4 0 0 0 0
+Walter Clayton Jr.|DAL PG,SG||FA|15|4 8 0 0 3 11 1 4 0 0 2
+Jock Landale|ATL C||FA|19|2 5 0 2 0 4 5 1 2 0 0
+Corey Kispert|ATL SG,SF||YUMA|25|5 12 4 4 2 16 4 2 0 0 0
+Caleb Martin|DAL SF,PF||功夫肯尼|24|1 5 0 0 0 2 3 3 1 0 1
+Jalen Slawson|IND SF,PF||FA|27|3 6 1 2 1 8 9 4 2 1 0
+Julian Strawther|DEN SG,SF||CBC|22|4 8 0 0 2 10 1 2 1 0 2
+Ryan Nembhard|DEN PG||FA|9|0 2 0 0 0 0 2 2 0 0 0
+Kobe Brown|IND SF,PF||FA|1|1 2 0 0 0 2 1 0 0 0 0
+Marcus Sasser|DAL PG||FA|9|0 3 0 0 0 0 0 0 1 0 0
+Moussa Cisse|DAL C||FA|19|1 2 0 0 0 2 9 0 1 1 0
+Zuby Ejiofor|ATL PF||FA|20|3 6 1 4 2 9 8 1 0 3 0
+Braden Smith|IND PG||FA|6|0 0 0 0 0 0 1 1 0 0 2
+Jayson Kent|POR SF||FA|34|4 10 2 2 4 14 4 1 0 0 2
+Chris Youngblood|POR SG||FA|2|0 0 0 0 0 0 0 0 0 0 0

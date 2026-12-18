@@ -3,7 +3,7 @@ import json,os,re,sys,datetime as dt,collections
 sys.path.insert(0,os.path.dirname(__file__)); import mvtab as M
 ROOT=os.path.join(os.path.dirname(__file__),'..'); P=ROOT+'/index.html'; S=open(P).read()
 SN=M.SN
-OLD=open('/tmp/i1216.html').read() if os.path.exists('/tmp/i1216.html') else __import__('subprocess').run(['git','-C',ROOT,'show','275e3bc:index.html'],capture_output=True,text=True).stdout
+OLD=__import__('subprocess').run(['git','-C',ROOT,'show',os.environ.get('GM_PREV','275e3bc')+':index.html'],capture_output=True,text=True).stdout
 a=OLD.find('id="gm"'); osec=OLD[a:OLD.find('</section>',a)]
 PREV={}
 for i,tr in enumerate(re.findall(r'<tr><td class="num">\d+</td>.*?</tr>',osec,re.S)):

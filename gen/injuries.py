@@ -1,10 +1,10 @@
 # 前 40 名傷兵：Yahoo 排名（S_AS 本季）裡標 O/Q/D/INJ 的前 40 人；歸隊日取 CBS、ESPN 較晚者，GTD／day-to-day 視為下一個比賽日
 import json,os,re,sys,datetime as dt,html
 ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.environ.get('RAW','2026-12-17b')+'/'
-TODAY=dt.date.fromisoformat(os.environ.get('INJ_TODAY','2026-12-17')); SPAN=29
+TODAY=dt.date.fromisoformat(os.environ.get('INJ_TODAY','2026-12-17')); SPAN=29  # 長條從 TODAY 畫 29 天
 SN={'叫爸爸':1,'功夫':2,'YUMA':3,'OH':4,'CBC':5,'啞唬':6,'唐粉':7,'TWCA':8,'金融':9,'閃身步':10,'波波':11,'瑰骰':12}
 FULL={'叫爸爸🥵':'叫爸爸','功夫肯尼':'功夫','YUMA':'YUMA','OH MY GAWD 💅':'OH','CBC':'CBC','啞唬奇摩管理員':'啞唬','唐粉俱樂部':'唐粉','TWCA Paladin':'TWCA','金融監督管理委員會主委':'金融','閃身步 蝦嘎啦嘎嘣':'閃身步','波波維奇娶徒弟前妻':'波波','瑰骰狠大':'瑰骰'}
-PART={'elbow':'手肘','knee':'膝','leg':'腿','ankle':'腳踝','hamstring':'大腿後側','illness':'生病','rest':'輪休','calf':'小腿','hand':'手','back':'背','finger':'手指','foot':'腳','groin':'鼠蹊','lower leg':'小腿','shoulder':'肩','personal':'個人因素'}
+PART={'elbow':'手肘','knee':'膝','leg':'腿','ankle':'腳踝','hamstring':'大腿後側','illness':'生病','rest':'輪休','calf':'小腿','hand':'手','back':'背','finger':'手指','foot':'腳','groin':'鼠蹊','lower leg':'小腿','shoulder':'肩','personal':'個人因素','abdomen':'腹部','shin':'脛骨','adductor':'內收肌','unknown':'未說明'}
 def d(s): m,dd=map(int,s.split('/')); return dt.date(2027 if m<6 else 2026,m,dd)
 def f(x): return f'{x.month}/{x.day}'
 WEEK0=dt.date(2026,12,14)
@@ -30,8 +30,9 @@ for r in rows:
     s=SRC[r['n']]; _,cd,part,cst,ed,er,est=s
     dates=[]; bs=[]
     if cst.startswith('OUT:'): dates.append(d(cst[4:])); bs.append(f'CBS {cd} 列 O、最快 {cst[4:]}')
-    else: bs.append(f'CBS {cd} 列 game-time decision')
-    if est=='-': bs.append('ESPN 沒有列出')
+    elif cst=='GTD': bs.append(f'CBS {cd} 列 game-time decision')
+    else: bs.append('CBS 沒有列出')
+    if est=='-': bs.append('ESPN 也沒有列出' if cst=='-' else 'ESPN 沒有列出')
     else:
         e=d(er)
         if est=='DTD': bs.append(f'ESPN {ed} 列 day-to-day、預估 {er}')
@@ -40,6 +41,7 @@ for r in rows:
     ret=max(dates+[TODAY]) if dates else TODAY
     if (est=='DTD' or est=='-') and not cst.startswith('OUT:'): ret=TODAY
     if len(dates)==2 and dates[0]==dates[1] and cst.startswith('OUT:') and est=='Out': bs=[f'CBS {cd}、ESPN {ed} 都預估最快 {f(ret)}']
+    if cst=='-' and est=='-': bs=['CBS、ESPN 都沒有列出，只有 Yahoo 標示']
     ow=FULL.get(r['own'])
     if ow: owner=ow
     elif r['own']=='FA': owner='自由球員'

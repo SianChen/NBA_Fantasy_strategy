@@ -317,6 +317,12 @@
 "add",
 "Jake LaRavia",
 ""
+],
+[
+"2026-12-18",
+"drop",
+"Jake LaRavia",
+""
 ]
 ],
 "2": [
@@ -1032,15 +1038,33 @@
 ],
 [
 "2026-12-17",
+"add",
+"Saddiq Bey",
+"trade"
+],
+[
+"2026-12-17",
 "drop",
 "Anthony Black",
 "trade"
 ],
 [
-"2026-12-17",
+"2026-12-18",
+"drop",
+"Julian Champagnie",
+""
+],
+[
+"2026-12-18",
 "add",
-"Saddiq Bey",
-"trade"
+"Corey Kispert",
+""
+],
+[
+"2026-12-18",
+"add",
+"Kevin Porter Jr.",
+""
 ]
 ],
 "4": [
@@ -1432,14 +1456,14 @@
 ],
 [
 "2026-12-17",
-"add",
-"DeMar DeRozan",
+"drop",
+"Zach Edey",
 ""
 ],
 [
 "2026-12-17",
-"drop",
-"Zach Edey",
+"add",
+"DeMar DeRozan",
 ""
 ]
 ],
@@ -2712,14 +2736,14 @@
 ],
 [
 "2026-12-17",
-"add",
-"Anthony Black",
+"drop",
+"Saddiq Bey",
 "trade"
 ],
 [
 "2026-12-17",
-"drop",
-"Saddiq Bey",
+"add",
+"Anthony Black",
 "trade"
 ],
 [
@@ -2732,6 +2756,18 @@
 "2026-12-17",
 "add",
 "Morez Johnson Jr.",
+""
+],
+[
+"2026-12-18",
+"drop",
+"Kon Knueppel",
+""
+],
+[
+"2026-12-18",
+"add",
+"Luguentz Dort",
 ""
 ]
 ],
@@ -3077,6 +3113,12 @@
 "drop",
 "Andrew Wiggins",
 ""
+],
+[
+"2026-12-18",
+"add",
+"CJ McCollum",
+""
 ]
 ],
 "11": [
@@ -3348,6 +3390,12 @@
 "2026-12-17",
 "drop",
 "Danny Wolf",
+""
+],
+[
+"2026-12-18",
+"add",
+"Obi Toppin",
 ""
 ]
 ],

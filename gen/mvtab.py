@@ -6,14 +6,20 @@ ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.envi
 SN={1:'叫爸爸',2:'功夫',3:'YUMA',4:'OH',5:'CBC',6:'啞唬',7:'唐粉',8:'TWCA',9:'金融',10:'閃身步',11:'波波',12:'瑰骰'}
 FULL={'叫爸爸🥵':1,'功夫肯尼':2,'YUMA':3,'OH MY GAWD 💅':4,'CBC':5,'啞唬奇摩管理員':6,'唐粉俱樂部':7,'TWCA Paladin':8,'金融監督管理委員會主委':9,'閃身步 蝦嘎啦嘎嘣':10,'波波維奇娶徒弟前妻':11,'瑰骰狠大':12}
 CS=['FG%','FT%','三分','得分','籃板','助攻','抄截','阻攻','失誤']
-TODAY=dt.date(2026,12,17); GEND=dt.date(2026,12,16); SEASON0=dt.date(2026,10,20)
+TODAY=dt.date.fromisoformat(os.environ.get('MV_TODAY','2026-12-17')); GEND=dt.date.fromisoformat(os.environ.get('MV_GEND','2026-12-16')); SEASON0=dt.date(2026,10,20)
 ref=json.load(open(ROOT+'/data/moves_1216_ref.json'))
 EV={t:[] for t in SN}
 for t in ref['all']:
     for r in reversed(t['rows']): EV[t['tm']].append([md(r[0]),'add' if r[1]=='加入' else 'drop',r[2],''])
 MON={'Dec':12,'Nov':11,'Oct':10}
 new=[]
-for ln in (re.sub(r'[\ue000-\uf8ff]','',x) for x in open(RAW+'txraw.txt')):
+import glob
+TXL=[]
+for f in sorted(glob.glob(ROOT+'/data/raw/2026-12-*/txraw.txt')):
+    for x in open(f):
+        x=re.sub(r'[\ue000-\uf8ff]','',x).rstrip('\n')
+        if x.strip() and x not in TXL: TXL.append(x)
+for ln in TXL:
     m=re.search(r'(\w{3}) (\d+), (\d+):(\d+) (am|pm)\s*$',ln); d=dt.date(2026,MON[m.group(1)],int(m.group(2)))
     hh=int(m.group(3))%12+(12 if m.group(5)=='pm' else 0); ts=(d,hh*60+int(m.group(4)))
     if ts<=(dt.date(2026,12,16),19*60+54): continue
@@ -24,7 +30,7 @@ for ln in (re.sub(r'[\ue000-\uf8ff]','',x) for x in open(RAW+'txraw.txt')):
     for seg in re.finditer(r'(.+?) [A-Z]{2,3} - [A-Z,]+(?: [A-Z]+)? (Free Agent|Waiver|To Waivers|To Free Agent)',body):
         nm=seg.group(1).strip(); act='drop' if seg.group(2).startswith('To ') else 'add'
         new.append((ts,act,nm,tid))
-new.sort(key=lambda x:x[0])
+new=sorted(set(new),key=lambda x:x[0])   # 不同天抓的 txraw 同一筆可能字面不同（狀態 O/Q 變了），以 (時間, 動作, 球員, 隊) 去重
 # 交易：對方隊伍由 12/16 版之後的陣容判斷（換出者＝原持有隊）
 OWN_OLD={}
 for t in ref['all']:
