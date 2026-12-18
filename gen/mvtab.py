@@ -176,6 +176,7 @@ def card(x,rk,rank,n,TXT):
         if r['how']=='trade' and r['act']=='drop': nowt=re.sub(r'被 (.*) 撿走',r'換到 \1',nowt)
         trs+=f'<tr class="{"ad" if r["act"]=="add" else "dr"}"><td class="num">{fx(r["d"])}</td><td class="mva">{act}</td><th scope="row" class="pn">{html.escape(r["p"])}</th><td class="num">{sgt(r["v"]) if r["v"] is not None else "—"}</td><td class="num">{r["n"]}</td><td class="mvcnt">{r["cnt"]}</td><td class="mvnow">{nowt}</td></tr>'
     title,txt=TXT.get(rk,{}).get(SN[t]) or auto_text(x,rk,rank,n)
+    title=TXT.get('titles',{}).get(rk,{}).get(SN[t],title)   # 12/18：小標每版手寫，要有梗、彼此不同
     return (f'<article class="mv {cls}"><header><h4><span class="mv-r num">{rank}</span>{tmh(t)}</h4><span class="grade g-{x["g"]}" title="淨效益 {sgt(x["net"])}">{x["g"]}</span><span class="mv-net">淨效益 <b class="num">{sgt(x["net"])}</b></span><span class="mv-n num">+{x["na"]} / −{x["nd"]}</span><span class="mvbr"></span><span class="mvsty">{style(x)}</span></header>'
             f'{imp(x["cz"])}<div class="scroll mvsc"><table class="ptab mvct"><thead><tr><th>日期</th><th>動作</th><th>球員</th><th>異動後每場價值</th><th>場數</th><th>計入</th><th>現在</th></tr></thead><tbody>{trs}</tbody></table></div><p class="mv-t"><b>{title}</b><br>{txt}</p></article>')
 def render(TXT):

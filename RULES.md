@@ -222,3 +222,4 @@
 - 12/18 九類熱度表：欄位標題可點排序（粗體底線按鈕，▲／▼ 標目前方向，未排序欄 ↕）；TO 與隊伍第一次點是由小到大，其餘由大到小。
 - 12/18 規則：每個新的互動功能都要同時加 GoatCounter 事件（gcTrack），並在 gcdash/build_data.py 加對應的指標列。九類熱度表排序：report/heat-sort/<期間>/<欄位>-<asc|desc>。
 # 12/17 出賽紀錄由 collect_full 的 dayraw（S_L 最新一天）轉成；當天只有 3 場（ATL、DAL、DEN、IND、PHI、POR）
+- 12/18 使用者：小標（異動評比卡片標題、GM 風格標籤、各區塊重點的粗體開頭）都要有創意、毒舌，且彼此盡量不同；四個期間的異動卡標題每版都手寫（gen/text_mv*.json 的 titles），不用自動模板。
