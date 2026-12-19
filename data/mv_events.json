@@ -323,6 +323,12 @@
 "drop",
 "Jake LaRavia",
 ""
+],
+[
+"2026-12-19",
+"add",
+"Robert Williams III",
+""
 ]
 ],
 "2": [
@@ -679,6 +685,18 @@
 "add",
 "Caleb Martin",
 ""
+],
+[
+"2026-12-19",
+"drop",
+"Jaxson Hayes",
+""
+],
+[
+"2026-12-19",
+"drop",
+"Duncan Robinson",
+""
 ]
 ],
 "3": [
@@ -1026,14 +1044,14 @@
 ],
 [
 "2026-12-17",
-"drop",
-"Jamison Battle",
+"add",
+"Sam Hauser",
 ""
 ],
 [
 "2026-12-17",
-"add",
-"Sam Hauser",
+"drop",
+"Jamison Battle",
 ""
 ],
 [
@@ -1456,14 +1474,14 @@
 ],
 [
 "2026-12-17",
-"add",
-"DeMar DeRozan",
+"drop",
+"Zach Edey",
 ""
 ],
 [
 "2026-12-17",
-"drop",
-"Zach Edey",
+"add",
+"DeMar DeRozan",
 ""
 ],
 [
@@ -1845,6 +1863,12 @@
 "add",
 "Kris Murray",
 ""
+],
+[
+"2026-12-19",
+"drop",
+"Dominick Barlow",
+""
 ]
 ],
 "7": [
@@ -2140,6 +2164,24 @@
 "2026-12-16",
 "drop",
 "Reed Sheppard",
+""
+],
+[
+"2026-12-19",
+"add",
+"John Collins",
+""
+],
+[
+"2026-12-19",
+"drop",
+"Joan Beringer",
+""
+],
+[
+"2026-12-19",
+"add",
+"Nic Claxton",
 ""
 ]
 ],
@@ -3131,6 +3173,18 @@
 "add",
 "CJ McCollum",
 ""
+],
+[
+"2026-12-19",
+"add",
+"Christian Braun",
+""
+],
+[
+"2026-12-19",
+"drop",
+"Ja'Kobe Walter",
+""
 ]
 ],
 "11": [
@@ -3407,6 +3461,18 @@
 [
 "2026-12-18",
 "add",
+"Obi Toppin",
+""
+],
+[
+"2026-12-19",
+"add",
+"Isaac Okoro",
+""
+],
+[
+"2026-12-19",
+"drop",
 "Obi Toppin",
 ""
 ]

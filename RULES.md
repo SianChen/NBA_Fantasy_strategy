@@ -223,3 +223,7 @@
 - 12/18 規則：每個新的互動功能都要同時加 GoatCounter 事件（gcTrack），並在 gcdash/build_data.py 加對應的指標列。九類熱度表排序：report/heat-sort/<期間>/<欄位>-<asc|desc>。
 # 12/17 出賽紀錄由 collect_full 的 dayraw（S_L 最新一天）轉成；當天只有 3 場（ATL、DAL、DEN、IND、PHI、POR）
 - 12/18 使用者：小標（異動評比卡片標題、GM 風格標籤、各區塊重點的粗體開頭）都要有創意、毒舌，且彼此盡量不同；四個期間的異動卡標題每版都手寫（gen/text_mv*.json 的 titles），不用自動模板。
+
+## 12/19 使用者指定
+- 本週戰況加「第 N 週實力排行」，形式同第 7 週實力排行；兩張並排：目前累計、預估終值（sa＋rem×pg，同勝率模型）。各類和其他 11 隊比，贏 1、平 0.5，平均（滿分 9）。右欄：目前比分／本週勝率。gen/power.py 產生（<!--power8--> 標記，可重跑）。
+- GoatCounter 匯出流程見 tools/gc_fetch.md。
