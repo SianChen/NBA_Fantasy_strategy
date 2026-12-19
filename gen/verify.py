@@ -143,6 +143,47 @@ try:
         br.close()
 except ImportError: bad(12,'沒有 playwright，無法檢查版面')
 
+# 13. 文字每版從資料重寫（fantasy-weekly-voice 規則）：每段至少 50% 的 4 字片段是上一版沒有的
+#     比之前先去掉數字、隊名、英文球員名與標點；上一版＝VERIFY_PREV（預設 git HEAD）
+def prose(H):
+    out={}
+    def sect(id_):
+        a=H.find(f'id="{id_}"'); b=H.find('<section class="sec"',a+10); return H[a:b if b>0 else len(H)]
+    for nm in ['week5','injuries']:
+        u=re.search(r'<ul class="highlights">(.*?)</ul>',sect(nm),re.S)
+        for i,li in enumerate(re.findall(r'<li>(.*?)</li>',u.group(1) if u else '',re.S)): out[f'{nm}/hl{i}']=txt(li)
+    m=re.search(r'<aside class="bcast".*?<p>(.*?)</p>',H,re.S); out['bcast']=txt(m.group(1)) if m else ''
+    for art in re.findall(r'<article class="adv">(.*?)</article>',H,re.S):
+        tm=re.search(r'class="tm tm(\d+)"',art).group(1)
+        for typ,sp in re.findall(r'<em class="atype (a-\w+)">.*?</em><span>(.*?)</span></li>',art,re.S): out[f'adv/{tm}/{typ}']=txt(sp)
+    g=sect('gm')
+    for tr in re.findall(r'<tr>(.*?)</tr>',g,re.S):
+        tm=re.search(r'class="tm tm(\d+)"',tr); x=re.search(r'<span class="gmx">(.*?)</span>',tr,re.S)
+        if tm and x: out[f'gm/{tm.group(1)}']=txt(x.group(1))
+    mv=H[H.find('id="moves"'):]
+    for rk in ['w1']:
+        v=mv[mv.find(f'data-rng="{rk}">'):]; v=v[:v.find('data-rng="w2">')]
+        for art in re.findall(r'<article class="mv (?!idle).*?</article>',v,re.S):
+            tm=re.search(r'class="tm tm(\d+)"',art).group(1); t=re.search(r'<p class="mv-t">(.*?)</p>',art,re.S)
+            if t: out[f'mv/{rk}/{tm}']=txt(t.group(1))
+    return out
+def g4(t):
+    t=re.sub('|'.join(sorted(TN,key=len,reverse=True)),'',t)
+    t=re.sub(r'三分|得分|籃板|助攻|抄截|阻攻|失誤|自由球員|清空|本季|勝率|前一版|近\s*\d+\s*天|剩\s*\d+\s*對\s*\d+\s*場|（第\s*\d+）|第\s*\d+\s*名?|分','',t)   # 必填格式詞
+    t=re.sub(r"[A-Za-z][A-Za-z.'’\- ]*|[\d.,%+\-−–/]+|[\s，。；：、（）「」！？…·×]",'',t)
+    return {t[i:i+4] for i in range(len(t)-3)}
+cur=prose(S); prv=prose(old)
+for k,v in cur.items():
+    if k in prv and prv[k]:
+        a,b=g4(v),g4(prv[k])
+        if len(a)>=8 and len(a-b)/len(a)<0.5: bad(13,f'{k} 和上一版太像（新 4 字片段 {len(a-b)/len(a):.0%}）：{v[:40]}…')
+
+# 14. 禁用詞（髒話、政治詞；新增就加在這裡）
+BAN=['幹','靠北','白癡','智障','他媽','垃圾人','國民黨','民進黨','民眾黨','共產黨','台獨','統一']
+for k,v in cur.items():
+    for w in BAN:
+        if w in v: bad(14,f'{k} 出現禁用詞「{w}」')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（12 項全部通過）')
+print('verify OK（14 項全部通過）')

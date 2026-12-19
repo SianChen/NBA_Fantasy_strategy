@@ -10,11 +10,17 @@ def bc_dup(s): return re.sub(r'(<aside class="bcast".*?<p>)',lambda m:m.group(1)
 def stamp(s): return s.replace('從聯盟頁讀取','從聯盟頁讀取',1).replace(os.environ['READ_AT'],'2026/01/01 00:00',1)
 def power(s): return re.sub(r'(<div class="pow2".*?<b class="num">)([\d.]+)',lambda m:m.group(1)+'9.99',s,count=1,flags=re.S)
 def stale_D(s): return s.replace('const D={"t":{"1":{"n":"叫爸爸","sa":[','const D={"t":{"1":{"n":"叫爸爸","sa":[1',1)
+OLD=subprocess.run(['git','-C',ROOT,'show',os.environ.get('VERIFY_PREV','HEAD')+':index.html'],capture_output=True,text=True).stdout
+def reuse_hl(s):  # 把上一版的戰況重點原封不動搬回來
+    o=re.search(r'id="week5".*?(<ul class="highlights">.*?</ul>)',OLD,re.S).group(1)
+    return re.sub(r'(id="week5".*?)<ul class="highlights">.*?</ul>',lambda m:m.group(1)+o,s,count=1,flags=re.S)
+def banned(s): return re.sub(r'(<aside class="bcast".*?<p>)',lambda m:m.group(1)+'靠北',s,count=1,flags=re.S)
 fail=0
-for f in [card_pw,dup_title,auto_title,hl_pct,bc_dup,stamp,power,stale_D]:
+CASES=[(card_pw,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14)]
+for f,want in CASES:
     m=f(S); assert m!=S,f.__name__
     p=tempfile.mktemp(suffix='_selftest.html'); open(p,'w').write(m)
     r=subprocess.run([sys.executable,os.path.dirname(__file__)+'/verify.py',p],capture_output=True,text=True)
-    ok=r.returncode!=0; fail+=not ok; os.remove(p)
-    print(('抓到' if ok else '沒抓到！'),f.__name__,'|',(r.stdout.strip().splitlines() or [''])[0][:90])
+    ok=r.returncode!=0 and f'[{want}]' in r.stdout; fail+=not ok; os.remove(p)
+    print(('抓到' if ok else '沒抓到！'),f.__name__,'|',next((l for l in r.stdout.splitlines() if l.startswith(f'[{want}]')),r.stdout.strip()[:90])[:100])
 sys.exit(1 if fail else 0)
