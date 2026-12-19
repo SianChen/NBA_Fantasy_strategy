@@ -27,9 +27,10 @@ def card(A,B):
   <p class="w3f">勝負手：{"、".join(sw) if sw else "無，各類差距都明顯"}</p>
 </article>
 '''
-pairs=[tuple(map(int,l.split('|')[0].split(','))) for l in open(ROOT+'/data/raw/'+os.environ.get('RAW','2026-12-17')+'/r17_w7.txt')]
+pairs=[tuple(map(int,l.split('|')[0].split(','))) for l in open(ROOT+'/data/raw/'+os.environ['RAW']+'/r17_w7.txt')]
 out=[card(a,b) for a,b in pairs]
 out.sort(key=lambda x:abs(x[0]['pw']-.5))
 html=''.join(h for _,h in out)
-json.dump({'html':html,'pairs':[[a,b,round(probs(D['t'][str(a)],D['t'][str(b)],D)['pw']*100,1)] for a,b in pairs]},open(ROOT+'/data/live_cards.json','w'),ensure_ascii=False)
+import hashlib
+json.dump({'dsha':hashlib.sha1(open(ROOT+'/data/live_D.json','rb').read()).hexdigest(),'html':html,'pairs':[[a,b,round(probs(D['t'][str(a)],D['t'][str(b)],D)['pw']*100,1)] for a,b in pairs]},open(ROOT+'/data/live_cards.json','w'),ensure_ascii=False)
 print([ (a,b,p) for a,b,p in json.load(open(ROOT+'/data/live_cards.json'))['pairs']])

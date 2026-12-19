@@ -2,11 +2,11 @@
 import json,os,re,sys,html,math,datetime as dt,collections
 sys.path.insert(0,os.path.dirname(__file__))
 from mvlog import load_gamelog,player_val,md,zs
-ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.environ.get('RAW','2026-12-17b')+'/'
+ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.environ['RAW']+'/'
 SN={1:'叫爸爸',2:'功夫',3:'YUMA',4:'OH',5:'CBC',6:'啞唬',7:'唐粉',8:'TWCA',9:'金融',10:'閃身步',11:'波波',12:'瑰骰'}
 FULL={'叫爸爸🥵':1,'功夫肯尼':2,'YUMA':3,'OH MY GAWD 💅':4,'CBC':5,'啞唬奇摩管理員':6,'唐粉俱樂部':7,'TWCA Paladin':8,'金融監督管理委員會主委':9,'閃身步 蝦嘎啦嘎嘣':10,'波波維奇娶徒弟前妻':11,'瑰骰狠大':12}
 CS=['FG%','FT%','三分','得分','籃板','助攻','抄截','阻攻','失誤']
-TODAY=dt.date.fromisoformat(os.environ.get('MV_TODAY','2026-12-17')); GEND=dt.date.fromisoformat(os.environ.get('MV_GEND','2026-12-16')); SEASON0=dt.date(2026,10,20)
+TODAY=dt.date.fromisoformat(os.environ['MV_TODAY']); GEND=dt.date.fromisoformat(os.environ['MV_GEND']); SEASON0=dt.date(2026,10,20)
 ref=json.load(open(ROOT+'/data/moves_1216_ref.json'))
 EV={t:[] for t in SN}
 for t in ref['all']:
@@ -177,8 +177,9 @@ def card(x,rk,rank,n,TXT):
         trs+=f'<tr class="{"ad" if r["act"]=="add" else "dr"}"><td class="num">{fx(r["d"])}</td><td class="mva">{act}</td><th scope="row" class="pn">{html.escape(r["p"])}</th><td class="num">{sgt(r["v"]) if r["v"] is not None else "—"}</td><td class="num">{r["n"]}</td><td class="mvcnt">{r["cnt"]}</td><td class="mvnow">{nowt}</td></tr>'
     title,txt=TXT.get(rk,{}).get(SN[t]) or auto_text(x,rk,rank,n)
     title=TXT.get('titles',{}).get(rk,{}).get(SN[t],title)   # 12/18：小標每版手寫，要有梗、彼此不同
-    return (f'<article class="mv {cls}"><header><h4><span class="mv-r num">{rank}</span>{tmh(t)}</h4><span class="grade g-{x["g"]}" title="淨效益 {sgt(x["net"])}">{x["g"]}</span><span class="mv-net">淨效益 <b class="num">{sgt(x["net"])}</b></span><span class="mv-n num">+{x["na"]} / −{x["nd"]}</span><span class="mvbr"></span><span class="mvsty">{style(x)}</span></header>'
-            f'{imp(x["cz"])}<div class="scroll mvsc"><table class="ptab mvct"><thead><tr><th>日期</th><th>動作</th><th>球員</th><th>異動後每場價值</th><th>場數</th><th>計入</th><th>現在</th></tr></thead><tbody>{trs}</tbody></table></div><p class="mv-t"><b>{title}</b><br>{txt}</p></article>')
+    if not (TXT.get(rk,{}).get(SN[t]) or TXT.get('titles',{}).get(rk,{}).get(SN[t])): raise SystemExit(f'異動卡 {rk} {SN[t]} 缺手寫小標（12/20 規則：不准用自動模板）')
+    return (f'<article class="mv {cls}"><header><h4><span class="mv-r num">{rank}</span>{tmh(t)}</h4><span class="grade g-{x["g"]}" title="淨效益 {sgt(x["net"])}">{x["g"]}</span><span class="mv-net">淨效益 <b class="num">{sgt(x["net"])}</b></span><span class="mv-n num">+{x["na"]} / −{x["nd"]}</span><span class="mvbr"></span><span class="mvsty">{html.escape(title)}</span></header>'
+            f'{imp(x["cz"])}<div class="scroll mvsc"><table class="ptab mvct"><thead><tr><th>日期</th><th>動作</th><th>球員</th><th>異動後每場價值</th><th>場數</th><th>計入</th><th>現在</th></tr></thead><tbody>{trs}</tbody></table></div><p class="mv-t">{txt}</p></article>')
 def render(TXT):
     h=''
     for k,(rk,lab,days) in enumerate(RNG):

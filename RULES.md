@@ -227,3 +227,12 @@
 ## 12/19 使用者指定
 - 本週戰況加「第 N 週實力排行」，形式同第 7 週實力排行；兩張並排：目前累計、預估終值（sa＋rem×pg，同勝率模型）。各類和其他 11 隊比，贏 1、平 0.5，平均（滿分 9）。右欄：目前比分／本週勝率。gen/power.py 產生（<!--power8--> 標記，可重跑）。
 - GoatCounter 匯出流程見 tools/gc_fetch.md。
+
+## 12/20 使用者指定與事故
+- 每抓到一個錯，就在 gen/verify.py 加一項對應檢查，並在 gen/selftest.py 加一個故意改錯的案例，確認抓得到。
+- 重產一律用 `bash gen/build.sh gen/envMMDD.sh`（順序固定、最後跑 verify＋selftest）；產生程式的環境變數全部必填、不准有預設值（verify 第 11 項）。
+- 事故 1：live_D 更新後沒重跑 cards.py，對戰卡停在前一版勝率 → patch_live 會比對 live_cards.json 的 dsha；verify 第 2 項逐張重算。
+- 事故 2：patch_moves 沒帶 MV_TODAY 等環境變數，用預設的 12/17 期間重算異動卡 → 環境變數改必填；verify 第 7 項比對期間與淨效益。
+- 事故 3：九類熱度表、英文版異動卡在手機寬度撐破頁面 → verify 第 12 項（中英文、400px、逐一展開摺疊區塊）。
+- 異動卡小標（卡片標頭那個標籤）一律手寫，毒舌詼諧、彼此盡量不同：不准自動模板、不准重複、兩兩相似度（雙字片段重疊 ≥50%）不准、不准沿用上一版（verify 第 6 項）。
+- verify／selftest 已放進 GitHub（gen/verify.py、gen/selftest.py、gen/build.sh）；12/17 容器重置時舊版遺失，到 12/20 才重建。

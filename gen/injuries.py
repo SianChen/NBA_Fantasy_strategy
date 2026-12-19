@@ -1,7 +1,7 @@
 # 前 40 名傷兵：Yahoo 排名（S_AS 本季）裡標 O/Q/D/INJ 的前 40 人；歸隊日取 CBS、ESPN 較晚者，GTD／day-to-day 視為下一個比賽日
 import json,os,re,sys,datetime as dt,html
-ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.environ.get('RAW','2026-12-17b')+'/'
-TODAY=dt.date.fromisoformat(os.environ.get('INJ_TODAY','2026-12-17')); SPAN=29  # 長條從 TODAY 畫 29 天
+ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.environ['RAW']+'/'
+TODAY=dt.date.fromisoformat(os.environ['INJ_TODAY']); SPAN=29  # 長條從 TODAY 畫 29 天
 SN={'叫爸爸':1,'功夫':2,'YUMA':3,'OH':4,'CBC':5,'啞唬':6,'唐粉':7,'TWCA':8,'金融':9,'閃身步':10,'波波':11,'瑰骰':12}
 FULL={'叫爸爸🥵':'叫爸爸','功夫肯尼':'功夫','YUMA':'YUMA','OH MY GAWD 💅':'OH','CBC':'CBC','啞唬奇摩管理員':'啞唬','唐粉俱樂部':'唐粉','TWCA Paladin':'TWCA','金融監督管理委員會主委':'金融','閃身步 蝦嘎啦嘎嘣':'閃身步','波波維奇娶徒弟前妻':'波波','瑰骰狠大':'瑰骰'}
 PART={'achilles':'阿基里斯腱','head':'頭部','oblique':'腹斜肌','elbow':'手肘','knee':'膝','leg':'腿','ankle':'腳踝','hamstring':'大腿後側','illness':'生病','rest':'輪休','calf':'小腿','hand':'手','back':'背','finger':'手指','foot':'腳','groin':'鼠蹊','lower leg':'小腿','shoulder':'肩','personal':'個人因素','abdomen':'腹部','shin':'脛骨','adductor':'內收肌','unknown':'未說明'}

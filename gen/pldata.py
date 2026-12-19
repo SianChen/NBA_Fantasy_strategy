@@ -1,7 +1,7 @@
 # 球員卡資料 pldata（12/17 重建）：持有球員＋可撿名單；本季／近 30／14／7 天場均與每場價值；傷病
 import json,os,re,sys,html
 sys.path.insert(0,os.path.dirname(__file__)); from mvlog import val
-ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.environ.get('RAW','2026-12-17b')+'/'
+ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.environ['RAW']+'/'
 SN={1:'叫爸爸',2:'功夫',3:'YUMA',4:'OH',5:'CBC',6:'啞唬',7:'唐粉',8:'TWCA',9:'金融',10:'閃身步',11:'波波',12:'瑰骰'}
 def st(x): a=x.replace('/',' ').split(); return [float(v) for v in a] if len(a)==11 else None
 def blk(g,s): g=int(g) if str(g).isdigit() else 0; s=st(s) if g and s not in('-','') else None; return [g,s,round(val(s),2) if s else None]

@@ -3,7 +3,7 @@ ROOT=os.path.join(os.path.dirname(__file__),'..'); P=ROOT+'/index.html'; s=open(
 TN={'叫爸爸':1,'功夫':2,'YUMA':3,'OH':4,'CBC':5,'啞唬':6,'唐粉':7,'TWCA':8,'金融':9,'閃身步':10,'波波':11,'瑰骰':12}
 SN={v:k for k,v in TN.items()}
 def wrap(t): return re.sub('|'.join(sorted(TN,key=len,reverse=True)),lambda m:f'<span class="tm tm{TN[m.group(0)]}">{m.group(0)}</span>',t)
-G=json.load(open(ROOT+'/data/live_gm.json')); TX=json.load(open(os.path.dirname(__file__)+'/'+os.environ.get('GM_TEXT','text_gm1217.json')))
+G=json.load(open(ROOT+'/data/live_gm.json')); TX=json.load(open(os.path.dirname(__file__)+'/'+os.environ['GM_TEXT']))
 def hm(v):
     p=abs(v-50)*1.4; col='good' if v>=50 else 'bad'
     return f'<td class="num hm" style="background:color-mix(in srgb, var(--{col}) {p:.0f}%, var(--panel)){";font-weight:800" if abs(v-50)>=35 else ""}">{round(v)}</td>'

@@ -7,6 +7,8 @@ TN={'叫爸爸':1,'功夫':2,'YUMA':3,'OH':4,'CBC':5,'啞唬':6,'唐粉':7,'TWCA
 def wrap(t): return re.sub('|'.join(sorted(TN,key=len,reverse=True)),lambda m:f'<span class="tm tm{TN[m.group(0)]}">{m.group(0)}</span>',t)
 C=json.load(open(ROOT+'/data/live_cards.json')); D=json.load(open(ROOT+'/data/live_D.json'))
 TX=json.load(open(sys.argv[1])); READ=sys.argv[2]
+import hashlib  # 12/20 事故：live_D 更新後沒重跑 cards.py，對戰卡停在前一版勝率
+if C.get('dsha')!=hashlib.sha1(open(ROOT+'/data/live_D.json','rb').read()).hexdigest(): raise SystemExit('live_cards.json 不是用目前的 live_D.json 產生的：先跑 gen/cards.py')
 a=s.find('id="week5"'); b=s.find('<div class="w3grid">',a); head=s[a:b]
 head,n1=re.subn(r'<p class="intro">.*?</p>',lambda m:'<p class="intro">'+TX['w5_intro']+'</p>',head,count=1,flags=re.S)
 head,n2=re.subn(r'<ul class="highlights">.*?</ul>',lambda m:'<ul class="highlights">\n'+''.join(f'    <li>{wrap(x)}</li>\n' for x in TX['w5hl'])+'  </ul>',head,count=1,flags=re.S)

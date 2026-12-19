@@ -1,6 +1,6 @@
 # 撿人模擬資料 D（12/17 重建）：陣容（近 7／14 天）、可撿名單、本週剩餘賽程、本週對戰 mx
 import json,os,re,sys,subprocess
-ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.environ.get('RAW','2026-12-17b')+'/'
+ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.environ['RAW']+'/'
 READ=sys.argv[1]; FROMD=int(sys.argv[2])  # 讀取時間；本週剩餘從美東幾號起
 P=ROOT+'/fatool.html'; s=open(P).read(); i=s.find('const D='); j=s.find(';\n',i); D=json.loads(s[i+8:j])
 def st(x): a=x.replace('/',' ').split(); return [float(v) for v in a] if len(a)==11 else None

@@ -1,7 +1,7 @@
 import json,re,os,sys
 sys.path.insert(0,os.path.dirname(__file__)); import mvtab as M
 ROOT=os.path.join(os.path.dirname(__file__),'..'); P=ROOT+'/index.html'; s=open(P).read()
-TXT=json.load(open(os.path.dirname(__file__)+'/'+os.environ.get('MV_TEXT','text_mv1217.json')))
+TXT=json.load(open(os.path.dirname(__file__)+'/'+os.environ['MV_TEXT']))
 a=s.find('id="moves"'); b=s.find('</section>',a); sec=s[a:b]
 i=sec.find('<div class="rngv'); sec=sec[:i]+M.render(TXT)+'\n  '
 sec=re.sub(r'\s*<p class="stale">.*?</p>','',sec,count=1,flags=re.S)

@@ -1,0 +1,148 @@
+# 週報驗證（12/20 重建；12/17 容器重置時舊的 verify／selftest／r17check 遺失、一直沒補）
+# 用法：source gen/envXXXX.sh; python3 gen/verify.py [index.html 路徑]
+# 每抓到一個錯，就在這裡加一項對應檢查（使用者 12/20 規則）。
+import json,re,os,sys,html,subprocess,hashlib,itertools
+sys.path.insert(0,os.path.dirname(__file__)); from model import probs,cv
+ROOT=os.path.join(os.path.dirname(__file__),'..')
+P=sys.argv[1] if len(sys.argv)>1 else ROOT+'/index.html'
+S=open(P).read(); D=json.load(open(ROOT+'/data/live_D.json'))
+TN={'叫爸爸':1,'功夫':2,'YUMA':3,'OH':4,'CBC':5,'啞唬':6,'唐粉':7,'TWCA':8,'金融':9,'閃身步':10,'波波':11,'瑰骰':12}
+SN={v:k for k,v in TN.items()}
+ERR=[]
+def bad(k,m): ERR.append(f'[{k}] {m}')
+def txt(h): return html.unescape(re.sub(r'<[^>]+>','',h))
+def sec(id_):
+    a=S.find(f'id="{id_}"'); b=S.find('<section class="sec"',a+10); return S[a:b if b>0 else len(S)]
+T={int(k):v for k,v in D['t'].items()}
+PW={t:probs(T[t],T[T[t]['op']],D) for t in T}
+
+# 1. 頁面內嵌 const D 必須等於 data/live_D.json（自由配對卡用它算）
+m=re.search(r'const D=(\{"t".*?\});\n',S)
+if not m or json.loads(m.group(1))!=D: bad(1,'頁面內嵌 const D 和 data/live_D.json 不同')
+
+# 2. 六張對戰卡：勝率、比分、剩餘場次都要等於模型重算（12/20 事故：卡片停在前一版）
+w5=sec('week5'); arts=re.findall(r'<article class="w3">(.*?)</article>',w5,re.S)
+if len(arts)!=6: bad(2,f'對戰卡 {len(arts)} 張，應為 6')
+for a in arts:
+    ids=[int(x) for x in re.findall(r'class="tm tm(\d+)"',a)[:2]]
+    big=re.findall(r'<b class="num w3big">(.*?)</b>',a)
+    pl=int(re.sub(r'\D','',txt(big[0]))); sc=txt(big[1])
+    rem=[int(x) for x in re.findall(r'剩 (\d+)</span>',a)]
+    r=PW[ids[0]]; want=f"{r['w']}-{r['l']}"+(f"-{r['t']}" if r['t'] else '')
+    if abs(pl-r['pw']*100)>0.51: bad(2,f'{SN[ids[0]]} 對 {SN[ids[1]]} 卡片勝率 {pl}%，模型 {r["pw"]*100:.1f}%')
+    if sc!=want: bad(2,f'{SN[ids[0]]} 卡片比分 {sc}，資料 {want}')
+    if rem!=[T[ids[0]]['rem'],T[ids[1]]['rem']]: bad(2,f'{SN[ids[0]]} 卡片剩餘場次 {rem}，資料 {[T[ids[0]]["rem"],T[ids[1]]["rem"]]}')
+
+# 3. 戰況重點：「<b>A 對 B</b>（A N%）」與「A 對 B 5-4，A N%」、剩 X 對 Y 場
+ul=re.search(r'<ul class="highlights">(.*?)</ul>',w5,re.S).group(1)
+for li in re.findall(r'<li>(.*?)</li>',ul,re.S):
+    t=txt(li)
+    for A,B,C,N in re.findall(r'(\S+?) 對 (\S+?)（(\S+?) ([\d.]+)%）',t)+[(a,b,c,n) for a,b,_,c,n in re.findall(r'(\S+?) 對 (\S+?) (\d-\d(?:-\d)?)，(\S+?) ([\d.]+)%',t)]:
+        if A in TN and C in TN:
+            v=PW[TN[C]]['pw']*100
+            if abs(float(N)-v)>(0.06 if '.' in N else 0.51): bad(3,f'戰況重點 {A} 對 {B}：寫 {C} {N}%，模型 {v:.1f}%')
+    for A,B in re.findall(r'(\S{1,4}) 對 (\S{1,4})（',t):
+        if A in TN and B in TN:
+            m2=re.search(r'剩 (\d+) 對 (\d+) 場',t)
+            if m2 and [int(m2.group(1)),int(m2.group(2))]!=[T[TN[A]]['rem'],T[TN[B]]['rem']]: bad(3,f'{A} 對 {B} 剩餘場次寫 {m2.group(0)}，資料 {T[TN[A]]["rem"]} 對 {T[TN[B]]["rem"]}')
+
+# 4. 轉播：280–320 字、每隊最多一次、和 meta／og 描述一致
+bc=txt(re.search(r'<aside class="bcast".*?<p>(.*?)</p>',S,re.S).group(1))
+if not 280<=len(bc)<=320: bad(4,f'轉播 {len(bc)} 字')
+for n in TN:
+    if bc.count(n)>1: bad(4,f'轉播裡 {n} 出現 {bc.count(n)} 次')
+for k in ['name="description"','property="og:description"']:
+    m=re.search(r'<meta '+k+r' content="([^"]*)"',S)
+    if not m or html.unescape(m.group(1))!=bc: bad(4,f'{k} 和轉播不一致')
+
+# 5. 本週實力排行：兩張表的數值要等於重算（目前累計 sa、預估終值 f；平手 0.5）
+def score(key):
+    V={t:cv(T[t][key]) for t in T}
+    return {t:sum((1 if d>1e-9 else .5 if abs(d)<=1e-9 else 0) for o in T if o!=t for i in range(9) for d in [(V[t][i]-V[o][i])*(-1 if i==8 else 1)])/(len(T)-1) for t in T}
+pw2=re.search(r'<div class="pow2".*?<!--/power8-->',S,re.S)
+if not pw2: bad(5,'找不到本週實力排行')
+else:
+    blocks=re.findall(r'<ol>(.*?)</ol>',pw2.group(0),re.S)
+    for blk,key in zip(blocks,['sa','f']):
+        want=score(key)
+        for tid,v in re.findall(r'class="tm tm(\d+)".*?<b class="num">([\d.]+)</b>',blk):
+            if abs(float(v)-want[int(tid)])>0.006: bad(5,f'實力排行（{key}）{SN[int(tid)]} {v}，重算 {want[int(tid)]:.2f}')
+
+# 6. 異動評比：卡片小標必須全部手寫、彼此不同、不像，且不能沿用上一版
+mv=S[S.find('id="moves"'):S.find('</section>',S.find('id="moves"'))]
+st=[html.unescape(x) for x in re.findall(r'<span class="mvsty">(.*?)</span>',mv)]
+cards=len(re.findall(r'<article class="mv (?!idle)',mv))
+if len(st)!=cards: bad(6,f'異動卡 {cards} 張，小標只有 {len(st)} 個')
+AUTO=re.compile(r'送走 .+ 送對|的代價$|個過客$|^小賺$|^小虧$|^打平$|^撿到 \S+$|^還沒上場$|^只丟不撿$|^交易還沒開打$')
+for x in st:
+    if AUTO.search(x): bad(6,f'異動小標是自動模板：「{x}」')
+for x,n in __import__('collections').Counter(st).items():
+    if n>1: bad(6,f'異動小標重複 {n} 次：「{x}」')
+def grams(x): x=re.sub(r'[\d.+−\-]+','#',x); return {x[i:i+2] for i in range(len(x)-1)}-{'##'}
+for a,b in itertools.combinations(st,2):
+    ga,gb=grams(a),grams(b)
+    if ga and gb and len(ga&gb)/min(len(ga),len(gb))>=0.5: bad(6,f'異動小標太像：「{a}」／「{b}」')
+prevrev=os.environ.get('VERIFY_PREV','HEAD')
+old=subprocess.run(['git','-C',ROOT,'show',prevrev+':index.html'],capture_output=True,text=True).stdout
+oldst=set(html.unescape(x) for x in re.findall(r'<span class="mvsty">(.*?)</span>',old))|set(html.unescape(x) for x in re.findall(r'<p class="mv-t"><b>(.*?)</b>',old))
+for x in st:
+    if x in oldst: bad(6,f'異動小標沿用上一版（{prevrev}）：「{x}」')
+
+# 7. 異動評比的資料要用本版期間算（12/20 事故：patch_moves 沒帶環境變數，用預設 12/17 期間重算）
+lab=re.search(r'最近 7 天（(\d+/\d+)–(\d+/\d+)）',mv)
+td=os.environ.get('MV_TODAY')
+if not td: bad(7,'沒設 MV_TODAY')
+elif not lab or lab.group(2)!=f'{int(td[5:7])}/{int(td[8:])}': bad(7,f'異動評比期間 {lab and lab.group(0)}，應到 {td}')
+LM=json.load(open(ROOT+'/data/live_moves.json'))
+for rk in ['w1','w2','w4','all']:
+    v=mv[mv.find(f'<div class="rngv'+(' on' if rk=='w1' else '')+f'" data-rng="{rk}">'):]
+    v=v[:v.find('</div></div>')+1] if '</div></div>' in v else v
+    got={int(a):float(b) for a,b in re.findall(r'class="tm tm(\d+)">[^<]*</span></h4><span class="grade[^>]*>[^<]*</span><span class="mv-net">淨效益 <b class="num">([+\-−\d.]+)</b>',v.replace('−','-'))}
+    want={w['t']:w['net'] for w in LM[rk] if w['rows']}
+    for t,n in want.items():
+        if t in got and abs(got[t]-n)>0.05: bad(7,f'異動 {rk} {SN[t]} 頁面 {got[t]}，資料 {n}')
+
+# 8. 讀取時間：頁面上所有「… 讀取」時間一致，且等於 READ_AT
+rd=os.environ.get('READ_AT'); stamps=set(re.findall(r'(\d{4}/\d\d/\d\d \d\d:\d\d)(?:</b>)? *(?:從聯盟頁)?讀取',S))|set(re.findall(r'讀取\s*<b class="num">(\d{4}/\d\d/\d\d \d\d:\d\d)',S))
+if rd and stamps!={rd}: bad(8,f'讀取時間不一致：{sorted(stamps)}，應為 {rd}')
+
+# 9. 各區塊列數
+for id_,sel,n in [('today',r'<tbody>.*?</tbody>',10),('injuries',r'<tbody>.*?</tbody>',40)]:
+    b=re.search(sel,sec(id_),re.S); k=len(re.findall(r'<tr',b.group(0))) if b else 0
+    if k!=n: bad(9,f'{id_} {k} 列，應為 {n}')
+gm=sec('gm'); rk=[int(x) for x in re.findall(r'<tr><td class="num">(\d+)</td>',gm)]
+if sorted(rk)!=list(range(1,13)): bad(9,f'最佳 GM 名次 {rk}')
+if S.count('<article class="adv')!=12 and len(re.findall(r'<article class="adv',S))!=12: bad(9,f'建議卡 {len(re.findall(r"<article class=.adv",S))} 張')
+
+# 10. 英文版：對戰卡勝率和中文版相同、沒有未翻譯句
+if P.endswith('/index.html') and os.path.exists(ROOT+'/en/index.html'):
+    E=open(ROOT+'/en/index.html').read()
+    zh=re.findall(r'<b class="num w3big">(\d+)<small>%',S); en=re.findall(r'<b class="num w3big">(\d+)<small>%',E)
+    if zh!=en: bad(10,f'英文版對戰卡勝率 {en} 和中文版 {zh} 不同')
+    out=subprocess.run([sys.executable,'i18n.py','extract','en'],cwd=ROOT+'/i18n',capture_output=True,text=True).stdout
+    m=re.search(r'缺 (\d+) 句',out)
+    if not m or m.group(1)!='0': bad(10,f'英文版有未翻譯句：{out.strip()}')
+
+# 11. 產生程式必填環境變數（12/20 事故：預設值讓舊期間偷偷被用上）
+for f in os.listdir(ROOT+'/gen'):
+    if f.endswith('.py') and re.search(r"os\.environ\.get\('(RAW|MV_TODAY|MV_GEND|INJ_TODAY|GM_PREV|MV_TEXT|ADV_TEXT|GM_TEXT|INJ_TEXT)',\s*'",open(ROOT+'/gen/'+f).read()): bad(11,f'gen/{f} 還有環境變數預設值')
+
+# 12. 手機寬度（400px）把每個摺疊區塊展開後，頁面不能左右溢出（12/20 事故：九類熱度表撐到 879px）
+try:
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw_:
+        br=pw_.chromium.launch(); pg=br.new_page(viewport={'width':400,'height':900}); jserr=[]
+        pg.on('pageerror',lambda e:jserr.append(str(e)))
+        for PP in [P]+([ROOT+'/en/index.html'] if P.endswith('/index.html') else []):
+          pg.goto('file://'+os.path.abspath(PP)); pg.wait_for_timeout(500)
+          if pg.evaluate('document.documentElement.scrollWidth')>402: bad(12,f'{PP[-14:]} 400px 寬頁面就溢出')
+          for i in range(pg.evaluate("document.querySelectorAll('details').length")):
+            w=pg.evaluate(f"(()=>{{document.querySelectorAll('details').forEach(d=>d.open=false);const d=document.querySelectorAll('details')[{i}];d.open=true;return [document.documentElement.scrollWidth,(d.closest('section')||{{}}).id]}})()")
+            if w[0]>402: bad(12,f'{PP[-14:]} 400px 寬展開 #{w[1]} 的摺疊區塊後頁面寬 {w[0]}px')
+        if jserr: bad(12,f'JS 錯誤：{jserr[:2]}')
+        br.close()
+except ImportError: bad(12,'沒有 playwright，無法檢查版面')
+
+if ERR:
+    print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
+print('verify OK（12 項全部通過）')
