@@ -238,3 +238,5 @@
 - verify／selftest 已放進 GitHub（gen/verify.py、gen/selftest.py、gen/build.sh）；12/17 容器重置時舊版遺失，到 12/20 才重建。
 - 重產流程分三段（gen/build.sh 檔頭）：data（產資料＋gen/facts_<RAW>.md 事實清單）→ LLM 依事實清單手寫所有文字與英文轉播、翻譯 → render（套文字＋verify＋selftest）。build.sh 只負責確定性的程式步驟，文字一律由 LLM 每版重寫。
 - verify 第 13 項：各段文字（戰況重點、傷兵重點、轉播、建議三格、GM 點評、近 7 天異動說明）和上一版比，新 4 字片段 ≥50%（去掉數字、隊名、英文名、必填格式詞）；第 14 項禁用詞。VERIFY_PREV 指定上一個發布版（預設 HEAD）。
+- 12/20 事故 4：Yahoo 可撿名單的近 7／14／30 天只抓前 150 名，名單外的自由球員被當成 0 場（Poole 近 7 天 4 場寫成沒出賽；另有 Kris Dunn、Mo Bamba、Jaylen Wells、Andrew Wiggins、Kenrich Williams、Keegan Murray、Joan Beringer、Javonte Green）。pldata／fatool_d 改成：Yahoo 給 0 場時用逐日出賽紀錄（data/gamelog）補；verify 第 15 項：頁面寫 0 場但出賽紀錄有出賽就報錯，並檢查 gamelog 有讀取日前一天的檔。
+- env 檔要帶 VERIFY_PREV（上一個發布版 commit）。

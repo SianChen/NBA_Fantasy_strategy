@@ -15,8 +15,9 @@ def reuse_hl(s):  # 把上一版的戰況重點原封不動搬回來
     o=re.search(r'id="week5".*?(<ul class="highlights">.*?</ul>)',OLD,re.S).group(1)
     return re.sub(r'(id="week5".*?)<ul class="highlights">.*?</ul>',lambda m:m.group(1)+o,s,count=1,flags=re.S)
 def banned(s): return re.sub(r'(<aside class="bcast".*?<p>)',lambda m:m.group(1)+'靠北',s,count=1,flags=re.S)
+def poole0(s): return re.sub(r'("Jordan Poole":\{.*?"L7":)\[[^\]]*?\[[^\]]*\][^\]]*\]',r'\1[0,null,null]',s,count=1)
 fail=0
-CASES=[(card_pw,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14)]
+CASES=[(card_pw,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14),(poole0,15)]
 for f,want in CASES:
     m=f(S); assert m!=S,f.__name__
     p=tempfile.mktemp(suffix='_selftest.html'); open(p,'w').write(m)

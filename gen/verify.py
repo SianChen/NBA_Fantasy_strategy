@@ -184,6 +184,26 @@ for k,v in cur.items():
     for w in BAN:
         if w in v: bad(14,f'{k} 出現禁用詞「{w}」')
 
+# 15. 球員卡與撿人模擬的近 7／14／30 天場次：頁面寫 0 場但逐日出賽紀錄有出賽＝漏抓（12/20 事故：Poole 近 7 天 4 場被寫成沒出賽）
+import datetime as _dt
+from mvlog import load_gamelog,period_from_gamelog
+if os.environ.get('MV_TODAY'):
+    TD=_dt.date.fromisoformat(os.environ['MV_TODAY']); last=(TD-_dt.timedelta(days=1)).isoformat()
+    if not os.path.exists(ROOT+f'/data/gamelog/{last}.txt'): bad(15,f'逐日出賽紀錄缺 {last}，近 N 天場次無法核對')
+    GL=load_gamelog(last)
+    pm=re.search(r'<script[^>]*id="pldata"[^>]*>(.*?)</script>',S,re.S)
+    PDv=json.loads(pm.group(1))['D'] if pm else {}
+    for n,d in PDv.items():
+        for key in ('L7','L14','L30'):
+            g,_=period_from_gamelog(GL,n,TD,key)
+            if d[key][0]==0 and g>0: bad(15,f'球員卡 {n} {key} 寫 0 場，出賽紀錄有 {g} 場')
+            elif d.get('fa') and g and abs(d[key][0]-g)>1: bad(15,f'球員卡 {n} {key} 寫 {d[key][0]} 場，出賽紀錄 {g} 場')
+    F=open(ROOT+'/fatool.html').read(); i=F.find('const D='); j=F.find(';\n',i); FDv=json.loads(F[i+8:j])
+    for f in FDv['fa']:
+        for gi,key in ((5,'L7'),(7,'L14')):
+            g,_=period_from_gamelog(GL,f[0],TD,key)
+            if f[gi]==0 and g>0: bad(15,f'撿人模擬 {f[0]} {key} 寫 0 場，出賽紀錄有 {g} 場')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（14 項全部通過）')
+print('verify OK（15 項全部通過）')

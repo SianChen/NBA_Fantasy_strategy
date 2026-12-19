@@ -40,3 +40,11 @@ def player_val(G,p,a,b,mode):
     else: v=val([sum(c)/len(L) for c in zip(*L)])
     z=[sum(c)/len(L) for c in zip(*[zs(x) for x in L])]
     return v,len(L),z
+
+# 12/20：Yahoo 可撿名單的近 7／14／30 天只抓前 150 名，名單外的人會被當成 0 場（Poole 近 7 天其實打 4 場）。
+# 讀取日 TODAY 的期間：近 N 天＝美東 TODAY−N … TODAY−1（和 Yahoo 一致，已比對持有球員）。
+PERIOD_DAYS={'L7':7,'L14':14,'L30':30}
+def period_from_gamelog(G,name,today,key):
+    a=(today-dt.timedelta(days=PERIOD_DAYS[key])).isoformat(); b=(today-dt.timedelta(days=1)).isoformat()
+    L=[x for u,x in G.get(name,{}).items() if a<=u<=b]
+    return len(L),([round(sum(c)/len(L),2) for c in zip(*L)] if L else None)

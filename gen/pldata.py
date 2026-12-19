@@ -1,6 +1,8 @@
 # 球員卡資料 pldata（12/17 重建）：持有球員＋可撿名單；本季／近 30／14／7 天場均與每場價值；傷病
 import json,os,re,sys,html
-sys.path.insert(0,os.path.dirname(__file__)); from mvlog import val
+sys.path.insert(0,os.path.dirname(__file__)); from mvlog import val,load_gamelog,period_from_gamelog
+import datetime as _dt
+TODAY_=_dt.date.fromisoformat(os.environ['MV_TODAY']); GL=load_gamelog((TODAY_-_dt.timedelta(days=1)).isoformat()); FIXED=[]
 ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.environ['RAW']+'/'
 SN={1:'叫爸爸',2:'功夫',3:'YUMA',4:'OH',5:'CBC',6:'啞唬',7:'唐粉',8:'TWCA',9:'金融',10:'閃身步',11:'波波',12:'瑰骰'}
 def st(x): a=x.replace('/',' ').split(); return [float(v) for v in a] if len(a)==11 else None
@@ -42,6 +44,10 @@ for ln in open(RAW+'fa.txt'):
     o='自由球員' if own=='FA' else 'waiver（'+re.sub(r'W \(Dec (\d+)\)',r'12/\1',own)+' 清空）'
     g7,s7,g14,s14=FAP.get(n,(0,'-',0,'-')); g30,s30=FA30.get(n,(0,'-'))
     D[n]=dict(t=nb,ps=ps,st=p[3],o=o,fa=1,rk=p[6],ros=p[7],S=blk(p[5],p[8]),L30=blk(g30,s30),L14=blk(g14,s14),L7=blk(g7,s7),id=PID.get(n))
+    for key in ('L7','L14','L30'):   # Yahoo 名單外＝沒抓到，不是 0 場：改用逐日出賽紀錄
+        if D[n][key][0]==0:
+            g,sx=period_from_gamelog(GL,n,TODAY_,key)
+            if g: D[n][key]=[g,sx,round(val(sx),2)]; FIXED.append((n,key,g))
     if n in FAN: D[n]['sim']=1
 for n,d in D.items():
     if n in INJ: d['inj']=[INJ[n]['part'],INJ[n]['ret']+' 前後',re.sub('<[^>]+>','',INJH.get(n,''))]
@@ -55,3 +61,4 @@ for k,v in last.items():
 J=json.dumps(dict(D=D,A=A),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 H=H[:m.start(2)]+J+H[m.end(2):]; open(P,'w').write(H)
 print(len(D),len(A),'no id:',miss)
+print('gamelog 補回',FIXED)

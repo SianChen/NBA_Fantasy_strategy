@@ -35,11 +35,18 @@ for ln in open(RAW+'fa.txt'):
     lab='自由球員' if own=='FA' else 'waiver '+re.sub(r'W \(Dec (\d+)\)',r'12/\1',own)
     FA[p[1]]=(nb,pos,p[3],lab)
 fa=[]
+sys.path.insert(0,os.path.dirname(__file__)); from mvlog import load_gamelog,period_from_gamelog
+import datetime as _dt
+TODAY_=_dt.date.fromisoformat(os.environ['MV_TODAY']); GL=load_gamelog((TODAY_-_dt.timedelta(days=1)).isoformat())
 for ln in open(RAW+'fa_per.txt'):
     n,g7,s7,g14,s14=ln.rstrip('\n').split('|'); g7=int(g7); g14=int(g14)
-    if n not in FA or (g7==0 and g14==0): continue
+    if n not in FA: continue
+    s7=st(s7) if g7 else None; s14=st(s14) if g14 else None
+    if not g7: g7,s7=period_from_gamelog(GL,n,TODAY_,'L7')     # 12/20：Yahoo 名單外不等於 0 場
+    if not g14: g14,s14=period_from_gamelog(GL,n,TODAY_,'L14')
+    if g7==0 and g14==0: continue
     nb,pos,stt,lab=FA[n]
-    fa.append([n,nb,pos,stt,lab,g7,st(s7) if g7 else None,g14,st(s14) if g14 else None])
+    fa.append([n,nb,pos,stt,lab,g7,s7,g14,s14])
 D['fa']=fa
 # 賽程、對戰
 D['sch']={k:[d for d in v if d>=FROMD] for k,v in D['sch'].items()}
