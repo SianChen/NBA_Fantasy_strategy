@@ -1026,12 +1026,6 @@
 ],
 [
 "2026-12-17",
-"add",
-"Sam Hauser",
-""
-],
-[
-"2026-12-17",
 "drop",
 "Jamison Battle",
 ""
@@ -1039,13 +1033,19 @@
 [
 "2026-12-17",
 "add",
-"Saddiq Bey",
-"trade"
+"Sam Hauser",
+""
 ],
 [
 "2026-12-17",
 "drop",
 "Anthony Black",
+"trade"
+],
+[
+"2026-12-17",
+"add",
+"Saddiq Bey",
 "trade"
 ],
 [
@@ -1456,14 +1456,26 @@
 ],
 [
 "2026-12-17",
+"add",
+"DeMar DeRozan",
+""
+],
+[
+"2026-12-17",
 "drop",
 "Zach Edey",
 ""
 ],
 [
-"2026-12-17",
+"2026-12-19",
+"drop",
+"Julian Strawther",
+""
+],
+[
+"2026-12-19",
 "add",
-"DeMar DeRozan",
+"Jalen Green",
 ""
 ]
 ],
@@ -2736,14 +2748,14 @@
 ],
 [
 "2026-12-17",
-"drop",
-"Saddiq Bey",
+"add",
+"Anthony Black",
 "trade"
 ],
 [
 "2026-12-17",
-"add",
-"Anthony Black",
+"drop",
+"Saddiq Bey",
 "trade"
 ],
 [
