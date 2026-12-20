@@ -211,6 +211,12 @@ if os.environ.get('INJ_TODAY'):
     for _n,_w in re.findall(r'class="pn">([^<]+)<em.*?<span class="wk">第 (-?\d+) 週</span>',_inj,re.S):
         if int(_w)<_w0: bad(16,f'傷兵 {html.unescape(_n)} 歸隊排在第 {_w} 週，早於讀取日（第 {_w0} 週）')
 
+# 17. 分頁標題日期＝讀取日（12/21：標題停在 12/19 週報），中英文都要
+if rd:
+    for _p in [P, ROOT+'/en/index.html'] if P==ROOT+'/index.html' else [P]:
+        _t=re.search(r'<title>(\d{4}/\d\d/\d\d)',open(_p).read())
+        if not _t or _t.group(1)!=rd[:10]: bad(17,f'{os.path.relpath(_p,ROOT)} 標題日期 {_t and _t.group(1)}，應為 {rd[:10]}')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（16 項全部通過）')
+print('verify OK（17 項全部通過）')

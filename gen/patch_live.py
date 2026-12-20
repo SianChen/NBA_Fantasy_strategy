@@ -22,5 +22,7 @@ s,n5=re.subn(r'(<meta property="og:description" content=")[^"]*(")',lambda m:m.g
 s,n6=re.subn(r'(讀取\s*<b class="num">)\d{4}/\d\d/\d\d \d\d:\d\d',lambda m:m.group(1)+READ,s,count=1)
 # 12/21：計算方式與頁尾的「… 從聯盟頁讀取」「取自 … 讀取」也一起換（之前漏換，verify 第 8 項抓到）
 s=re.sub(r'\d{4}/\d\d/\d\d \d\d:\d\d(?=(?:</b>)? *(?:從聯盟頁)?讀取)',READ,s)
+# 12/21：分頁標題的日期跟著讀取日（之前停在 12/19，verify 第 17 項）
+s=re.sub(r'<title>\d{4}/\d\d/\d\d 週報</title>','<title>'+READ[:10]+' 週報</title>',s,count=1)
 assert (n1,n2,n3,n4,n5,n6)==(1,)*6,(n1,n2,n3,n4,n5,n6)
 open(P,'w').write(s); print('ok',len(s))

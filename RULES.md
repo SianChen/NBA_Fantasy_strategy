@@ -246,4 +246,5 @@
 - 事故 6：計算方式與頁尾的「2026/12/19 23:50 從聯盟頁讀取」「取自 … 讀取」沒跟著換（verify 第 8 項抓到）。patch_live.py 現在把頁面上所有讀取時間一起換成 READ_AT。
 - selftest hl_pct 改成能改有小數的勝率（戰況重點寫 51.4% 時原本的突變會失效）。
 - GoatCounter 匯出腳本存檔在 tools/gc_export.js，流程見 tools/gc_fetch.md（以前只留在對話裡，12/20 重建）。
+- 事故 7：分頁標題停在「2026/12/19 週報」。patch_live 依 READ_AT 改標題；verify 第 17 項（中英文標題日期＝讀取日，selftest title_date）。
 - env 檔：gen/env1220.sh（VERIFY_PREV=4b78f0b）。
