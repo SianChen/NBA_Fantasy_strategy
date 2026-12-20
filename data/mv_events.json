@@ -329,6 +329,24 @@
 "add",
 "Robert Williams III",
 ""
+],
+[
+"2026-12-20",
+"drop",
+"Jerami Grant",
+""
+],
+[
+"2026-12-20",
+"add",
+"Peyton Watson",
+""
+],
+[
+"2026-12-20",
+"drop",
+"Ajay Mitchell",
+""
 ]
 ],
 "2": [
@@ -1056,14 +1074,14 @@
 ],
 [
 "2026-12-17",
-"drop",
-"Anthony Black",
+"add",
+"Saddiq Bey",
 "trade"
 ],
 [
 "2026-12-17",
-"add",
-"Saddiq Bey",
+"drop",
+"Anthony Black",
 "trade"
 ],
 [
@@ -1474,14 +1492,14 @@
 ],
 [
 "2026-12-17",
-"add",
-"DeMar DeRozan",
+"drop",
+"Zach Edey",
 ""
 ],
 [
 "2026-12-17",
-"drop",
-"Zach Edey",
+"add",
+"DeMar DeRozan",
 ""
 ],
 [
@@ -2168,14 +2186,14 @@
 ],
 [
 "2026-12-19",
-"drop",
-"Joan Beringer",
+"add",
+"John Collins",
 ""
 ],
 [
 "2026-12-19",
-"add",
-"John Collins",
+"drop",
+"Joan Beringer",
 ""
 ],
 [
@@ -2465,6 +2483,12 @@
 [
 "2026-12-17",
 "add",
+"Matisse Thybulle",
+""
+],
+[
+"2026-12-20",
+"drop",
 "Matisse Thybulle",
 ""
 ]
@@ -2790,14 +2814,14 @@
 ],
 [
 "2026-12-17",
-"add",
-"Anthony Black",
+"drop",
+"Saddiq Bey",
 "trade"
 ],
 [
 "2026-12-17",
-"drop",
-"Saddiq Bey",
+"add",
+"Anthony Black",
 "trade"
 ],
 [
@@ -2822,6 +2846,18 @@
 "2026-12-18",
 "add",
 "Luguentz Dort",
+""
+],
+[
+"2026-12-20",
+"add",
+"Keaton Wagler",
+""
+],
+[
+"2026-12-20",
+"drop",
+"Morez Johnson Jr.",
 ""
 ]
 ],
@@ -3176,14 +3212,14 @@
 ],
 [
 "2026-12-19",
-"drop",
-"Ja'Kobe Walter",
+"add",
+"Christian Braun",
 ""
 ],
 [
 "2026-12-19",
-"add",
-"Christian Braun",
+"drop",
+"Ja'Kobe Walter",
 ""
 ]
 ],
@@ -3466,14 +3502,20 @@
 ],
 [
 "2026-12-19",
+"add",
+"Isaac Okoro",
+""
+],
+[
+"2026-12-19",
 "drop",
 "Obi Toppin",
 ""
 ],
 [
-"2026-12-19",
+"2026-12-20",
 "add",
-"Isaac Okoro",
+"Khaman Maluach",
 ""
 ]
 ],

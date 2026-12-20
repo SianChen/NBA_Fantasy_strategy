@@ -204,6 +204,13 @@ if os.environ.get('MV_TODAY'):
             g,_=period_from_gamelog(GL,f[0],TD,key)
             if f[gi]==0 and g>0: bad(15,f'撿人模擬 {f[0]} {key} 寫 0 場，出賽紀錄有 {g} 場')
 
+# 16. 傷兵歸隊日不能早於讀取日（12/20：CBS 用「至少到 10/1」表示本季報銷，舊的日期換算會算成已經過去的 2026/10/1）
+if os.environ.get('INJ_TODAY'):
+    _it=_dt.date.fromisoformat(os.environ['INJ_TODAY']); _w0=8+(_it-_dt.date(2026,12,14)).days//7
+    _inj=sec('injuries')
+    for _n,_w in re.findall(r'class="pn">([^<]+)<em.*?<span class="wk">第 (-?\d+) 週</span>',_inj,re.S):
+        if int(_w)<_w0: bad(16,f'傷兵 {html.unescape(_n)} 歸隊排在第 {_w} 週，早於讀取日（第 {_w0} 週）')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（15 項全部通過）')
+print('verify OK（16 項全部通過）')

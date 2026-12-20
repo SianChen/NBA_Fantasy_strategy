@@ -20,5 +20,7 @@ s,n3=re.subn(r'(<aside class="bcast" aria-label="本週聯盟概況"><span class
 s,n4=re.subn(r'(<meta name="description" content=")[^"]*(")',lambda m:m.group(1)+bc+m.group(2),s,count=1)
 s,n5=re.subn(r'(<meta property="og:description" content=")[^"]*(")',lambda m:m.group(1)+bc+m.group(2),s,count=1)
 s,n6=re.subn(r'(讀取\s*<b class="num">)\d{4}/\d\d/\d\d \d\d:\d\d',lambda m:m.group(1)+READ,s,count=1)
+# 12/21：計算方式與頁尾的「… 從聯盟頁讀取」「取自 … 讀取」也一起換（之前漏換，verify 第 8 項抓到）
+s=re.sub(r'\d{4}/\d\d/\d\d \d\d:\d\d(?=(?:</b>)? *(?:從聯盟頁)?讀取)',READ,s)
 assert (n1,n2,n3,n4,n5,n6)==(1,)*6,(n1,n2,n3,n4,n5,n6)
 open(P,'w').write(s); print('ok',len(s))

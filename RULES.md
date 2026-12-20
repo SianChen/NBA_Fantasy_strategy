@@ -240,3 +240,10 @@
 - verify 第 13 項：各段文字（戰況重點、傷兵重點、轉播、建議三格、GM 點評、近 7 天異動說明）和上一版比，新 4 字片段 ≥50%（去掉數字、隊名、英文名、必填格式詞）；第 14 項禁用詞。VERIFY_PREV 指定上一個發布版（預設 HEAD）。
 - 12/20 事故 4：Yahoo 可撿名單的近 7／14／30 天只抓前 150 名，名單外的自由球員被當成 0 場（Poole 近 7 天 4 場寫成沒出賽；另有 Kris Dunn、Mo Bamba、Jaylen Wells、Andrew Wiggins、Kenrich Williams、Keegan Murray、Joan Beringer、Javonte Green）。pldata／fatool_d 改成：Yahoo 給 0 場時用逐日出賽紀錄（data/gamelog）補；verify 第 15 項：頁面寫 0 場但出賽紀錄有出賽就報錯，並檢查 gamelog 有讀取日前一天的檔。
 - env 檔要帶 VERIFY_PREV（上一個發布版 commit）。
+
+## 12/21 重產（讀取 12/20 22:40）
+- 事故 5：CBS 用「至少到 10/1」表示本季報銷（Ajay Mitchell），舊的日期換算（6 月以後算 2026）會變成已經過去的 2026/10/1。injuries.py 改成：早於讀取日 60 天以上就算下一季，表格顯示「本季報銷／賽季結束」；verify 第 16 項：傷兵歸隊週不能早於讀取日所在週（selftest inj_past）。
+- 事故 6：計算方式與頁尾的「2026/12/19 23:50 從聯盟頁讀取」「取自 … 讀取」沒跟著換（verify 第 8 項抓到）。patch_live.py 現在把頁面上所有讀取時間一起換成 READ_AT。
+- selftest hl_pct 改成能改有小數的勝率（戰況重點寫 51.4% 時原本的突變會失效）。
+- GoatCounter 匯出腳本存檔在 tools/gc_export.js，流程見 tools/gc_fetch.md（以前只留在對話裡，12/20 重建）。
+- env 檔：gen/env1220.sh（VERIFY_PREV=4b78f0b）。

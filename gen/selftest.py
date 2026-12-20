@@ -5,7 +5,7 @@ def card_pw(s): return re.sub(r'(<article class="w3">.*?<b class="num w3big">)(\
 def dup_title(s):
     t=re.findall(r'<span class="mvsty">(.*?)</span>',s); return s.replace(f'<span class="mvsty">{t[1]}</span>',f'<span class="mvsty">{t[0]}</span>',1)
 def auto_title(s): return re.sub(r'<span class="mvsty">.*?</span>','<span class="mvsty">送走 Poole 送對</span>',s,count=1)
-def hl_pct(s): return re.sub(r'（(<span class="tm tm\d+">[^<]+</span>) (\d+)%）',lambda m:f'（{m.group(1)} {(int(m.group(2))+30)%100}%）',s,count=1)
+def hl_pct(s): return re.sub(r'（(<span class="tm tm\d+">[^<]+</span>) (\d+(?:\.\d+)?)%）',lambda m:f'（{m.group(1)} {(float(m.group(2))+30)%100:.1f}%）',s,count=1)   # 12/21：也要能改有小數的勝率
 def bc_dup(s): return re.sub(r'(<aside class="bcast".*?<p>)',lambda m:m.group(1)+'<span class="tm tm6">啞唬</span>',s,count=1,flags=re.S)
 def stamp(s): return s.replace('從聯盟頁讀取','從聯盟頁讀取',1).replace(os.environ['READ_AT'],'2026/01/01 00:00',1)
 def power(s): return re.sub(r'(<div class="pow2".*?<b class="num">)([\d.]+)',lambda m:m.group(1)+'9.99',s,count=1,flags=re.S)
@@ -17,7 +17,8 @@ def reuse_hl(s):  # 把上一版的戰況重點原封不動搬回來
 def banned(s): return re.sub(r'(<aside class="bcast".*?<p>)',lambda m:m.group(1)+'靠北',s,count=1,flags=re.S)
 def poole0(s): return re.sub(r'("Jordan Poole":\{.*?"L7":)\[[^\]]*?\[[^\]]*\][^\]]*\]',r'\1[0,null,null]',s,count=1)
 fail=0
-CASES=[(card_pw,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14),(poole0,15)]
+def inj_past(s): return re.sub(r'(<span class="wk">第 )\d+( 週)',r'\g<1>-3\2',s,count=1)
+CASES=[(card_pw,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14),(poole0,15),(inj_past,16)]
 for f,want in CASES:
     m=f(S); assert m!=S,f.__name__
     p=tempfile.mktemp(suffix='_selftest.html'); open(p,'w').write(m)

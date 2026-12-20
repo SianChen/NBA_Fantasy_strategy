@@ -1,0 +1,139 @@
+0	<0>{L0}: season over</0>: {L1} put his return at {1} on {0}, which means the whole season; {L2} still has him {L3}. {T0} had already put him on {L4} at {3} on the morning of {2} (clears {4}), a clean cut. {T1}'s {L5} ({G0}) got pushed by {L6} to {5} at the earliest, so that {L7} spot costs three more weeks of rent.
+1	<0>{T0} vs {T1}</0> ({T2} {0}): {1}{2}, {3} vs {4} games left. {T3} has {G0} locked at {5} to {6}; the rest is about lineups: {L0} ({L1}) at {L2}, {L3} ({L4}) at {L5}, {L6} ({L7}) at {L8}, and {L9} has played {7} games all season and still holds a spot. {G1} {8} to {9}, {G2} {10} to {11}, {G3} {12} to {13} are all locked up; the model just hasn't typed "final" yet.
+2	<0>{T0} vs {T1}</0> ({T2} {0}): {1} in the previous edition, down another {2} points in a day; score {3}{4}, {5} vs {6} games left. {G0} {7} to {8} is a gap of {9}, held {10} of the time; {G1} {11} to {12} is only {13}, and both have to go their way to flip it. {G2} {14} to {15} was given up long ago, and of course {L0} sits on the bench listed {L1} ({G3}) while {L2} is {L3} with an elbow and still stuck at {L4}.
+3	<0>{T0} vs {T1}</0> ({T2} {0}): {1}{2} on paper, and the model will only give you a coin. It was {3} in the previous edition; now it's {4} vs {5} games left, and being {6} games short shows up in the categories: {G0} {7} to {8} and {G1} {9} to {10} look safe, but the projections flip to {11} to {12} and {13} to {14}; {G2} {15} to {16}, projected {17} to {18}, a gap of {19}, odds exactly {20}. Of the seven leads, two are rented and a third is a coin toss.
+4	<0>{T0} runs its starting lineup like a rehab center</0>: {0} players on the list, most in the league. {L0} ({L1}, {1}) at {L2}, {L3} ({L4}, {2}) at {L5}, {L6} ({L7}, head) at {L8}, {L10}, tagged {L9}, at {L11}; {L12} ({3}) and {L13} ({4}) on {L14}. Discipline loses {5} for it, also the most in the league.
+5	<0>{T0}'s injury list is busier than its lineup</0>: {1} of the top {0}. {L0} ({L1}, {G0}, {L2} says {2} at the earliest) is on the bench, {L3} ({L4}, elbow) still starts at {L5}, {L6} ({L7}, {G1}) still starts at {L8}, and {L9} and {L10} are on {L11}. Only today is left this week, so {L12} clocked out early.
+6	<0>Three of these are already over</0>: {T0} vs {T1} {0}{1}, {T2} {2}, and {T3} has only {3} games left to the other side's {4}; {T4} vs {T5} {5}{6}, {T6} {7}; {T7} vs {T8} {8}{9}, {T9} {10}, and {T10}'s only lead, {G0} {11} to {12}, holds {13} of the time. The only suspense left in these three is who closes {L0} first.
+7	<0>Add</0><2>{L0} (free agent) {G0} {0}, {G1} {1}, {G2} {2}, all three positive; last {3} days, {4} games, {6} of {5} from the field per game.</2>
+8	<0>Add</0><2>{L0} (free agent) {G0} {0}, {G1} {1}, {G2} {2}, aimed right at the three weak spots.</2>
+9	<0>Add</0><2>{L0} (free agent, {L1}, last {0} days {1} games, {2} per game) {G0} {3}; {G1} {4} and {G2} {5} don't help.</2>
+10	<0>Add</0><2>{L0} (free agent, {L1}, last {0} days {1} games) {G0} {2}, {G1} {3}, {G2} {4}.</2>
+11	<0>Add</0><2>{L0} (free agent, last {0} days {1} games, {2} {G0} and {3} {G1} per game) {G2} {4}, {G3} {5}; live with {G4} {6} for now.</2>
+12	<0>Add</0><2>{L0} (free agent, last {0} days {1} games, {2} {G0} and {3} {G1} per game) {G2} {4}, {G3} {5}; {G4} {6} needs another fix.</2>
+13	<0>Add</0><2>{L0} (free agent, last {0} days {1} games, {2} per game) {G0} {3}, {G1} {4}, {G2} {5}, all three improve together.</2>
+14	<0>Add</0><2>{L0} (free agent, last {0} days {1} games, {2} per game) {G0} {3}, {G1} {4}, but {G2} {5} actually hurts; it fills one hole.</2>
+15	<0>Add</0><2>{L0} (free agent, last {0} days {1} games, {2} per game) {G0} {3}, {G1} {4}, small dent in {G2} {5}.</2>
+16	<0>Add</0><2>{L0} (free agent, last {0} days {1} games, {2} per game) {G0} {3}, {G1} {4}, {G2} {5}.</2>
+17	<0>Add</0><2>{L0} (free agent, last {0} days {1} games, {2} per game) {G0} {3}; {G1} {4} and {G2} {5} are better than nothing.</2>
+18	<0>Add</0><2>{L0} (free agent, last {0} days, {1} per game) {G0} {2}, {G1} {3}, {G2} {4}: a little plaster in each of three holes.</2>
+19	<0>Drop</0><2>{L0} (last {0} days {1}, season {2}) is the dead weight of these two weeks; {L1} at {3} for the season is the long-term debt.</2>
+20	<0>Drop</0><2>{L0} (last {0} days {1}, season {2}) goes first; {L1} at {3} for the season is next, picked up twice and no better for it.</2>
+21	<0>Drop</0><2>{L0} (last {0} days {1}, season {2}) only arrived on {3} and is already first in line to go; {L1} at {4} for the season sinks even deeper.</2>
+22	<0>Drop</0><2>{L0} (last {0} days {1}, season {2}) has been costing points since the {3} pickup; {L1} at {4} for the season can stay.</2>
+23	<0>Drop</0><2>{L0} (last {0} days {1}, season {2}), and he is {L1} while starting at {L2}; {L3} at {3} for the season, picked up on {4}, played {5} game and sank to the bottom.</2>
+24	<0>Drop</0><2>{L0} (last {0} days {1}, season {2}); {L1}, picked up just on {3}, is at {5} over the last {4} days and second in line too.</2>
+25	<0>Drop</0><2>{L0} (last {0} days {1}, season {2}); {L1}, picked up only on {3}, is at {5} over the last {4} days and already second.</2>
+26	<0>Drop</0><2>{L0} (last {0} days {1}, season {2}); {L1}, picked up on {3}, is at {4} for the season, third.</2>
+27	<0>Drop</0><2>{L0} (last {0} days {1}, season {2}); {L1}, picked up on {3}, is at {5} over the last {4} days, second.</2>
+28	<0>Drop</0><2>{L0} (last {0} days {1}, season {2}); {L1} at {3} for the season is next in line.</2>
+29	<0>Drop</0><2>{L0} (last {0} days {1}, season {2}); {L1} at {3} for the season was just picked back up on {4} and is already third in line.</2>
+30	<0>Drop</0><2>{L0} (last {0} days {1}, season {2}); {L1} at {3} for the season, {5} over the last {4} days, still nursing a hamstring.</2>
+31	<0>Power ranking: the top spot is getting crowded</0>: current totals {T0} {0}, {T1} {1}, the gap down from {2} in the previous edition to {3}; on projected finals {T2} still leads at {4}, {T3} {5}. New team at the bottom: lowest current total is {T4} at {6}, while {T5} takes last on projected finals at {7}; {T6} is at {8} now, {9}th, and even with today's {10} games only reaches {11}.
+32	<0>A wave of new faces</0>: {T0} has {0} players on the list; newcomer {L0} ({G0}, {1}) went to {L1}, while {L2} ({L3}, {G1}) and {L4} ({L5}, oblique) are both still in the starting lineup; {T1}'s {L6} ({G2}, {2}) went to {L7}; {T2}'s {L8} ({L9}, {3}) still holds {L10}. Off the list: {L11}, {L12}, {L13}, one less thing for three teams to worry about.
+33	<0>Out for season</0>
+34	<0>Needs</0><2>{G0} {0}th, {G1} {1}th, {G2} {2}th. {3}{4} against {T0}, {5} to win, so this week only pride is left to defend.</2>
+35	<0>Needs</0><2>{G0} {0}th, {G1} {1}th, {G2} {2}th. {3}{4} against {T0}, {5} to win, {6} vs {7} games left: even the rescue games are fewer.</2>
+36	<0>Needs</0><2>{G0}, {G1} and {G2} are all {0}th. {1}{2} against {T0}, {3} to win; {4} starting spots hold {L0} or {L1} players, plus {L3} tagged {L2}. Free agents are not the problem.</2>
+37	<0>Needs</0><2>{G0}, {G1} and {G2} are all {0}th. {1}{2} against {T0}, {3} to win, carried by an opponent starting a pile of injured players.</2>
+38	<0>Needs</0><2>{G0}, {G1} and {G2} are all {0}th. {G3}, {G4} and {G5} hold up a {1}{2} lead, {3} to win against {T0}, and it is not pretty.</2>
+39	<0>Needs</0><2>{G0} and {G1} are both {0}th, {G2} {1}th. {2}{3} against {T0}, {4} to win; {L0} scored {5} in one game, the weak spots are decoration.</2>
+40	<0>Needs</0><2>{G0} and {G1} are both {0}th, {G2} {1}th. {2}{3} against {T0}, {4} to win; the weak spots don't matter this week, they just don't look like a first-place team's.</2>
+41	<0>Needs</0><2>{G0} {0}th, {G1} {1}th, {G2} {2}th. {3}{4} against {T0}, {5} to win, {6} vs {7} games left; worry about the weak spots next week.</2>
+42	<0>Needs</0><2>{G0} {0}th, {G1} {1}th, {G2} {2}th. Down {3}{4} to {T0} yet at {5}, {6} vs {7} games left, {8} more; tonight {G3} and {G4} just have to follow the script.</2>
+43	<0>Needs</0><2>{G0} {0}th, {G1} {1}th, {G2} {2}th. {3}{4} against {T0}, {5} to win, {6} vs {7} games left; the job this week is not to lose one more category.</2>
+44	<0>Needs</0><2>{G0} {0}th, {G1} {1}th, {G2} {2}th. Up {3}{4} on {T0} yet only {5}; the two categories projected to flip are exactly {G3} and {G4}.</2>
+45	<0>Needs</0><2>{G0} {0}th, {G1} {1}th, {G2} {2}th. {G3} at {3} to {4} is one of the two keys to a comeback tonight; the other is {G4} at {5} to {6}.</2>
+46	Read {L0} at {0} {1}. Week {2} ({3}–{4}) has only US {5} left, and it settles when Taiwan wakes up tomorrow. Remaining games count only players with a game today, not marked {L2} by {L1} and not on {L3}; each player's per-game projection = healthy top {7} average over the last {6} days weighted {8}, season average weighted {9}; projected final = current total + remaining games × per-game projection. Each of the nine categories gets a normal-distribution win probability, and the chance of winning {10} or more is the win odds on the card (%); the two columns of the totals table are current / projected final.
+47	Hasn't pressed "add" since {0}
+48	{0}, worst in the league, and the math is simple: pickup {L0} went {2} over {1} game, released {L1} went {4} over {3} games after, a swing of {5}. {L2} hasn't played since arriving, and {L3} went to {L4} without a game. {G0} alone is {6}.
+49	{0}, up to {1}th on a {2}-point roster score; moves only {3}, {4} adds this season for a net of {5}. Perfect discipline: even down {6}{7} to {T0} it fills every slot.
+50	{0}, still {1}th; record at {2} is near the top, roster only {3}. {L0} is listed {L1} and still holds {L2}, discipline -{4}. {5}{6} against {T0} this week, {7} to win, all from grunt-work categories like {G0} and {G1}.
+51	{0}, holding {1}th; all five parts sit in the middle, lowest is moves at {2}. {L0} is {L1} with an oblique and still at {L2}, -{3}; {L3} is tagged {L4} and still at {L5}. Down {4}{5} to {T0} yet at {6}: the rank didn't move, the luck did.
+52	{0}, back to {1}th, {2} less than the previous edition; moves at {3} is second-best in the league, roster only {4}, with {L0} and {L1} both on {L2}. {L3} is {L4} with a back and still at {L5}, discipline -{5}. {6}{7} against {T0} this week, and the record score pays the tuition.
+53	{0}, {1}th; strength and roster both at {2}, worst in the league on both, with discipline {3} the only thing to show. {4} to win against {T0} this week, the record will heal a bit, the roster score won't grow any muscle.
+54	{0}, close to even, but it hurts: {L0} picked up on {1}, {3} over {2} game, {L1} {5} over {4} games; released {L2} went {7} over {6} games after, {L3} went {9} over {8} games at {N0}, equally ugly on both sides. {L4} at {10} is the best-looking newcomer. {G0} {11}.
+55	{0}, from dropping the right people: {L0} went {2} per game over {1} games after release, {L1} went {4} over {3} games. Pickup {L2} at {6} over {5} games is usable, {L3} at {8} over {7} games is the new problem. {L4} and {L5} both went on {9}, no games yet. {G0} {10} is the one clear side effect.
+56	{0} moves and still second
+57	{0}, staying {1}th; moves {2} and perfect discipline, but record {3} and strength {4} can't lift it. On the afternoon of {5} it swapped {L0}, fresh off a {6} night, for {L1}; that one will be remembered.
+58	{0}, still last; record {1}, discipline {2}, a double zero. {L0} and {L1}, both {L2}, plus {L3} as {L4} in the lineup, plus {L5} at {3} games all season: discipline -{4}. Only {5} adds this season, none since week {6}.
+59	{G0} up {0}, papering over {L0}'s mess
+60	{L0} listed {L1} on {0}, {1} at the earliest; {L2} doesn't list him. On {L3}.
+61	{L0} listed {L1} on {0}, {1} at the earliest; {L2} doesn't list him. On the bench.
+62	{L0} listed {L1} on {0}, out for the season; {L2} listed {L3} on {1}, expected {2}. On {L4} (clears {3}).
+63	{L0} picked up from free agency on {0}, {2} per game over {1} games; {L1}, added the same day, {4} over {3} game. {L2} at {6} over {5} game is the only positive. On the other side, {L3}, released on {7}, went {8} in the next game, and that one game dragged the whole average down. Of the nine categories only {G0} {9} is positive.
+64	{L0} added {0}, dropped {1}, and the {2} game in between went {3}, one move that drags the period to {4}. {L1}, taken over from {N0}, went {6} over {5} game, and {L2} went straight to {L3}. Released {L4} went {8} over {7} games after, so nothing was lost. {G0} {9}.
+65	{L0} added on {0}, {2} per game over {1} games, sent to {L1} on {3}; released {L2} went {5} over {4} game at {N0}, so this one turns negative. {L3} at {7} over {6} game is a wash, and {L4} and the released {L5} played no games this period. {G0} {8}, {G1} {9}.
+66	{L0} leaves, two weeks net {0}
+67	{L0} shipped out, three bad games billed to the other side
+68	{L0}: seven games, a profit of {0}
+69	{L0} leaves and goes {0} for two games, profit by farewell
+70	{L0} dropped and re-added, a full lap back to start
+71	{L0}: five games at {0}, barely even
+72	{L0}: five games at {0}, a pickup that actually adds
+73	{L0} arrives, two games, and the monthly rank slides
+74	{L0}: two games at {0}, a hot potato
+75	{L0} returned after two days, {N0} took over
+76	{L0} in twice, out twice, still a free agent
+77	{L0}: six games at {0} carry the whole month
+78	{L0} unplugged right after booting up
+79	{L0} lasted one day before being flipped
+80	{L0} kept for eighteen days, then the breakup
+81	{L0} doesn't list him; {L1} listed {L2} on {0}, expected {1}. On {L3} (clears {2}).
+82	{L0}: two-day rental, one game at {0}
+83	{L0}: two-game trial, return slip signed
+84	{L0} gone, five games of minus for someone else
+85	{L0} shipped out, eight games of minus on the other side
+86	{L0} let go, five games of minus for {N0}
+87	{L0} out for six games, top of the month by clearance sale
+88	{L0} released, three games of {0} saved
+89	{L0} went {0} in the game after release, one cut that pulls the average to {1}. Pickups {L1} {2}, {L2} {3}, {L3} {4} are all unremarkable; {L4} went {6} over {5} games on the roster and was dropped on the afternoon of {7}, right after an {8} night. {G0} {9}, {G1} {10}.
+90	{L0} kept for six games, then set free
+91	Sixty-one moves in a season, {0} each
+92	Two pickups in seven days, no drops. {L0} at {1} per game over {0} games is one of the few positive newcomers this period; {L1}, picked up on {2}, hasn't played. {G0} {3}, little change in {G1} or {G2}.
+93	The costliest of seven drops are {L0} ({1} per game over {0} games after release) and {L1} ({3} over {2} games after {N0} picked him up); pickup {L2} went {5} over {4} game and was sent to {L3} on {6}. {L4} added, dropped and re-added within a week, {7} per game. {G0} {8}, {G1} {9}.
+94	Better at dropping than picking
+95	Drops sharper than the scouting
+96	So average it could be the baseline
+97	Fills every slot like a salaried clerk
+98	Twenty-two moves, perfectly even to the decimal
+99	Lineup card doubling as an injury report
+100	Busiest hands in the league, season {0}
+101	Two moves, one still waiting to play
+102	Four moves in two weeks, the priciest was releasing {L0}
+103	Shoots rarely, hits often
+104	The pickups' average minus the drops' average is {0}, best in the league. The profit came from the people sent away being worse: {L0} went {2} per game over {1} games after release, {L1} went {3} in the game after being dropped; pickup {L2} went {5} over {4} games, just less bad. By category, {G0} {6} and {G1} {7}. {L3}, picked back up on {8}, hasn't played yet.
+105	Those two late-November cuts are still paying off
+106	Thirteen in, fourteen out, positive only at month's end
+107	Twelve moves for {0}
+108	Fifteen moves, only {L0} came out positive
+109	Discipline is the only thing to show
+110	Free agents (at least {1} games in the last {0} days to count): the best per-game value is {L0} ({2}, {4} games in the last {3} days, but tagged {L1}), then {L2} {5}, {L3} {6} ({L4}, clears {7}), {L5} {8}. Yesterday's surprise was {L6}: {9} points, {10} {G0}, {11} {G1}, {12} on the day, just sent to {L7}; he clears on {13}. Over the last {14} days, {L8} averaged {16} {G2} and {17} {G3} in {15} games, the easiest option for teams short on {G4}.
+111	Four perfect scores, moves needs a retake
+112	Excluded for too few games: {L0} ({0} games), {L1} ({1} games), {L2}&#x27;{L3} ({2} games), {L4} ({3} games).
+113	Season {0}, tied with {N0} and {N1}
+114	From {L0}'s season ranking, {L5} players with an injury tag ({L1}, {L2}, {L3}, {L4}), rostered or not, top {0}. Return dates compare {L6} and {L7} ({L8}): {L9} is the version read on {1} (mostly updated through {2}), {L10} is the early-morning {3} version (updated {4}–{5}); take the later date, treat {L11} or {L12} as the next game day ({6}), and mark players {L13} lists into next season as out for the season. Bars run from {7} to {8}, colored by week {9} ({10}–{11}), week {12} ({13}–{14}) and later.
+115	The one who threw back {0}
+116	Down one to {0}th, {1} lower; moves at {2} is third from the bottom, the last {3} days' net of {4} is the league's worst, and {L0} went {5} in his first game. {L1} is {L2} with a {G0} injury and starts at {L3}, -{6}.
+117	Added {L0}, dropped {L1}, lost on both ends
+118	Ice-cold pickup hand
+119	Added: {L0} {0}, {L1} {1}, {L2} {2}, {L3} {3}, etc.; dropped: {L4} {4}, {L5} {5}, {L6} {6}, {L7} (no games yet), etc.; added side {7} games, weighted average {8}; dropped side {9} games, weighted average {10}; {G0} {11}, {G1} {12}. Net {13}.
+120	Added: {L0} {0}, {L1} {1}, {L2} {2}, {L3} (no games yet), etc.; dropped: {L4} {3}, {L5} {4}, {L6} (no games yet), {L7} (no games yet); added side {5} games, weighted average {6}; dropped side {7} games, weighted average {8}; {G0} {9}, {G1} {10}. Net {11}.
+121	Added: {L0} {0}, {L1} (no games yet); dropped: {L2} {1}, {L3} (no games yet); added side {2} games, weighted average {3}; dropped side {4} games, weighted average {5}; {G0} {6}, {G1} {7}. Net {8}, the lowest this period.
+122	Four pickups, all four negative
+123	{0} moves all season, each one looks calculated
+124	{0} moves this month, profit enough for one bubble tea
+125	Two {0} players cleared early, the whole month rides on it
+126	Four a week, not one wasted
+127	Net {0}, driven by categories: {G0} {1}, {G1} {2}. {L0} picked up on {3} went {4} in his first game, ugly, but {L1} at {6} over {5} games plus released {L2} ({7} after release) and {L3} ({8}) pulled the average back. {L4} added {9}, dropped {10}, never played; {L5} re-added on {11}.
+128	Great at moves, anemic roster
+129	Total {0}, {1} more than the previous edition, yet squeezed to {2}th; roster {3} and moves {4} are top marks, record {5} and strength {6} drag the total back to the middle. Only {7} adds this season, second-fewest in the league, every shot counts.
+130	Total {0}, {1} less than the previous edition, yet up to {2}th because {T0} fell further. Discipline {3}, second-worst: {L0} ({L1}) at {L2}, {L3} ({L4}) at {L5}, {L6} ({L7}) at {L8}, -{4} in all. {5} adds this season, the weekly {6} used up every week.
+131	Total {0}, back from {1}th to {2}th; record, strength, roster and discipline are all league-best, the one weak spot is moves at {3}. {L0} added {4}, dropped {5}, gone in three days. {6}{7} against {T0} this week, {8} to win.
+132	Total {0}, {1} more than the previous edition but still {2}th; moves at {3} is the league's worst, record at {4} second-worst. {L0} is {L1} with a hamstring and starts at {L2}, -{5}. Early on {6} it dropped {L3} and added {L4}; at least it dropped the right guy.
+133	Autopilot, week five
+134	Grunt-work specialists
+135	Season over
+136	vs {0} evening
+137	The ones sent away play better than the ones kept
+138	{0} each way, holding up {1}
