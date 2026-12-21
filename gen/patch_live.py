@@ -24,5 +24,15 @@ s,n6=re.subn(r'(讀取\s*<b class="num">)\d{4}/\d\d/\d\d \d\d:\d\d',lambda m:m.g
 s=re.sub(r'\d{4}/\d\d/\d\d \d\d:\d\d(?=(?:</b>)? *(?:從聯盟頁)?讀取)',READ,s)
 # 12/21：分頁標題的日期跟著讀取日（之前停在 12/19，verify 第 17 項）
 s=re.sub(r'<title>\d{4}/\d\d/\d\d 週報</title>','<title>'+READ[:10]+' 週報</title>',s,count=1)
+# 12/21：今日前 10、lede、h1、og:title 之前都沒有在 render 裡更新（只有 12/17 的一次性 patch 做過），12/19 以後一直停在舊版（verify 第 19 項）
+TD=json.load(open(ROOT+'/data/live_today.json'))
+a=s.find('id="today"'); b=s.find('<section class="sec"',a+10); sec=s[a:b]
+sec,n7=re.subn(r'<p class="intro">.*?</p>',lambda m:'<p class="intro">'+wrap(TX['today_intro'])+'</p>',sec,count=1,flags=re.S)
+sec,n8=re.subn(r'(<tbody>).*?(</tbody>)',lambda m:m.group(1)+'\n'+TD['rows']+'\n'+m.group(2),sec,count=1,flags=re.S)
+s=s[:a]+sec+s[b:]
+s,n9=re.subn(r'(<p class="lede">).*?(</p>)',lambda m:m.group(1)+wrap(TX['lede'])+m.group(2),s,count=1,flags=re.S)
+s,n10=re.subn(r'<h1>\d{4}/\d\d/\d\d 週報</h1>','<h1>'+READ[:10]+' 週報</h1>',s,count=1)
+s,n11=re.subn(r'(<meta property="og:title" content="幫你吹再幫你煎🐐 )\d{4}/\d\d/\d\d( 週報">)',lambda m:m.group(1)+READ[:10]+m.group(2),s,count=1)
+assert (n7,n8,n9,n10,n11)==(1,)*5,(n7,n8,n9,n10,n11)
 assert (n1,n2,n3,n4,n5,n6)==(1,)*6,(n1,n2,n3,n4,n5,n6)
 open(P,'w').write(s); print('ok',len(s))

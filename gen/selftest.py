@@ -20,7 +20,10 @@ fail=0
 def inj_past(s): return re.sub(r'(<span class="wk">第 )\d+( 週)',r'\g<1>-3\2',s,count=1)
 def title_date(s): return re.sub(r'<title>\d{4}/\d\d/\d\d','<title>2026/01/01',s,count=1)
 def gm_rank(s): return s.replace('實力 61 分排第 3','實力 61 分排第 5',1) if '實力 61 分排第 3' in s else re.sub(r'(<span class="gmx">)',r'\1戰績 0 排第 1。',s,count=1)
-CASES=[(card_pw,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14),(poole0,15),(inj_past,16),(title_date,17),(gm_rank,18)]
+def today_stale(s): return re.sub(r'(id="today".*?<tbody>)\s*<tr>.*?</tr>',r'\1',s,count=1,flags=re.S)
+def text_unapplied(s): return re.sub(r'(<p class="lede">).*?(</p>)',r'\1舊的導言\2',s,count=1,flags=re.S)
+def adv_week(s): return s.replace('上方灰字是第 9 週對戰','上方灰字是第 8 週對戰',1)
+CASES=[(card_pw,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14),(poole0,15),(inj_past,16),(title_date,17),(gm_rank,18),(today_stale,19),(text_unapplied,20),(adv_week,21)]
 for f,want in CASES:
     m=f(S); assert m!=S,f.__name__
     p=tempfile.mktemp(suffix='_selftest.html'); open(p,'w').write(m)

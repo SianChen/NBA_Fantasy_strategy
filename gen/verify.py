@@ -231,6 +231,39 @@ for _v,_t in _rows:
         _i=_K.index(_k); _real=1+sum(1 for w,_ in _rows if w[_i]>_v[_i])
         if int(_n)!=_v[_i] or int(_rk)!=_real: bad(18,f'GM 點評「{_k} {_n} 排第 {_rk}」，表格是 {_v[_i]} 分、第 {_real}')
 
+# 19. 今日前 10 的表格＝data/live_today.json；h1、og:title 日期＝讀取日（12/21：今日前 10、h1、og:title、lede 從 12/19 起都沒有在 render 裡更新）
+_td=json.load(open(ROOT+'/data/live_today.json'))
+_tb=re.search(r'<tbody>(.*?)</tbody>',sec('today'),re.S)
+if not _tb or _tb.group(1).strip()!=_td['rows'].strip(): bad(19,'今日前 10 表格和 data/live_today.json 不同（停在舊的一天）')
+if rd:
+    for _pat,_nm in [(r'<h1>(\d{4}/\d\d/\d\d) 週報</h1>','h1'),(r'<meta property="og:title" content="[^"]*?(\d{4}/\d\d/\d\d) 週報">','og:title')]:
+        _m=re.search(_pat,S)
+        if not _m or _m.group(1)!=rd[:10]: bad(19,f'{_nm} 日期 {_m and _m.group(1)}，應為 {rd[:10]}')
+
+# 20. 本版手寫文字每一段都要出現在頁面上（12/21：today_intro、lede 寫了卻沒套上去）
+def _flat(x):
+    if isinstance(x,str): yield x
+    elif isinstance(x,dict):
+        for v in x.values(): yield from _flat(v)
+    elif isinstance(x,list):
+        for v in x: yield from _flat(v)
+_pg=re.sub(r'\s+','',txt(S))
+for _f in [os.environ.get('LIVE_TEXT')]+[ROOT+'/gen/'+os.environ[k] for k in ['MV_TEXT','ADV_TEXT','GM_TEXT','INJ_TEXT','WK_TEXT'] if os.environ.get(k)]:
+    if not _f or not os.path.exists(_f if os.path.isabs(_f) else os.path.join(ROOT,_f)): continue
+    _j=json.load(open(_f if os.path.isabs(_f) else os.path.join(ROOT,_f)))
+    for _k,_v in (_j.items() if isinstance(_j,dict) else []):
+        if _k=='bcast': continue
+        for _x in _flat(_v):
+            _c=re.sub(r'\s+','',txt(_x))
+            if len(_c)>=8 and _c not in _pg: bad(20,f'{os.path.basename(_f)} 的 {_k} 沒有出現在頁面：{_c[:40]}…')
+
+# 21. 即時區塊（即時戰況、傷兵、建議、陣容、GM）裡不能出現「第 N 週對戰」等週次早於本週的即時用語（12/21：建議說明停在「第 8 週對戰」）
+if os.environ.get('WEEK'):
+    _W=int(os.environ['WEEK'])
+    for _id in ['week5','injuries','advice']:
+        for _w in re.findall(r'第 (\d+) 週(?:對戰|對 |即時)',txt(sec(_id))):
+            if int(_w)!=_W: bad(21,f'{_id} 出現「第 {_w} 週對戰／即時」，本週是第 {_W} 週')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（18 項全部通過）')
+print('verify OK（21 項全部通過）')

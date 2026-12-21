@@ -51,4 +51,6 @@ m=TX['method']
 sub1(r'(<li><b>數據</b>：).*?(</li>)',lambda x:x.group(1)+wrap(m['data'])+x.group(2),re.S)
 sub1(r'(<li><b>運氣</b>：).*?(</li>)',lambda x:x.group(1)+m['luck']+x.group(2),re.S)
 sub1(r'<li><b>第 \d+ 週勝率</b>：(.*?)</li>',lambda x:f'<li><b>第 {WEEK} 週勝率</b>：'+m['win']+'</li>',re.S)
+# 12/21：給各隊的建議說明「上方灰字是第 N 週對戰…」跟著換週
+s,_n=re.subn(r'上方灰字是第 \d+ 週對戰',f'上方灰字是第 {WEEK} 週對戰',s); assert _n==1
 open(P,'w').write(s); print('ok weeks',LAST,WEEK)
