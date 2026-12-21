@@ -38,12 +38,13 @@ def build(PAY, last):
     for s, lab in [('10s', '10 秒'), ('30s', '30 秒'), ('60s', '1 分鐘'), ('120s', '2 分鐘'), ('300s', '5 分鐘'), ('600s', '10 分鐘')]:
         add('time', s, '≥ ' + lab, M['report/time/' + s], R)
     for s in ['25', '50', '75', '100']: add('scroll', s, '捲到 ' + s + '%', M['report/scroll/' + s], R)
-    SEC = [('today', '今日前 10', 0), ('week5', '本週即時戰況', 1), ('injuries', '傷兵', 1), ('advice', '給各隊的建議', 1), ('roster', '陣容與球員', 1), ('history', '歷史分析', 0), ('gm', '最佳 GM', 0), ('week4', '上週回顧', 0), ('standings', '戰績與運氣', 0), ('notes', '聯盟觀察', 0), ('teams', '各隊點評', 0), ('tiers', '戰力分級（收合）', 0), ('heat', '九類熱度表（收合）', 0), ('matrix', '對戰矩陣（收合）', 0), ('method', '計算方式', 0)]
+    SEC = [('today', '今日前 10', 0), ('week5', '本週即時戰況', 1), ('injuries', '傷兵', 1), ('advice', '給各隊的建議', 1), ('roster', '陣容與球員', 1), ('history', '歷史分析', 0), ('gm', '最佳 GM', 0), ('gmtrend', 'GM 每週走勢（12/21 新增）', 0), ('week4', '上週回顧', 0), ('standings', '戰績與運氣', 0), ('notes', '聯盟觀察', 0), ('teams', '各隊點評', 0), ('tiers', '戰力分級（收合）', 0), ('heat', '九類熱度表（收合）', 0), ('matrix', '對戰矩陣（收合）', 0), ('method', '計算方式', 0)]
     for k, lab, tall in SEC: add('section', k, lab + ('（長章節，被低估）' if tall else ''), M['report/view/' + k], R)
     FEAT = [('player', '球員卡預覽（滑過）', M['report/player-open/hover']), ('playertap', '球員卡（手機點開）', M['report/player-open/tap']),
             ('range', '期間切換（各章節）', sump('report/range/')), ('fold', '展開收合章節', sum(v for k, v in M.items() if k.startswith('report/fold/') and k.endswith('open'))),
             ('matrix', '自由配對選隊（模擬對戰）', sump('report/select/fm')), ('h2h', '對戰矩陣點格子', sump('report/matrix/')), ('injf', '傷兵篩選', sump('report/injury-filter/')), ('nav', '章節目錄跳轉', sump('report/nav/')),
-            ('lang', '切換語言', sump('report/lang/')), ('toc', '手機目錄選單', sump('report/toc/')), ('out', '外連 Yahoo', sump('report/out/')), ('copy', '複製文字', sump('report/copy')), ('heatsort', '九類熱度表排序（12/18 新增）', sump('report/heat-sort/'))]
+            ('lang', '切換語言', sump('report/lang/')), ('toc', '手機目錄選單', sump('report/toc/')), ('out', '外連 Yahoo', sump('report/out/')), ('copy', '複製文字', sump('report/copy')), ('heatsort', '九類熱度表排序（12/18 新增）', sump('report/heat-sort/')),
+            ('gmtrend', 'GM 走勢互動（12/21 新增）', sump('report/gmtrend/')), ('l7range', '近期表現期間切換（12/21 新增）', sump('report/range/roster-l7/'))]
     for k, lab, n in FEAT: add('feature', k, lab, n, R)
     for g, pfx, base, top in [('player', 'report/player/', R, 12), ('injf', 'report/injury-filter/', R, 13), ('pick', 'fatool/pick/', FT, 10), ('range', 'report/range/', R, 20)]:
         for k, v in sorted([(k[len(pfx):], v) for k, v in M.items() if k.startswith(pfx)], key=lambda x: (-x[1], x[0]))[:top]:

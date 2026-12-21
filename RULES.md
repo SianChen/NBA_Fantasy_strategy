@@ -266,3 +266,5 @@
   - WK_TEXT 新增 tiers（四段說明）、notes_intro、notes（[大數字, 標題, 內文] ×5），每版重寫。
   - 近期表現加自己的期間按鈕（和區塊最上面同步）。verify 23（歷史區塊週數、表格＝live_hist）、24（近期表現按鈕、冷熱清單非空）。
 - 12/21 新增「最佳 GM 每週走勢」區（使用者要求）：gen/gmhist.py（data）＋ gen/patch_gmtrend.py（render）。紀律沒有歷史資料不算，戰績／實力／陣容／異動照 30:20:20:20 放大（使用者選）；陣容用目前名單＋交易紀錄倒推、gamelog 當天往前 14 天至少 4 場。縱軸名次／總分可切換（使用者選）。第 8 週重算值和 live 版陣容、異動一致性已比對（瑰骰陣容 34.8 vs 34.9）。WK_TEXT 新增 gmtrend（3 則重點）。英文 SVG 提示由 gen/en_fix.py 改寫。verify 25。
+- 事故 12（12/21）：近期表現按鈕、GM 每週走勢上線時沒加 GoatCounter 事件（違反 12/18 規則）。補上：report/range/roster-l7/<期間>、report/range/roster/<期間>、report/gmtrend/axis/<rank|tot>、report/gmtrend/team/<隊id>/<on|off>、report/gmtrend/line/<隊id>/<on|off>、章節曝光 report/view/gmtrend；gcdash/build_data.py 加對應指標。
+  - 新增 gen/gc_events.json 登記每個互動功能的事件前綴；verify 26 逐條檢查頁面 JS 和分析頁指標都有。新功能＝改 gc_events.json＋頁面埋點＋build_data.py，三樣都要。

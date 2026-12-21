@@ -68,7 +68,7 @@ for rk in OUT: print(rk,OUT[rk]['rows'][:4],OUT[rk]['top20'][:3],OUT[rk]['exc'])
 LAB={'w1':'近 7 天','w2':'近 14 天','w4':'近 30 天','all':'本季'}
 def pn(n,d,extra): return f'<span class="pn">{html.escape(n)}<span class="nba">{tmh(d["oc"])} · {extra}</span></span>'
 # 12/21：近期表現自己也放一排期間按鈕（和本區最上面那排同步）。之前只有區塊最上面有，使用者在下方切的是「聯盟前 20」那排，近期表現的冷熱一直停在「季初至今」
-blk='\n<div class="rrbar" role="group" aria-label="近期表現統計期間">'+''.join(f'<button type="button" data-rng="{k}" aria-pressed="{"true" if k=="w2" else "false"}">{t}</button>' for k,t in [('w1','最近一週'),('w2','最近兩週'),('w4','最近一個月'),('all','季初至今')])+'</div>\n'
+blk='\n<div class="rrbar" data-gc="l7" role="group" aria-label="近期表現統計期間">'+''.join(f'<button type="button" data-rng="{k}" aria-pressed="{"true" if k=="w2" else "false"}">{t}</button>' for k,t in [('w1','最近一週'),('w2','最近兩週'),('w4','最近一個月'),('all','季初至今')])+'</div>\n'
 for rk,key,TH,pk in RNG:
     own=[(n,d) for n,d in PD.items() if d.get('oc') and d[key] and d[key][0]>=TH and d[key][1]]
     own.sort(key=lambda x:-x[1][key][2])

@@ -1,0 +1,14 @@
+{"_說明": "每個互動功能的 GoatCounter 事件前綴（12/21 起登記）。新功能一定要加一行：page 是頁面 JS 裡要出現的字串，dash 是 gcdash/build_data.py 裡要出現的指標前綴。verify 第 26 項逐條檢查。",
+ "events": [
+  {"feature": "九類熱度表排序", "page": "heat-sort/", "dash": "report/heat-sort/"},
+  {"feature": "自由配對選隊", "page": "select/", "dash": "report/select/fm"},
+  {"feature": "對戰矩陣點格子", "page": "'matrix/'", "dash": "report/matrix/"},
+  {"feature": "各章節期間切換", "page": "'range/'", "dash": "report/range/"},
+  {"feature": "傷兵篩選", "page": "injury-filter/", "dash": "report/injury-filter/"},
+  {"feature": "球員卡", "page": "player-open/", "dash": "report/player-open/"},
+  {"feature": "近期表現期間按鈕（12/21）", "page": "roster-l7", "dash": "report/range/roster-l7/"},
+  {"feature": "GM 每週走勢縱軸切換（12/21）", "page": "gmtrend/axis/", "dash": "report/gmtrend/"},
+  {"feature": "GM 每週走勢突顯隊伍（12/21）", "page": "gmtrend/team/", "dash": "report/gmtrend/"},
+  {"feature": "GM 每週走勢點線條（12/21）", "page": "gmtrend/line/", "dash": "report/gmtrend/"},
+  {"feature": "GM 每週走勢章節曝光（12/21）", "page": "id=\"gmtrend\"", "dash": "'gmtrend'"}
+ ]}

@@ -25,9 +25,10 @@ def text_unapplied(s): return re.sub(r'(<p class="lede">).*?(</p>)',r'\1舊的�
 def adv_week(s): return s.replace('上方灰字是第 9 週對戰','上方灰字是第 8 週對戰',1)
 def no_meme(s): return re.sub(r'(<aside class="bcast".*?<p>).*?(</p>)',r'\1啞唬勝率 63.6%。\2',s,count=1,flags=re.S)
 def hist_stale(s): return s.replace('<span class="rngv on" data-rng="all">第 1–8 週','<span class="rngv on" data-rng="all">第 1–7 週')
-def l7_nobar(s): return s.replace('<div class="rrbar" role="group" aria-label="近期表現統計期間">','<div class="xx" role="group">',1)
+def l7_nobar(s): return s.replace('<div class="rrbar" data-gc="l7" role="group" aria-label="近期表現統計期間">','<div class="xx" role="group">',1)
 def gmt_drop(s): return re.sub(r'<polyline class="ln tm3"[^>]*/>','',s,count=1)
-CASES=[(card_pw,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14),(poole0,15),(inj_past,16),(title_date,17),(gm_rank,18),(today_stale,19),(text_unapplied,20),(adv_week,21),(no_meme,22),(hist_stale,23),(l7_nobar,24),(gmt_drop,25)]
+def gc_drop(s): return s.replace("ev('gmtrend/axis/'","ev('xx/'",1)
+CASES=[(card_pw,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14),(poole0,15),(inj_past,16),(title_date,17),(gm_rank,18),(today_stale,19),(text_unapplied,20),(adv_week,21),(no_meme,22),(hist_stale,23),(l7_nobar,24),(gmt_drop,25),(gc_drop,26)]
 for f,want in CASES:
     m=f(S); assert m!=S,f.__name__
     p=tempfile.mktemp(suffix='_selftest.html'); open(p,'w').write(m)

@@ -312,6 +312,13 @@ if os.environ.get('WEEK'):
         for _t,_d in _gh['teams'].items():
             if f'{_d["n"]} 第 {_L} 週：第 {_d["rank"][-1]} 名' not in _gs: bad(25,f'GM 走勢 {_d["n"]} 第 {_L} 週名次和資料不同')
 
+# 26. 每個互動功能都要有 GoatCounter 事件，而且分析頁要有對應指標（使用者 12/18 規則；12/21 新功能又漏加）。登記在 gen/gc_events.json
+_ge=json.load(open(ROOT+'/gen/gc_events.json'))['events']; _bd=open(ROOT+'/gcdash/build_data.py').read()
+for _e in _ge:
+    if _e['page'] not in S: bad(26,f'頁面沒有「{_e["feature"]}」的 GoatCounter 事件（{_e["page"]}）')
+    if _e['dash'] not in _bd: bad(26,f'gcdash/build_data.py 沒有「{_e["feature"]}」的指標（{_e["dash"]}）')
+if 'id="gmtrend"' in S and not re.search(r"ev\('gmtrend/axis/'",S): bad(26,'GM 走勢縱軸按鈕沒有 GoatCounter 事件')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（25 項全部通過）')
+print('verify OK（26 項全部通過）')

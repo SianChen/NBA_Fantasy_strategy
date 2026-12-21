@@ -74,7 +74,7 @@ JS='''<script>
     S.querySelectorAll('[data-t]').forEach(function(e){ if(e.classList.contains('gmtk')) e.setAttribute('aria-pressed', sel[e.getAttribute('data-t')]?'true':'false'); else e.classList.toggle('on', !!sel[e.getAttribute('data-t')]); });
   }
   S.querySelectorAll('.gmtk').forEach(function(b){ b.addEventListener('click',function(){ var t=b.getAttribute('data-t'); if(sel[t]) delete sel[t]; else sel[t]=1; paint(); }); });
-  S.querySelectorAll('.ln,.el').forEach(function(e){ e.style.cursor='pointer'; e.addEventListener('click',function(){ var t=e.getAttribute('data-t'); if(sel[t]) delete sel[t]; else sel[t]=1; paint(); }); });
+  S.querySelectorAll('.ln,.el').forEach(function(e){ e.style.cursor='pointer'; e.addEventListener('click',function(){ var t=e.getAttribute('data-t'); if(window.gcTrack) window.gcTrack('gmtrend/line/'+t+'/'+(sel[t]?'off':'on'),'GM 走勢點線條'); if(sel[t]) delete sel[t]; else sel[t]=1; paint(); }); });
 })();
 </script>'''
 sec=f'''<section class="sec" id="gmtrend">
