@@ -36,16 +36,7 @@ a=s.find('<section class="sec" id="standings">'); b=s.find('</section>',a)+len('
 s=s[:a]+WK['standings_html']+s[b:]
 # 歷史分析說明
 sub1(r'(<div class="histdiv" id="history"><h2>歷史分析</h2><p>).*?(</p>)',lambda m:m.group(1)+TX['history']+m.group(2),re.S)
-# 還沒重建的區塊：標註停在第 1–7 週
-NOTE=f'<p class="stale">這一區還停在第 1–7 週（10/20–12/13）：產生它的舊程式 12/17 遺失，第 {LAST} 週之後待重建。戰績、運氣與第 {LAST} 週請看上面的「實際戰績與運氣」與「第 {LAST} 週戰況回顧」。</p>'
-for sid in ['notes','teams','tiers','heat','matrix']:
-    i=s.find(f'id="{sid}"'); j=s.find('</header>',i)+len('</header>')
-    seg=s[j:j+600]
-    if seg.lstrip().startswith('<p class="stale">'):
-        k=s.find('</p>',j)+4; s=s[:j]+'\n  '+NOTE+s[k:]
-    else: s=s[:j]+'\n  '+NOTE+s[j:]
-for sid in ['tiers','heat','matrix']:
-    s=re.sub(rf'(id="{sid}"><details><summary><span class="sum-t">[^<]+</span><span class="sum-h">)[^<]*(</span>)',r'\g<1>停在第 7 週 · 點開\2',s,count=1)
+# 12/21：熱度表、矩陣、分級、各隊點評、聯盟觀察改由 history.py／patch_hist.py 重算到第 LAST 週，不再標「停在第 1–7 週」
 # 計算方式
 m=TX['method']
 sub1(r'(<li><b>數據</b>：).*?(</li>)',lambda x:x.group(1)+wrap(m['data'])+x.group(2),re.S)

@@ -15,5 +15,7 @@ for rk in ['w1','w2','w4','all']:
     exc=f'<p class="note exc">因場次不足排除：{R[rk]["exc"]}。</p>' if R[rk]['exc'] else ''
     sec=sec[:m.start()]+f'<div class="rngv{m.group(1) or ""}" data-rng="{rk}">{exc}<div class="scroll"><table class="ptab stx">'+sec[m.end():]
     j=sec.find('<tbody>',m.start())+7; k=sec.find('</tbody>',j); sec=sec[:j]+'\n'+R[rk]['top']+sec[k:]
-i=sec.find('<div class="rrv" data-rng="w1">',sec.find('<h3 class="l7h">')); j=sec.rfind('</section>'); sec=sec[:i]+R['l7']+'\n'+sec[j:]
+# 12/21：從「近期表現」說明之後整段換掉（含本段自己的期間按鈕）
+_h=sec.find('<h3 class="l7h">'); i=sec.find('</p>',_h)+4; j=sec.rfind('</section>'); sec=sec[:i]+R['l7']+'\n'+sec[j:]
+sec=sec.replace('期間跟著上方按鈕切換。','期間用下面這排按鈕切換（和本區最上面那排同步）。')
 s=s[:a]+sec+s[b:]; open(P,'w').write(s); print('ok')

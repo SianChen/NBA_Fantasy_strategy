@@ -276,6 +276,27 @@ if P==ROOT+'/index.html' and os.path.exists(ROOT+'/en/index.html'):
     _be=re.search(r'<aside class="bcast".*?<p>(.*?)</p>',open(ROOT+'/en/index.html').read(),re.S)
     if not _be or not any(m.lower() in txt(_be.group(1)).lower() for m in _mm['edition']['en']): bad(22,'英文轉播沒有本版梗（gen/memes.json edition.en）')
 
+# 23. 歷史區塊（熱度表、矩陣、分級、各隊點評、聯盟觀察）要算到第 WEEK-1 週（12/21：這幾區停在第 1–7 週一個多星期）
+if os.environ.get('WEEK'):
+    _L=int(os.environ['WEEK'])-1; _hj=json.load(open(ROOT+'/data/live_hist.json'))
+    if _hj['last']!=_L: bad(23,f'data/live_hist.json 算到第 {_hj["last"]} 週，應為第 {_L} 週')
+    for _id in ['heat','matrix','tiers','teams','notes']:
+        _sx=S[S.find(f'id="{_id}"'):]; _sx=_sx[:_sx.find('</details>') if _id in ('heat','matrix','tiers') else _sx.find('<section class="sec',10)]
+        if 'class="stale"' in _sx: bad(23,f'{_id} 還有「停在…」標註')
+        if _id in ('heat','matrix','tiers') and not re.search(rf'<span class="rngv on" data-rng="all">第 1–{_L} 週',_sx): bad(23,f'{_id} 季初至今標籤不是第 1–{_L} 週')
+    for _rk,_key,_id in [(r,k,i) for r in ['w1','w2','w4','all'] for k,i in [('heat','heat'),('mat','matrix')]]:
+        if _hj['per'][_rk][_key] not in S: bad(23,f'{_id} {_rk} 表格和 data/live_hist.json 不同')
+    _tk=re.findall(r'<p class="take">(\d+) 週戰績',S)
+    if len(_tk)!=12 or any(int(x)!=_L for x in _tk): bad(23,f'各隊點評 {len(_tk)} 張、週數 {set(_tk)}，應為 12 張第 {_L} 週')
+
+# 24. 近期表現（冷熱）：本段要有自己的期間按鈕，近 7／14／30 天的最熱、最冷清單都不能是空的（12/21：使用者切下方按鈕，冷熱一直停在「季初至今」）
+_l7=S[S.find('<h3 class="l7h">'):S.find('<div class="histdiv"')]
+if '<div class="rrbar"' not in _l7[:_l7.find('<div class="rrv"')]: bad(24,'近期表現沒有自己的期間按鈕')
+for _rk,_lb in [('w1','近 7 天'),('w2','近 14 天'),('w4','近 30 天')]:
+    for _hc in ['最熱','最冷']:
+        _m=re.search(rf'<h3>{_lb}{_hc}</h3>.*?<ol>(.*?)</ol>',_l7,re.S)
+        if not _m or _m.group(1).count('<li>')<3: bad(24,f'近期表現 {_lb}{_hc} 清單少於 3 人')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（22 項全部通過）')
+print('verify OK（24 項全部通過）')

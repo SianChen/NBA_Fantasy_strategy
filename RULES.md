@@ -260,3 +260,8 @@
 - 事故 8（12/21）：今日前 10、h1、og:title、lede 只在 12/17 的一次性 patch 更新過，render 一直沒套，12/19 起停在舊版；建議說明停在「第 8 週對戰」。已併入 patch_live／patch_weeks，verify 19（今日表格與 h1/og 日期）、20（本版手寫文字都要出現在頁面）、21（即時區塊週次）。
 - 事故 9（12/21）：22:00 讀完資料後到發布前，啞唬 22:01 加 Naji Marshall、唐粉 22:04 加 Isaiah Stewart，勝率 40.5%→63.6%、2.3%→29.3% 都沒反映。發布（push＋artifact）前一定要在 Yahoo 分頁跑 tools/tx_check.js，最新一筆比 txraw.txt 第一行新就重抓重產；讀取時間寫最後一次抓的時間。
 - 事故 10（12/21）：補人後重寫的轉播只剩數字，沒有嘴賤和流行梗。轉播每次改寫都要照 fantasy-weekly-broadcast／voice：先搜時事梗、判決→數據→補刀。本版梗登記在 gen/memes.json 的 edition（中英各至少一個），verify 第 22 項檢查轉播有用、而且沒和 used 重複；下一版開始前把 edition 併進 used。
+- 事故 11（12/21）：熱度表、對戰矩陣、戰力分級、各隊點評、聯盟觀察停在第 1–7 週（12/17 舊程式遺失）；近期表現（冷熱）只受區塊最上面那排按鈕控制，使用者切下方「聯盟前 20」那排時冷熱一直停在「季初至今」。
+  - 重建 gen/history.py（data 階段，從 data/weeks.txt 算到第 WEEK-1 週）＋ gen/patch_hist.py（render）。分級在 Roto 落差最大的三處切四段；同 Roto 依實際戰績排。
+  - gen/history_check.py：render 時用 HIST_LAST=7 重算，和 3987bbf 舊版逐格比對（只有第 6–7 週 CBC／唐粉同分的順序不同，已列為已知差異）。
+  - WK_TEXT 新增 tiers（四段說明）、notes_intro、notes（[大數字, 標題, 內文] ×5），每版重寫。
+  - 近期表現加自己的期間按鈕（和區塊最上面同步）。verify 23（歷史區塊週數、表格＝live_hist）、24（近期表現按鈕、冷熱清單非空）。
