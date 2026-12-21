@@ -322,6 +322,13 @@ for _e in _ge:
     if _e['dash'] not in _bd: bad(26,f'gcdash/build_data.py 沒有「{_e["feature"]}」的指標（{_e["dash"]}）')
 if 'id="gmtrend"' in S and not re.search(r"ev\('gmtrend/axis/'",S): bad(26,'GM 走勢縱軸按鈕沒有 GoatCounter 事件')
 
+# 27. 傷兵來源要是當天抓的：CBS 版本日期（UTC）不能早於讀取日前一天、不能是「和上一版同一份」，每列都要有當天官方報告欄（12/21：CBS 沿用前一版那份，Edwards 歸隊日、Herro／Holiday 傷因都過期）
+if os.environ.get('INJ_TODAY'):
+    _src=open(ROOT+'/data/raw/'+os.environ['RAW']+'/inj_src.tsv').read().splitlines()
+    _m=re.search(r'CBS（stored (\d+)/(\d+) ',_src[0]); _it=_dt.date.fromisoformat(os.environ['INJ_TODAY'])
+    if not _m or '和上一版同一份' in _src[0] or _dt.date(_it.year,int(_m.group(1)),int(_m.group(2)))<_it-_dt.timedelta(days=1): bad(27,f'傷兵 CBS 來源不是當天抓的：{_src[0][:60]}')
+    if any(len(l.split('\t'))<8 for l in _src[1:] if l.strip()): bad(27,'傷兵來源缺當天官方傷病報告欄（第 8 欄）')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（26 項全部通過）')
+print('verify OK（27 項全部通過）')

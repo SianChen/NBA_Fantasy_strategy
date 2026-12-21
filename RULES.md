@@ -269,3 +269,6 @@
 - 事故 12（12/21）：近期表現按鈕、GM 每週走勢上線時沒加 GoatCounter 事件（違反 12/18 規則）。補上：report/range/roster-l7/<期間>、report/range/roster/<期間>、report/gmtrend/axis/<rank|tot>、report/gmtrend/team/<隊id>/<on|off>、report/gmtrend/line/<隊id>/<on|off>、章節曝光 report/view/gmtrend；gcdash/build_data.py 加對應指標。
   - 新增 gen/gc_events.json 登記每個互動功能的事件前綴；verify 26 逐條檢查頁面 JS 和分析頁指標都有。新功能＝改 gc_events.json＋頁面埋點＋build_data.py，三樣都要。
 - 12/21：GM 走勢滑過線條時該隊加粗、其他線半透明（.hit 透明感應線 14px），GoatCounter report/gmtrend/hover/<隊id>（每隊每次造訪記一次）。patch_gmtrend 每次重寫整段樣式（之前只在第一次插入，新樣式沒套上，感應線變成黑色色塊；verify 25 已加檢查）。
+- 事故 13（12/21）：傷兵 CBS 來源沿用前一版那份（12/20 14:20 UTC），Edwards 歸隊日（GTD→最快 12/28）、Herro（背）、Holiday（肩）、Hyland（腳踝）傷因都過期。
+  - 每版都要重抓 CBS、ESPN，並查當天比賽的官方／球隊傷病報告（NBA injury report、各隊 injury report），逐一對 40 人；inj_src.tsv 第 8 欄＝當天官方報告（Out／Q／P／-），列 Out 的歸隊日至少算到隔天。
+  - verify 27：CBS 版本日期不得早於讀取日前一天、不得標「和上一版同一份」，每列要有第 8 欄。

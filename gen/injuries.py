@@ -29,7 +29,7 @@ for ln in open(RAW+'r23_rost.txt'):
     if cur and '|' in ln: q=ln.split('|'); SLOT[q[1]]=q[0]
 out=[]
 for r in rows:
-    s=SRC[r['n']]; _,cd,part,cst,ed,er,est=s
+    s=SRC[r['n']]; _,cd,part,cst,ed,er,est=s[:7]; off=s[7] if len(s)>7 else '-'   # 12/21：第 8 欄＝當天比賽的官方／球隊傷病報告
     dates=[]; bs=[]
     if cst.startswith('OUT:'):
         x=d(cst[4:]); dates.append(x)
@@ -46,6 +46,9 @@ for r in rows:
     if (est=='DTD' or est=='-') and not cst.startswith('OUT:'): ret=TODAY
     if len(dates)==2 and dates[0]==dates[1] and cst.startswith('OUT:') and est=='Out': bs=[f'CBS {cd}、ESPN {ed} 都預估最快 {f(ret)}']
     if cst=='-' and est=='-': bs=['CBS、ESPN 都沒有列出，只有 Yahoo 標示']
+    if off=='Out':
+        ret=max(ret,TODAY+dt.timedelta(days=1)); bs.append(f'{f(TODAY)} 官方傷病報告列缺陣')
+    elif off in ('Q','P'): bs.append(f'{f(TODAY)} 官方傷病報告列 {"questionable" if off=="Q" else "probable"}')
     ow=FULL.get(r['own'])
     if ow: owner=ow
     elif r['own']=='FA': owner='自由球員'

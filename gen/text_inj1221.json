@@ -1,9 +1,9 @@
 {
- "intro": "從 Yahoo 本季排名裡挑出有傷病標記（O、Q、P、OFS）的 NBA 球員，不論有沒有人持有，取排名前 40。歸隊時間對照 CBS Sports 和 ESPN（Rotowire）：CBS 是 12/21 讀到的版本（內容和前一版相同，多數更新到 12/19），ESPN 是 12/21 早上的版本（更新到 12/20）；兩邊取較晚的日期，只寫 game-time decision 或 day-to-day 的算下一個比賽日（12/21），寫到下個賽季的標成本季報銷。長條從 12/21 畫到 1/19，顏色分第 9 週（12/21–12/27）、第 10 週（12/28–1/3）和更晚。",
+ "intro": "從 Yahoo 本季排名裡挑出有傷病標記（O、Q、P、OFS）的 NBA 球員，不論有沒有人持有，取排名前 40。歸隊時間對照三個來源：CBS Sports（12/21 22:38 讀到的版本，多數更新到 12/20）、ESPN（Rotowire，12/21 早上的版本，更新到 12/20），以及 12/21 比賽的官方／球隊傷病報告。CBS、ESPN 取較晚的日期，只寫 game-time decision 或 day-to-day 的算下一個比賽日（12/21）；官方報告列 12/21 缺陣的，最快算到 12/22；寫到下個賽季的標成本季報銷。長條從 12/21 畫到 1/19，顏色分第 9 週（12/21–12/27）、第 10 週（12/28–1/3）和更晚。",
  "hl": [
   "<b>閃身步的先發格比急診室還擠</b>：5 人上榜，和叫爸爸並列最多，而且 Dillon Brooks（O，膝）照排 PF、Jakob Poeltl（O，腹斜肌，ESPN 預估 12/22）照排 C；Kawhi Leonard（2/26）、CJ McCollum（12/26）、Jalen Smith（12/23）在 IL。這兩格讓 GM 紀律分項直接歸零。",
   "<b>叫爸爸的 IL 住滿了</b>：Embiid（腳踝，ESPN 12/29）、Ty Jerome（1/3）、Caleb Wilson（1/2）三格全滿；Jalen Duren（O，大腿後側）只好排在 Util、Bones Hyland（Q）排在 G。開打前勝率 1.6%，傷兵名單比勝率還長。",
-  "<b>波波的 IL 住了三個主力</b>：Jalen Brunson（手腕，ESPN 12/23）、Tyrese Haliburton（1/9）、Myles Turner（1/12），第 9 週預估實力排行照樣第一，代表剩下的人夠用。另一邊 CBC 也有 4 人上榜，Anthony Edwards 預估 12/21 歸隊、Kyrie Irving（Q）12/22。",
-  "<b>名單換血</b>：Dončić、Curry、Anthony Davis 都從前一版名單消失。新面孔是 Embiid、Brunson、Jabari Smith Jr.（Q，腳踝，ESPN 12/23）；waiver 上的 Ajay Mitchell 被 ESPN 寫到下個賽季，可撿名單裡看到他直接跳過。"
+  "<b>波波的 IL 住了三個主力</b>：Jalen Brunson（手腕，12/21 官方報告缺陣，CBS、ESPN 都寫 12/23）、Tyrese Haliburton（1/9）、Myles Turner（1/12），第 9 週預估實力排行照樣第一，代表剩下的人夠用。CBC 也有 4 人上榜，最大的壞消息是 Anthony Edwards：CBS 從 game-time decision 改成最快 12/28，12/21 官方報告也列缺陣。",
+  "<b>名單換血</b>：Dončić、Curry、Anthony Davis 都從前一版名單消失，Dončić 12/21 已經從湖人傷病報告拿掉。新面孔是 Embiid、Brunson、Jabari Smith Jr.（Q，腳踝，ESPN 12/23）；Herro（背）和 Holiday（肩）這版終於有傷因，前者 12/21 缺陣、後者 questionable 照排 SG。waiver 上的 Ajay Mitchell CBS、ESPN 都寫到下個賽季，可撿名單裡看到他直接跳過。"
  ]
 }
