@@ -23,7 +23,8 @@ def gm_rank(s): return s.replace('實力 61 分排第 3','實力 61 分排第 5'
 def today_stale(s): return re.sub(r'(id="today".*?<tbody>)\s*<tr>.*?</tr>',r'\1',s,count=1,flags=re.S)
 def text_unapplied(s): return re.sub(r'(<p class="lede">).*?(</p>)',r'\1舊的導言\2',s,count=1,flags=re.S)
 def adv_week(s): return s.replace('上方灰字是第 9 週對戰','上方灰字是第 8 週對戰',1)
-CASES=[(card_pw,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14),(poole0,15),(inj_past,16),(title_date,17),(gm_rank,18),(today_stale,19),(text_unapplied,20),(adv_week,21)]
+def no_meme(s): return re.sub(r'(<aside class="bcast".*?<p>).*?(</p>)',r'\1啞唬勝率 63.6%。\2',s,count=1,flags=re.S)
+CASES=[(card_pw,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14),(poole0,15),(inj_past,16),(title_date,17),(gm_rank,18),(today_stale,19),(text_unapplied,20),(adv_week,21),(no_meme,22)]
 for f,want in CASES:
     m=f(S); assert m!=S,f.__name__
     p=tempfile.mktemp(suffix='_selftest.html'); open(p,'w').write(m)

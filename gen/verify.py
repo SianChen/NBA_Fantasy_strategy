@@ -264,6 +264,18 @@ if os.environ.get('WEEK'):
         for _w in re.findall(r'第 (\d+) 週(?:對戰|對 |即時)',txt(sec(_id))):
             if int(_w)!=_W: bad(21,f'{_id} 出現「第 {_w} 週對戰／即時」，本週是第 {_W} 週')
 
+# 22. 轉播一定要有本版的新梗（12/21：使用者第 N 次抱怨轉播沒有嘴賤＋流行梗）。gen/memes.json：edition 是本版梗，used 是之前用過的；
+#     中文轉播要含 edition.zh 至少一個、英文轉播要含 edition.en 至少一個，而且本版梗不能出現在 used 清單。發布後把本版梗併入 used。
+_mm=json.load(open(ROOT+'/gen/memes.json'))
+_bz=re.search(r'<aside class="bcast".*?<p>(.*?)</p>',S,re.S)
+_bz=txt(_bz.group(1)) if _bz else ''
+if not any(m in _bz for m in _mm['edition']['zh']): bad(22,'中文轉播沒有本版梗（gen/memes.json edition.zh）')
+for m in _mm['edition']['zh']+_mm['edition']['en']:
+    if m in _mm['used_zh']+_mm['used_en']: bad(22,f'本版梗「{m}」之前用過')
+if P==ROOT+'/index.html' and os.path.exists(ROOT+'/en/index.html'):
+    _be=re.search(r'<aside class="bcast".*?<p>(.*?)</p>',open(ROOT+'/en/index.html').read(),re.S)
+    if not _be or not any(m.lower() in txt(_be.group(1)).lower() for m in _mm['edition']['en']): bad(22,'英文轉播沒有本版梗（gen/memes.json edition.en）')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（21 項全部通過）')
+print('verify OK（22 項全部通過）')

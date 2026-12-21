@@ -1086,14 +1086,14 @@
 ],
 [
 "2026-12-17",
-"add",
-"Sam Hauser",
+"drop",
+"Jamison Battle",
 ""
 ],
 [
 "2026-12-17",
-"drop",
-"Jamison Battle",
+"add",
+"Sam Hauser",
 ""
 ],
 [
@@ -1516,20 +1516,14 @@
 ],
 [
 "2026-12-17",
-"drop",
-"Zach Edey",
-""
-],
-[
-"2026-12-17",
 "add",
 "DeMar DeRozan",
 ""
 ],
 [
-"2026-12-19",
+"2026-12-17",
 "drop",
-"Julian Strawther",
+"Zach Edey",
 ""
 ],
 [
@@ -1539,15 +1533,21 @@
 ""
 ],
 [
-"2026-12-21",
+"2026-12-19",
 "drop",
-"Buddy Hield",
+"Julian Strawther",
 ""
 ],
 [
 "2026-12-21",
 "add",
 "T.J. McConnell",
+""
+],
+[
+"2026-12-21",
+"drop",
+"Buddy Hield",
 ""
 ]
 ],
@@ -1932,14 +1932,14 @@
 ],
 [
 "2026-12-21",
-"drop",
-"Kris Murray",
+"add",
+"Kevin Huerter",
 ""
 ],
 [
 "2026-12-21",
-"add",
-"Kevin Huerter",
+"drop",
+"Kris Murray",
 ""
 ],
 [
@@ -2252,12 +2252,6 @@
 ],
 [
 "2026-12-19",
-"add",
-"John Collins",
-""
-],
-[
-"2026-12-19",
 "drop",
 "Joan Beringer",
 ""
@@ -2265,6 +2259,18 @@
 [
 "2026-12-19",
 "add",
+"John Collins",
+""
+],
+[
+"2026-12-19",
+"add",
+"Nic Claxton",
+""
+],
+[
+"2026-12-21",
+"drop",
 "Nic Claxton",
 ""
 ],
@@ -2272,12 +2278,6 @@
 "2026-12-21",
 "add",
 "Zaccharie Risacher",
-""
-],
-[
-"2026-12-21",
-"drop",
-"Nic Claxton",
 ""
 ],
 [
@@ -3302,14 +3302,14 @@
 ],
 [
 "2026-12-19",
-"drop",
-"Ja'Kobe Walter",
+"add",
+"Christian Braun",
 ""
 ],
 [
 "2026-12-19",
-"add",
-"Christian Braun",
+"drop",
+"Ja'Kobe Walter",
 ""
 ],
 [
