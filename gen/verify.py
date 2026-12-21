@@ -297,6 +297,21 @@ for _rk,_lb in [('w1','近 7 天'),('w2','近 14 天'),('w4','近 30 天')]:
         _m=re.search(rf'<h3>{_lb}{_hc}</h3>.*?<ol>(.*?)</ol>',_l7,re.S)
         if not _m or _m.group(1).count('<li>')<3: bad(24,f'近期表現 {_lb}{_hc} 清單少於 3 人')
 
+# 25. 最佳 GM 每週走勢：兩張圖（名次、總分）各 12 條線、每條 WEEK-1 個點，最後一週名次＝data/live_gmhist.json（12/21 新增）
+if os.environ.get('WEEK'):
+    _L=int(os.environ['WEEK'])-1; _gh=json.load(open(ROOT+'/data/live_gmhist.json'))
+    _gs=S[S.find('<section class="sec" id="gmtrend">'):]; _gs=_gs[:_gs.find('</section>')]
+    if not _gs: bad(25,'沒有「最佳 GM 每週走勢」區')
+    else:
+        if _gh['weeks'][-1]!=_L: bad(25,f'GM 走勢算到第 {_gh["weeks"][-1]} 週，應為第 {_L} 週')
+        for _k in ['rank','tot']:
+            _sv=re.search(rf'<svg[^>]*class="gmtsvg" data-k="{_k}".*?</svg>',_gs,re.S)
+            if not _sv: bad(25,f'GM 走勢少了 {_k} 圖'); continue
+            _pl=re.findall(r'<polyline class="ln tm(\d+)" data-t="\d+" points="([^"]+)"',_sv.group(0))
+            if len(_pl)!=12 or any(len(p.split())!=_L for _,p in _pl): bad(25,f'GM 走勢 {_k} 圖線條數 {len(_pl)}，或點數不是 {_L}')
+        for _t,_d in _gh['teams'].items():
+            if f'{_d["n"]} 第 {_L} 週：第 {_d["rank"][-1]} 名' not in _gs: bad(25,f'GM 走勢 {_d["n"]} 第 {_L} 週名次和資料不同')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（24 項全部通過）')
+print('verify OK（25 項全部通過）')
