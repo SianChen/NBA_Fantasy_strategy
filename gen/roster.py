@@ -4,7 +4,7 @@ sys.path.insert(0,os.path.dirname(__file__)); from mvlog import val
 ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.environ['RAW']+'/'
 SN={1:'叫爸爸',2:'功夫',3:'YUMA',4:'OH',5:'CBC',6:'啞唬',7:'唐粉',8:'TWCA',9:'金融',10:'閃身步',11:'波波',12:'瑰骰'}
 FULL={'叫爸爸🥵':1,'功夫肯尼':2,'YUMA':3,'OH MY GAWD 💅':4,'CBC':5,'啞唬奇摩管理員':6,'唐粉俱樂部':7,'TWCA Paladin':8,'金融監督管理委員會主委':9,'閃身步 蝦嘎啦嘎嘣':10,'波波維奇娶徒弟前妻':11,'瑰骰狠大':12}
-STAND={8:1,11:2,7:3,5:4,6:5,2:6,10:7,12:8,9:9,1:10,3:11,4:12}   # 第 1–7 週戰績名次（第 8 週打完前不變）
+import wkstand; STAND=wkstand.stand()   # 季初至今戰績名次（12/21 起由 data/weeks.txt 算）
 RNG=[('w1','L7',2,'S_AL7'),('w2','L14',4,'S_AL14'),('w4','L30',7,'S_AL30'),('all','S',10,'S_AS_2026')]
 H=open(ROOT+'/index.html').read()
 PD=json.loads(re.search(r'<script[^>]*id="pldata"[^>]*>(.*?)</script>',H,re.S).group(1))['D']

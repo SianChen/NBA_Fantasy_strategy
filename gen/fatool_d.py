@@ -49,13 +49,26 @@ for ln in open(RAW+'fa_per.txt'):
     fa.append([n,nb,pos,stt,lab,g7,s7,g14,s14])
 D['fa']=fa
 # 賽程、對戰
+# 12/21 換週：本週 NBA 賽程從 data/raw/<RAW>/sched_w<WEEK>.txt 重建（日|客|主），撿人模擬每日先發的日期都從這裡讀
+WEEK=int(os.environ['WEEK'])
+WB={8:('12/14','12/20',14,20),9:('12/21','12/27',21,27),10:('12/28','1/3',28,34)}
+AB={'Atlanta Hawks':'ATL','Brooklyn Nets':'BKN','Boston Celtics':'BOS','Charlotte Hornets':'CHA','Chicago Bulls':'CHI','Cleveland Cavaliers':'CLE','Dallas Mavericks':'DAL','Denver Nuggets':'DEN','Detroit Pistons':'DET','Golden State Warriors':'GSW','Houston Rockets':'HOU','Indiana Pacers':'IND','Los Angeles Clippers':'LAC','Los Angeles Lakers':'LAL','Memphis Grizzlies':'MEM','Miami Heat':'MIA','Milwaukee Bucks':'MIL','Minnesota Timberwolves':'MIN','New Orleans Pelicans':'NOP','New York Knicks':'NYK','Oklahoma City Thunder':'OKC','Orlando Magic':'ORL','Philadelphia 76ers':'PHI','Phoenix Suns':'PHX','Portland Trail Blazers':'POR','Sacramento Kings':'SAC','San Antonio Spurs':'SAS','Toronto Raptors':'TOR','Utah Jazz':'UTA','Washington Wizards':'WAS'}
+SF=RAW+f'sched_w{WEEK}.txt'
+if os.path.exists(SF):
+    sch={k:[] for k in AB.values()}
+    for ln in open(SF):
+        if ln.startswith('#') or not ln.strip(): continue
+        d,a_,h_=ln.strip().split('|'); sch[AB[a_]].append(int(d)); sch[AB[h_]].append(int(d))
+    D['sch']={k:sorted(v) for k,v in sch.items()}; D['wk']=f'{WB[WEEK][0]}–{WB[WEEK][1]}'
+assert D['wk']==f'{WB[WEEK][0]}–{WB[WEEK][1]}', 'fatool 賽程不是本週'
 D['sch']={k:[d for d in v if d>=FROMD] for k,v in D['sch'].items()}
+assert any(D['sch'].values()), '本週剩餘賽程是空的（12/14 事故）'
 LD=json.load(open(ROOT+'/data/live_D.json'))['t']
 mx={}
 for a,x in LD.items():
     b=str(x['op']); y=LD[b]
     mx[a]=dict(o=int(b),sa=x['sa'],sb=y['sa'],fa=x['f'],fb=y['f'],ra=x['rem'],rb=y['rem'],rem=x['rem']+y['rem'],tot=x['tot']+y['tot'])
 D['mx']={k:mx[k] for k in D['mx']} if set(D['mx'])<=set(mx) else mx
-D['date']=READ; D['tbd']=f'第 8 週美東 12/14 開打，剩 12/{FROMD}–12/20 {21-FROMD} 天'
+D['date']=READ; ED=WB[WEEK][3]; D['tbd']=f'第 {WEEK} 週美東 {WB[WEEK][0]} 開打，剩 12/{FROMD}–12/{ED} {ED+1-FROMD} 天'
 s=s[:i]+'const D='+json.dumps(D,ensure_ascii=False,separators=(',',':'))+s[j:]
 open(P,'w').write(s); print('teams',[len(t['p']) for t in D['teams']],'fa',len(fa))

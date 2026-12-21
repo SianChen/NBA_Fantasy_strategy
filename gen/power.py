@@ -3,7 +3,9 @@ import json,sys,re
 sys.path.insert(0,'gen'); from model import cv,probs
 D=json.load(open('data/live_D.json'))
 T={int(k):v for k,v in D['t'].items()}
-WK=sys.argv[1] if len(sys.argv)>1 else '8'
+import os
+WK=os.environ['WEEK']
+PRE=all(abs(x)<1e-9 for t in T for x in T[t]['sa'])   # 開打前：目前累計全是 0，只放預估終值
 def score(key):
     V={t:cv(T[t][key]) for t in T}; out={}
     for t in T:
@@ -32,18 +34,19 @@ def ol(sc,kind):
         L.append(f'<li><span class="pn"><span class="tm tm{t}">{T[t]["n"]}</span></span><span class="trk"><i style="width:{sc[t]/9*100:.1f}%"></i></span><b class="num">{sc[t]:.2f}</b><span class="res {cls}">{lab}</span></li>')
     return '\n'.join(L)
 cur,prj=score('sa'),score('f')
-html=f'''<!--power8--><style>.pow2{{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));margin-top:.9rem}}.pow2 .power li{{grid-template-columns:3.4rem minmax(0,1fr) 2.6rem 5.2rem}}.pow2 .res{{white-space:nowrap}}</style>
-<div class="pow2" id="power{WK}">
-    <section class="power">
+CURSEC='' if PRE else f'''    <section class="power" data-k="sa">
       <h3>第 {WK} 週實力排行：目前累計</h3>
       <p>本週到目前為止的累計數據，逐類和其他 11 隊比，平均贏幾類（滿分 9，平手算半類）。各隊已賽場次不同，場次多的隊伍在累計類占便宜。右欄是目前和對手的比分。</p>
       <ol>
 {ol(cur,'cur')}
       </ol>
-    </section>
-    <section class="power">
-      <h3>第 {WK} 週實力排行：預估終值</h3>
-      <p>目前累計加上剩餘場次 × 每場產量（和上面勝率同一套模型），預估打完整週後再逐類和其他 11 隊比，平均贏幾類。右欄是本週勝率。</p>
+    </section>'''
+html=f'''<!--power8--><style>.pow2{{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));margin-top:.9rem}}.pow2 .power li{{grid-template-columns:3.4rem minmax(0,1fr) 2.6rem 5.2rem}}.pow2 .res{{white-space:nowrap}}</style>
+<div class="pow2" id="power{WK}">
+{CURSEC}
+    <section class="power" data-k="f">
+      <h3>第 {WK} 週實力排行：預估終值{'（開打前）' if PRE else ''}</h3>
+      <p>{'還沒開打，目前累計全是 0，這張只看剩餘場次 × 每場產量' if PRE else '目前累計加上剩餘場次 × 每場產量'}（和上面勝率同一套模型），預估打完整週後再逐類和其他 11 隊比，平均贏幾類。右欄是本週勝率。</p>
       <ol>
 {ol(prj,'prj')}
       </ol>

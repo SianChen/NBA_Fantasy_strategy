@@ -62,8 +62,9 @@ def score(key):
 pw2=re.search(r'<div class="pow2".*?<!--/power8-->',S,re.S)
 if not pw2: bad(5,'找不到本週實力排行')
 else:
-    blocks=re.findall(r'<ol>(.*?)</ol>',pw2.group(0),re.S)
-    for blk,key in zip(blocks,['sa','f']):
+    blocks=re.findall(r'<section class="power" data-k="(sa|f)">.*?<ol>(.*?)</ol>',pw2.group(0),re.S)
+    if not any(k=='f' for k,_ in blocks): bad(5,'本週實力排行缺預估終值')
+    for key,blk in blocks:
         want=score(key)
         for tid,v in re.findall(r'class="tm tm(\d+)".*?<b class="num">([\d.]+)</b>',blk):
             if abs(float(v)-want[int(tid)])>0.006: bad(5,f'實力排行（{key}）{SN[int(tid)]} {v}，重算 {want[int(tid)]:.2f}')
@@ -217,6 +218,19 @@ if rd:
         _t=re.search(r'<title>(\d{4}/\d\d/\d\d)',open(_p).read())
         if not _t or _t.group(1)!=rd[:10]: bad(17,f'{os.path.relpath(_p,ROOT)} 標題日期 {_t and _t.group(1)}，應為 {rd[:10]}')
 
+# 18. 最佳 GM 點評裡「戰績／實力／陣容／異動／紀律 N（分）排第 K」的名次要等於表格裡該分項的排名（12/21：功夫實力 61 第 3 被寫成第 4、CBC 戰績 60 第 3 被寫成第 4）
+_gm=re.findall(r'<tr><td class="num">\d+</td>.*?</tr>',S[S.find('class="gmtab"'):],re.S)
+_rows=[]
+for _r in _gm:
+    _v=[int(x) for x in re.findall(r'<td class="num hm"[^>]*>(\d+)</td>',_r)]
+    _x=re.search(r'<span class="gmx">(.*?)</span></td>',_r,re.S)
+    if len(_v)==5 and _x: _rows.append((_v,txt(_x.group(1))))
+_K=['戰績','實力','陣容','異動','紀律']
+for _v,_t in _rows:
+    for _k,_n,_rk in re.findall(r'(戰績|實力|陣容|異動|紀律) (\d+)(?: 分)?排第 (\d+)',_t):
+        _i=_K.index(_k); _real=1+sum(1 for w,_ in _rows if w[_i]>_v[_i])
+        if int(_n)!=_v[_i] or int(_rk)!=_real: bad(18,f'GM 點評「{_k} {_n} 排第 {_rk}」，表格是 {_v[_i]} 分、第 {_real}')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（17 項全部通過）')
+print('verify OK（18 項全部通過）')

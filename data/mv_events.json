@@ -347,6 +347,12 @@
 "drop",
 "Ajay Mitchell",
 ""
+],
+[
+"2026-12-21",
+"add",
+"Bennett Stirtz",
+""
 ]
 ],
 "2": [
@@ -715,6 +721,24 @@
 "drop",
 "Duncan Robinson",
 ""
+],
+[
+"2026-12-21",
+"drop",
+"Caleb Martin",
+""
+],
+[
+"2026-12-21",
+"add",
+"Zach Edey",
+""
+],
+[
+"2026-12-21",
+"add",
+"Jake LaRavia",
+""
 ]
 ],
 "3": [
@@ -1074,14 +1098,14 @@
 ],
 [
 "2026-12-17",
-"add",
-"Saddiq Bey",
+"drop",
+"Anthony Black",
 "trade"
 ],
 [
 "2026-12-17",
-"drop",
-"Anthony Black",
+"add",
+"Saddiq Bey",
 "trade"
 ],
 [
@@ -1504,14 +1528,26 @@
 ],
 [
 "2026-12-19",
+"add",
+"Jalen Green",
+""
+],
+[
+"2026-12-19",
 "drop",
 "Julian Strawther",
 ""
 ],
 [
-"2026-12-19",
+"2026-12-21",
+"drop",
+"Buddy Hield",
+""
+],
+[
+"2026-12-21",
 "add",
-"Jalen Green",
+"T.J. McConnell",
 ""
 ]
 ],
@@ -1887,6 +1923,30 @@
 "drop",
 "Dominick Barlow",
 ""
+],
+[
+"2026-12-21",
+"drop",
+"Isaiah Jackson",
+""
+],
+[
+"2026-12-21",
+"drop",
+"Kris Murray",
+""
+],
+[
+"2026-12-21",
+"add",
+"Kevin Huerter",
+""
+],
+[
+"2026-12-21",
+"add",
+"Jamison Battle",
+""
 ]
 ],
 "7": [
@@ -2201,6 +2261,18 @@
 "add",
 "Nic Claxton",
 ""
+],
+[
+"2026-12-21",
+"drop",
+"Nic Claxton",
+""
+],
+[
+"2026-12-21",
+"add",
+"Zaccharie Risacher",
+""
 ]
 ],
 "8": [
@@ -2490,6 +2562,12 @@
 "2026-12-20",
 "drop",
 "Matisse Thybulle",
+""
+],
+[
+"2026-12-21",
+"add",
+"Kon Knueppel",
 ""
 ]
 ],
@@ -2814,14 +2892,14 @@
 ],
 [
 "2026-12-17",
-"drop",
-"Saddiq Bey",
+"add",
+"Anthony Black",
 "trade"
 ],
 [
 "2026-12-17",
-"add",
-"Anthony Black",
+"drop",
+"Saddiq Bey",
 "trade"
 ],
 [
@@ -2850,14 +2928,14 @@
 ],
 [
 "2026-12-20",
-"add",
-"Keaton Wagler",
+"drop",
+"Morez Johnson Jr.",
 ""
 ],
 [
 "2026-12-20",
-"drop",
-"Morez Johnson Jr.",
+"add",
+"Keaton Wagler",
 ""
 ]
 ],
@@ -3221,6 +3299,12 @@
 "drop",
 "Ja'Kobe Walter",
 ""
+],
+[
+"2026-12-21",
+"add",
+"Max Strus",
+""
 ]
 ],
 "11": [
@@ -3516,6 +3600,18 @@
 "2026-12-20",
 "add",
 "Khaman Maluach",
+""
+],
+[
+"2026-12-21",
+"drop",
+"Goga Bitadze",
+""
+],
+[
+"2026-12-21",
+"add",
+"Julian Champagnie",
 ""
 ]
 ],

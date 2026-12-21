@@ -4,7 +4,7 @@ ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.envi
 TODAY=dt.date.fromisoformat(os.environ['INJ_TODAY']); SPAN=29  # 長條從 TODAY 畫 29 天
 SN={'叫爸爸':1,'功夫':2,'YUMA':3,'OH':4,'CBC':5,'啞唬':6,'唐粉':7,'TWCA':8,'金融':9,'閃身步':10,'波波':11,'瑰骰':12}
 FULL={'叫爸爸🥵':'叫爸爸','功夫肯尼':'功夫','YUMA':'YUMA','OH MY GAWD 💅':'OH','CBC':'CBC','啞唬奇摩管理員':'啞唬','唐粉俱樂部':'唐粉','TWCA Paladin':'TWCA','金融監督管理委員會主委':'金融','閃身步 蝦嘎啦嘎嘣':'閃身步','波波維奇娶徒弟前妻':'波波','瑰骰狠大':'瑰骰'}
-PART={'achilles':'阿基里斯腱','head':'頭部','oblique':'腹斜肌','elbow':'手肘','knee':'膝','leg':'腿','ankle':'腳踝','hamstring':'大腿後側','illness':'生病','rest':'輪休','calf':'小腿','hand':'手','back':'背','finger':'手指','foot':'腳','groin':'鼠蹊','lower leg':'小腿','shoulder':'肩','personal':'個人因素','abdomen':'腹部','shin':'脛骨','adductor':'內收肌','unknown':'未說明'}
+PART={'achilles':'阿基里斯腱','head':'頭部','oblique':'腹斜肌','elbow':'手肘','knee':'膝','leg':'腿','ankle':'腳踝','hamstring':'大腿後側','illness':'生病','rest':'輪休','calf':'小腿','hand':'手','back':'背','finger':'手指','foot':'腳','groin':'鼠蹊','lower leg':'小腿','shoulder':'肩','personal':'個人因素','abdomen':'腹部','shin':'脛骨','adductor':'內收肌','unknown':'未說明','wrist':'手腕','-':'未說明'}
 def d(s):  # 季中日期：1–5 月是 2027；6 月以後若早於讀取日 60 天以上（CBS 用「至少到 10/1」表示本季報銷），算下一季
     m,dd=map(int,s.split('/')); x=dt.date(2027 if m<6 else 2026,m,dd)
     return x.replace(year=2027) if x<TODAY-dt.timedelta(days=60) else x
@@ -56,7 +56,7 @@ for r in rows:
     elif sl=='BN': tail='在板凳。'
     elif sl: tail=f'排在先發 {sl}。'
     elif owner=='waiver': tail=f'在 waiver（{r["own"][3:-1].replace("Dec ","12/")} 清空）。'
-    w=week(ret); cls='lo' if w==8 else 'mid' if w==9 else 'hi'
+    w=week(ret); W0=week(TODAY); cls='lo' if w==W0 else 'mid' if w==W0+1 else 'hi'   # 12/21：本週／下週跟著讀取日
     wd=max(1.2,min(100,(ret-TODAY).days/SPAN*100))
     st=r['st'].lower() if r['st'] in('O','Q','D') else 'o'
     lab=f'{tm(owner)}' if ow else owner

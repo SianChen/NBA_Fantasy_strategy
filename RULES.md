@@ -248,3 +248,12 @@
 - GoatCounter 匯出腳本存檔在 tools/gc_export.js，流程見 tools/gc_fetch.md（以前只留在對話裡，12/20 重建）。
 - 事故 7：分頁標題停在「2026/12/19 週報」。patch_live 依 READ_AT 改標題；verify 第 17 項（中英文標題日期＝讀取日，selftest title_date）。
 - env 檔：gen/env1220.sh（VERIFY_PREV=4b78f0b）。
+
+## 換週流程（12/21 建立）
+- 週一換週：把上週終局逐類數據加進 data/weeks.txt（Yahoo 各週對戰頁，去掉千分位），存 data/raw/<日>/w<N>_final.txt、sched_w<N+1>.txt（basketball-reference 賽程）、standings_yahoo.txt。
+- env 設 WEEK=<新週>；live.py 依 weeks.txt 更新本季每場產量（GP7_old＋之後各週 Yahoo Games Played）。
+- gen/weeks.py 產實際戰績與運氣（4 期）、上週回顧卡、GM 戰績／實力；gen/wkstand.py 給 roster/advice 用的戰績名次。
+- 文字檔多一個 WK_TEXT（review 4 則、history、method.data/luck/win），render 由 patch_weeks.py 套用。
+- 熱度表、矩陣、分級、各隊點評、聯盟觀察仍停在第 1–7 週，頁面有標註。
+- 開打前（0-0-9）：實力排行只顯示預估終值，戰況重點和轉播不寫比分。
+- verify 第 18 項：GM 點評寫「X N 排第 K」要和表格一致。

@@ -28,9 +28,25 @@ for t in FD['teams']:
     d=ID['t'][str(t['id'])]; pg=[(f-a)/d['rem'] for f,a in zip(d['f'],d['sa'])]
     l=top13([(p[3] if p[4]==1 else 'O',p[7],p[8]) for p in t['p']])
     SEAS[t['id']]=[(pg[k]-0.6*l[k])/0.4 for k in range(11)]
+# 12/21 換週：本季每場產量＝（前七週總量＋第 8 週以後各週總量）÷（前七週場數＋之後各週 Yahoo 已賽場數）。
+# 前七週總量＝基準版每場產量 × 基準版用的前七週場數（舊戰績表「季初至今」出賽欄），各週總量讀 data/weeks.txt。
+WEEK=int(os.environ['WEEK'])
+GP7={8:326,11:323,7:321,5:323,6:298,2:314,10:311,9:315,12:290,1:312,3:320,4:302}
+if WEEK>8:
+    ADD={t:[0.0]*11 for t in GP7}; AG={t:0 for t in GP7}
+    for ln in open(ROOT+'/data/weeks.txt'):
+        if ln.startswith('#') or not ln.strip(): continue
+        p=ln.strip().split('|'); w=int(p[0][1:])
+        if not 8<=w<WEEK: continue
+        a,b=map(int,p[1].split(',')); g=list(map(int,p[2].split(',')))
+        for t,st_,gg in ((a,p[3],g[1]),(b,p[4],g[3])):
+            v=[float(x) for x in st_.replace('/',' ').split()]; ADD[t]=[x+y for x,y in zip(ADD[t],v)]; AG[t]+=gg
+    for t in GP7:
+        SEAS[t]=[(SEAS[t][k]*GP7[t]+ADD[t][k])/(GP7[t]+AG[t]) for k in range(11)]
+    assert all(AG[t]>0 for t in GP7), '第 8 週以後的週資料缺'
 # 本次資料
-def pst(x):
-    a=x.replace('/',' ').split(); return [float(v) for v in a] if len(a)==11 else None
+def pst(x):  # 開打前 Yahoo 顯示「-/-」與「-」，當 0（12/14 規則）
+    a=x.replace('/',' ').split(); return [0.0 if v=='-' else float(v) for v in a] if len(a)==11 else None
 P14={}
 for ln in open(R+'/per.txt'):
     k,n,g,raw=ln.rstrip('\n').split('|')

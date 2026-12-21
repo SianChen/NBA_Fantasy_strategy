@@ -12,7 +12,7 @@ for i,t in enumerate(G['order']):
     t=int(t); k=str(t); g=G['G'][k]; pv=G['PREV'][k]; st=G['ST'][k]; tot=g['tot']; n=SN[t]
     d=pv['rank']-(i+1); dt=round(tot-pv['tot'])
     rk=(f'<span class="rkup" aria-label="上升 {d} 名">▲{d}</span>' if d>0 else f'<span class="rkdn" aria-label="下降 {-d} 名">▼{-d}</span>' if d<0 else '<span class="rk0" aria-label="名次不變">–</span>')+f'<small>上次第 {pv["rank"]}・總分 {dt:+d}'.replace('-','−')+'</small>'
-    wk=st['wk']; spk=f'<span class="spk" aria-label="第 1–8 週每週加入人數 {"、".join(map(str,wk))}">'+''.join(f'<i style="height:{min(c,4)/4*100:.0f}%" title="第 {j+1} 週 {c} 人"></i>' for j,c in enumerate(wk))+'</span>'
+    wk=st['wk']; spk=f'<span class="spk" aria-label="第 1–{len(wk)} 週每週加入人數 {"、".join(map(str,wk))}">'+''.join(f'<i style="height:{min(c,4)/4*100:.0f}%" title="第 {j+1} 週 {c} 人"></i>' for j,c in enumerate(wk))+'</span>'
     sty,cm=TX['sty'][n]
     net=f'{st["net"]:+.1f}'
     tr+=(f'<tr><td class="num">{i+1}</td><td class="rkc">{rk}</td><th scope="row" class="stk"><span class="tm tm{t}">{n}</span></th><td class="gmt"><span class="gtrk"><i style="width:{tot:.1f}%"></i></span><b class="num">{round(tot)}</b></td>'
@@ -20,6 +20,6 @@ for i,t in enumerate(G['order']):
 a=s.find('id="gm"'); b=s.find('</section>',a); sec=s[a:b]
 sec=re.sub(r'\s*<p class="stale">.*?</p>','',sec,count=1,flags=re.S)
 sec=re.sub(r'<p class="intro">.*?</p>',lambda m:'<p class="intro">'+TX['intro']+'</p>',sec,count=1,flags=re.S)
-sec=sec.replace('較 12/14','較 12/16')
+sec=re.sub(r'較 12/\d+ (?:中午|晚上)?','較上一版',sec)
 j=sec.find('<tbody>')+7; k=sec.find('</tbody>',j); sec=sec[:j]+'\n'+tr+'      '+sec[k:]
 s=s[:a]+sec+s[b:]; open(P,'w').write(s); print('ok')

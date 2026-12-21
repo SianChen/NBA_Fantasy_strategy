@@ -4,7 +4,7 @@ sys.path.insert(0,os.path.dirname(__file__)); from mvlog import val,zs; from mod
 ROOT=os.path.join(os.path.dirname(__file__),'..'); P=ROOT+'/index.html'; S=open(P).read()
 SN={1:'叫爸爸',2:'功夫',3:'YUMA',4:'OH',5:'CBC',6:'啞唬',7:'唐粉',8:'TWCA',9:'金融',10:'閃身步',11:'波波',12:'瑰骰'}
 CS=['FG%','FT%','三分','得分','籃板','助攻','抄截','阻攻','失誤']
-STAND={8:1,11:2,7:3,5:4,6:5,2:6,10:7,12:8,9:9,1:10,3:11,4:12}
+import wkstand; STAND=wkstand.stand()   # 季初至今戰績名次（12/21 起由 data/weeks.txt 算）
 PD=json.loads(re.search(r'<script[^>]*id="pldata"[^>]*>(.*?)</script>',S,re.S).group(1))['D']
 R=json.load(open(ROOT+'/data/live_roster.json')); CR={next(k for k,v in SN.items() if v==r[0]):r[5] for r in R['w2']['rows']}
 LD=json.load(open(ROOT+'/data/live_D.json'))
@@ -39,7 +39,7 @@ for t in sorted(SN,key=lambda t:STAND[t]):
     mine=[(n,d) for n,d in PD.items() if d.get('oc')==t and d['sl'] not in('IL','IL+') and d['L14'][1] and d['L14'][0]>=4]
     mine.sort(key=lambda x:x[1]['L14'][2])
     INFO[SN[t]]=dict(pw=round(pw*100,1),sc=sc,need=[(CS[k],CR[t][k]) for k in nd],ps=[round(p*100) for p in r['ps']],pick=best[0],pz=[(CS[k],round(bz[k],1)) for k in nd],drop=[(n,round(d['L14'][2],1),round(d['S'][2],1) if d['S'][2] is not None else None) for n,d in mine[:3]],rem=(x['rem'],y['rem']),op=SN[o])
-    INFO[SN[t]]['hdr']=f'<article class="adv">\n  <header><span class="crk num">{STAND[t]}</span><h3>{tmh(t,True)}</h3><span class="tag">{tag}</span></header>\n  <p class="advm num">第 8 週對 {tmh(o)} · 目前 {sc} · 已賽 {x["pl"]}/{x["tot"]} 對 {y["pl"]}/{y["tot"]} 場 · 預估勝率 {round(pw*100)}%</p>\n'
-json.dump(dict(rows=rows,info=INFO,fa=[(n,round(d['L14'][2],1),d['o']) for n,d in FA[:10]]),open(ROOT+'/data/live_advice.json','w'),ensure_ascii=False,indent=0)
+    INFO[SN[t]]['hdr']=f'<article class="adv">\n  <header><span class="crk num">{STAND[t]}</span><h3>{tmh(t,True)}</h3><span class="tag">{tag}</span></header>\n  <p class="advm num">第 {os.environ['WEEK']} 週對 {tmh(o)} · 目前 {sc} · 已賽 {x["pl"]}/{x["tot"]} 對 {y["pl"]}/{y["tot"]} 場 · 預估勝率 {round(pw*100)}%</p>\n'
+json.dump(dict(rows=rows,info=INFO,fa=[(n,round(d['L14'][2],1),d['o']) for n,d in FA[:10]],fa_all=[(n,round(d['L14'][2],1),d['o'],d['L14'][0],d['L7'][0],round(d['L7'][2],1)) for n,d in FA]),open(ROOT+'/data/live_advice.json','w'),ensure_ascii=False,indent=0)
 for k,v in INFO.items(): print(k,{kk:vv for kk,vv in v.items() if kk!='hdr'})
 print([ (n,round(d['L14'][2],1),d['o']) for n,d in FA[:10]])
