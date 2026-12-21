@@ -724,14 +724,14 @@
 ],
 [
 "2026-12-21",
-"drop",
-"Caleb Martin",
+"add",
+"Zach Edey",
 ""
 ],
 [
 "2026-12-21",
-"add",
-"Zach Edey",
+"drop",
+"Caleb Martin",
 ""
 ],
 [
@@ -1086,14 +1086,14 @@
 ],
 [
 "2026-12-17",
-"drop",
-"Jamison Battle",
+"add",
+"Sam Hauser",
 ""
 ],
 [
 "2026-12-17",
-"add",
-"Sam Hauser",
+"drop",
+"Jamison Battle",
 ""
 ],
 [
@@ -1528,14 +1528,14 @@
 ],
 [
 "2026-12-19",
-"add",
-"Jalen Green",
+"drop",
+"Julian Strawther",
 ""
 ],
 [
 "2026-12-19",
-"drop",
-"Julian Strawther",
+"add",
+"Jalen Green",
 ""
 ],
 [
@@ -1947,6 +1947,12 @@
 "add",
 "Jamison Battle",
 ""
+],
+[
+"2026-12-21",
+"add",
+"Naji Marshall",
+""
 ]
 ],
 "7": [
@@ -2272,6 +2278,12 @@
 "2026-12-21",
 "drop",
 "Nic Claxton",
+""
+],
+[
+"2026-12-21",
+"add",
+"Isaiah Stewart",
 ""
 ]
 ],
@@ -2928,14 +2940,14 @@
 ],
 [
 "2026-12-20",
-"drop",
-"Morez Johnson Jr.",
+"add",
+"Keaton Wagler",
 ""
 ],
 [
 "2026-12-20",
-"add",
-"Keaton Wagler",
+"drop",
+"Morez Johnson Jr.",
 ""
 ]
 ],

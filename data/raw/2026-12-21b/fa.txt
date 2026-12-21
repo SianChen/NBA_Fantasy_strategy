@@ -1,0 +1,75 @@
+S|Duncan Robinson|DET SG,SF||W (Dec 22)|21|71|42%|4.7 11 2.8 3.2 3.3 15.4 2 2.3 1.1 0.2 1
+S|Matisse Thybulle|LAL SG,SF|Q|W (Dec 23)|27|76|24%|2.4 5.4 0.5 0.6 1.4 6.7 2.4 1 2.3 0.8 1
+S|Justin Champagnie|WAS SF,PF|O|FA|4|95|2%|3 5 0.8 0.8 0.5 7.3 7.5 1.3 0.5 0.5 0
+S|Ajay Mitchell|OKC PG,SG,SF|OFS|W (Dec 22)|25|109|36%|6.8 13.8 2.6 3.2 1 17.2 3.5 4 1 0.3 1.7
+S|De'Anthony Melton|GSW PG,SG|O|FA|24|114|16%|3.2 8.3 1.3 1.6 2.3 10 3.8 3.2 1.5 0.6 1.9
+S|Dominick Barlow|PHI PF,C|P|W (Dec 22)|10|119|5%|4.2 6.5 0.3 0.7 0.2 8.9 4.9 0.6 0.8 1.2 0.5
+S|Collin Gillespie|PHX PG,SG|O|FA|25|121|36%|3.7 8.6 0.8 1 2.3 10.4 3.3 3.9 1.4 0.1 1.7
+S|Jalen Williams|OKC SF,PF|O|FA|3|122|39%|5 13 2.7 3.3 1 13.7 4.7 3.3 1.3 0.7 1.3
+S|Derrick Jones Jr.|DEN SF,PF||FA|25|126|17%|4 7.4 1.4 2.2 1.5 10.9 4.4 1.1 1.1 0.8 1.1
+S|Caleb Martin|DAL SF,PF||W (Dec 24)|20|128|7%|2.5 5.4 0.4 0.4 1.2 6.5 3.4 2.9 1.3 0.2 0.7
+S|Buddy Hield|CHI SG,SF||W (Dec 23)|26|129|14%|3.8 7.6 0.4 0.5 2.5 10.5 3.3 2.1 0.8 0.2 1.2
+S|Jordan Goodwin|PHX PG,SG||FA|24|130|4%|2.8 7 0.4 0.5 1.7 7.8 4.4 2.7 1.2 0.2 0.7
+S|Meleek Thomas|CLE SG||FA|24|137|7%|4.5 9.6 0.5 0.6 2.2 11.7 2.5 1.6 1.1 0.2 1.1
+S|Reed Sheppard|HOU PG,SG||FA|26|139|19%|3.2 7.9 0.7 0.7 2 9.1 1.7 2.4 1.3 0.3 0.9
+S|Sam Merrill|CLE SG,SF||FA|23|144|10%|2.7 6.3 0.9 1.1 1.8 8.1 2.7 2.2 1.1 0.3 0.5
+S|Jaxson Hayes|UTA C||W (Dec 22)|26|145|16%|3.7 5.5 2.3 3.3 0 9.7 6.3 1.8 0.7 1 1.3
+S|Pelle Larsson|MIA SG,SF||FA|24|154|19%|3.5 7 2.7 3 1.2 10.8 3.1 3.1 1.1 0.1 1.9
+S|Ja'Kobe Walter|TOR PG,SG||W (Dec 22)|28|156|27%|3.7 9.4 2 2.6 2.2 11.5 3.9 2.1 1.1 0.2 0.9
+S|Kris Dunn|DEN PG,SG||FA|26|157|15%|2.3 5.3 0.8 1 0.6 6.1 3.7 3.6 1.6 0.4 1.5
+S|Nolan Traore|BKN PG|O|FA|14|158|5%|4.9 9.6 1.5 2.1 1.5 12.9 1.6 2.7 1.1 0.4 1.4
+S|Cason Wallace|OKC PG,SG,SF|O|FA|3|160|16%|2.7 6.7 0 0 1 6.3 2.7 1.3 2.3 0 1
+S|Mo Bamba|UTA C||FA|19|161|3%|2.9 4.3 0.7 1.2 0.4 6.9 5.6 0.9 0.3 1.4 0.7
+S|Ziaire Williams|LAL SG,SF||FA|25|168|4%|3 5.8 0.8 1.1 1.7 8.6 2.7 1.5 1 0.2 0.6
+S|Isaiah Jackson|LAC C|Q|W (Dec 24)|26|186|7%|3.1 5.1 0.8 1.4 0.1 7.1 4.5 1.5 1.1 0.8 1
+S|Nic Claxton|CHI C|P|W (Dec 24)|18|189|42%|3.1 5.1 1.8 2.2 0 8 4.4 1.2 0.5 0.9 0.8
+S|Dean Wade|PHI SF,PF||FA|16|190|1%|1.6 3.8 0.5 0.8 0.9 4.6 4.4 1.8 1.1 0.5 0.4
+S|Ryan Kalkbrenner|CHA C||FA|26|191|7%|1.9 2.7 1 1.2 0 4.8 5.3 1.3 0.4 1.2 1
+S|Kenrich Williams|OKC PF,C||FA|28|193|11%|3.2 7.1 0.7 1.1 1.6 8.7 4 1.6 0.8 0.3 0.5
+S|Jaylen Wells|MEM SG,SF||FA|30|194|15%|3.5 7.8 1.2 1.5 1.8 10.1 3.4 1.2 0.7 0.2 0.6
+S|Leaky Black|SAC SF,PF||FA|23|195|1%|1.3 3.5 0.2 0.3 0.8 3.7 2.9 1.3 1.3 0.6 0.2
+S|Mike Conley|BOS PG||FA|12|196|0%|1.8 3.3 0.8 0.8 1.3 5.8 1.4 2.7 0.9 0.1 0.7
+S|Joan Beringer|MIN PF,C|O|W (Dec 22)|25|197|10%|1.9 3 1.4 2.2 0 5.3 6.2 0.6 0.6 1.4 0.7
+S|Obi Toppin|IND SF,PF||W (Dec 22)|25|199|12%|4.2 8.4 1.2 1.5 1.6 11.3 4 1.5 0.4 0.2 1
+S|Jordan Poole|BKN PG,SG||FA|24|200|14%|3.1 7.6 3.3 3.6 1.8 11.3 1.7 2.5 0.6 0.2 1.3
+S|Jerami Grant|MEM SF,PF||W (Dec 22)|20|204|8%|3.6 7.9 2 2.5 1.7 10.8 1.7 1.8 0.4 0.8 1
+S|Keegan Murray|SAC SF,PF|O|FA|17|205|52%|4.3 10.5 1 1.4 1.2 10.8 4.6 1.5 0.9 0.6 1.2
+S|Andrew Wiggins|MIA SG,SF,PF|O|FA|26|209|47%|2.8 7.1 1.6 1.8 1.2 8.5 2.7 1.4 0.7 0.7 0.8
+S|Bilal Coulibaly|WAS SG,SF||FA|28|212|4%|2.4 5.3 0.9 1.2 0.7 6.3 3.6 0.8 0.9 0.8 0.7
+S|Danny Wolf|BKN PF,C||FA|23|213|19%|3 7 1.1 1.5 2.1 9.2 5.5 2.1 0.4 0.4 1.6
+S|Sandro Mamukelashvili|LAL PF,C||FA|28|214|21%|3 7 1.1 1.4 1.1 8.1 4 1.5 0.7 0.5 0.8
+S|Sidy Cissoko|POR SF,PF||FA|28|215|4%|2.4 5.9 1.5 2 1.3 7.7 3.8 1.8 0.8 0.4 0.7
+S|Goga Bitadze|ORL C|OFS|W (Dec 23)|25|216|7%|2.4 3.8 1 1.5 0 5.7 6.1 0.9 0.3 1.1 0.8
+S|Bryce McGowens|NOP SG,SF||FA|16|218|1%|2.1 3.9 1.7 1.9 0.9 6.8 1.6 1.2 0.9 0.2 0.6
+S|K. Caldwell-Pope|PHI SG,SF||FA|28|219|2%|2.1 4.9 0.5 0.5 1.4 6 2.5 1.5 0.8 0.3 0.6
+S|Javonte Green|DET SG,SF||FA|23|220|1%|2.2 5.4 1.2 1.3 1.1 6.8 2.8 0.4 0.9 0.2 0.2
+S|Javon Small|MEM PG,SG||FA|22|221|3%|3 7.1 1.5 1.7 1.3 8.7 2.8 4.4 0.5 0.1 1.4
+S|Patrick Williams|CHI SF,PF||FA|21|222|1%|2.4 5.5 0.5 0.6 1.2 6.5 2.9 1.6 0.8 0.6 1.1
+S|Jamal Shead|TOR PG||FA|28|225|9%|2.7 7.1 1.5 1.9 0.9 7.8 1.7 6 0.9 0.3 1.6
+S|Jalen Slawson|IND SF,PF||FA|25|226|3%|1.6 3 0.9 1.3 0.4 4.4 3.6 1.5 0.8 0.8 0.7
+S|Allen Graves|TOR PF||FA|28|227|6%|2.3 5.3 1 1.3 0.9 6.4 4.1 0.8 0.8 0.3 0.3
+L|Collin Gillespie|PHX PG,SG|O|FA|1|4|36%|8 13 2 2 7 25 4 4 2 0 1
+L|De'Anthony Melton|GSW PG,SG|O|FA|1|5|16%|6 9 2 2 5 19 2 2 1 2 1
+L|Egor Dëmin|BKN PG,SG||FA|3|43|16%|5 11.7 3.7 3.7 3.7 17.3 3.3 3 1.3 0.7 2
+L|Deandre Ayton|WAS C||FA|1|51|4%|4 5 0 0 0 8 11 0 0 2 1
+L|Mitchell Robinson|BOS C||FA|3|61|15%|2.3 2.7 3.7 6 0 8.3 7.7 2 0.7 3.3 0.7
+L|Nate Ament|MIL SF|O|FA|1|65|1%|6 13 4 4 3 19 4 0 1 0 1
+L|Craig Porter Jr.|CLE PG,SG||FA|3|67|0%|2 3.3 1.7 2 0.7 6.3 4 4.3 1.7 0.7 1
+L|Tidjane Salaün|CHA PF,C||FA|4|68|1%|3 3.5 0 0 3 9 3 1 0.8 0.5 0.8
+L|Gary Trent Jr.|MIL SG,SF||FA|3|71|2%|5.7 11.3 2.7 2.7 4 18 0.7 1.3 0.7 0 1
+L|Jordan Goodwin|PHX PG,SG||FA|4|74|4%|2.3 5 0 0 1.5 6 4 3.3 1.5 0.8 0.5
+L|Patrick Williams|CHI SF,PF||FA|4|80|1%|3.3 6.3 0.3 0.3 1.8 8.5 4.3 2 0.8 1 0.5
+L|Obi Toppin|IND SF,PF||W (Dec 22)|3|81|12%|5 8.7 0 0 3.3 13.3 4 2 0.3 0.3 1
+L|Ryan Kalkbrenner|CHA C||FA|4|83|7%|3.5 4 1 1.8 0 8 8 1 0.3 2 1
+L|Goga Bitadze|ORL C|OFS|W (Dec 23)|4|84|7%|4.3 6.3 1.5 2 0 10 10 1.5 0 1 0.8
+L|Luka Garza|BOS C||FA|3|92|1%|4.3 7.3 1 2 2.3 12 3 2.7 0.3 1.3 0
+L|Morez Johnson Jr.|DAL PF||W (Dec 23)|4|100|11%|3.5 8.3 0.8 1 0 7.8 7 2 1 1.5 0.5
+L|Ja'Kobe Walter|TOR PG,SG||W (Dec 22)|4|102|27%|3.5 9.8 2.5 3 2.3 11.8 4 2.8 1.5 0.3 0.5
+L|Sam Merrill|CLE SG,SF||FA|4|108|10%|3 5.3 0 0.5 3 9 2.8 3.3 1 0.3 0.8
+L|Marvin Bagley III|DEN PF,C||FA|3|110|1%|3.3 4 0 0 0.7 7.3 2.7 0.7 0.7 0.7 0
+L|Will Richard|GSW SG,SF||FA|3|112|1%|2.3 4 0.7 0.7 1.7 7 3.3 0.3 1 0.7 0.3
+L|Justin Edwards|PHI SF,PF||FA|1|116|0%|2 3 0 0 2 6 0 1 1 1 0
+L|Jalen Slawson|IND SF,PF||FA|3|117|3%|1.7 3 0.3 0.7 0.7 4.3 6 3 1.3 0.7 1
+L|Oso Ighodaro|PHX C||FA|4|119|4%|2 3.8 0 0 0 4 5.3 2.3 1.3 1.3 1.3
+L|Trevon Brazile|DEN PF|O|FA|2|120|3%|2.5 4.5 1 1 0.5 6.5 7 0 0.5 1 0.5
+L|Duncan Robinson|DET SG,SF||W (Dec 22)|4|121|42%|4 8.8 2.3 2.8 3 13.3 2.5 3.5 0.3 0.3 0.8
