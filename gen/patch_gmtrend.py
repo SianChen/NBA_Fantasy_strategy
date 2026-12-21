@@ -9,7 +9,7 @@ VW,VH,L,R,T,B=760,400,40,96,14,40
 pw,ph=VW-L-R,VH-T-B
 def X(i): return L+(pw*i/(N-1) if N>1 else pw/2)
 def chart(kind):
-    lines=[]; pts=[]; ends=[]
+    lines=[]; pts=[]; ends=[]; hits=[]
     if kind=='rank':
         Y=lambda v:T+(v-1)*ph/11
         grid=''.join(f'<line class="gl" x1="{L}" x2="{L+pw}" y1="{Y(r):.1f}" y2="{Y(r):.1f}"/><text class="ax" x="{L-8}" y="{Y(r)+4:.1f}" text-anchor="end">{r}</text>' for r in range(1,13))
@@ -21,7 +21,9 @@ def chart(kind):
     xl=''.join(f'<text class="ax" x="{X(i):.1f}" y="{VH-B+18}" text-anchor="middle">{w}</text>' for i,w in enumerate(WKS))+f'<text class="ax" x="{L+pw/2:.1f}" y="{VH-6}" text-anchor="middle">週</text>'
     for t,d in D['teams'].items():
         v=d[key]; xy=[(X(i),Y(x)) for i,x in enumerate(v)]
-        lines.append(f'<polyline class="ln tm{t}" data-t="{t}" points="{" ".join(f"{a:.1f},{b:.1f}" for a,b in xy)}"/>')
+        P_=" ".join(f"{a:.1f},{b:.1f}" for a,b in xy)
+        lines.append(f'<polyline class="ln tm{t}" data-t="{t}" points="{P_}"/>')
+        hits.append(f'<polyline class="hit" data-t="{t}" points="{P_}"/>')
         for i,(a,b) in enumerate(xy):
             lab=f'{d["n"]} 第 {WKS[i]} 週：第 {d["rank"][i]} 名，{d["tot"][i]:.1f} 分'
             pts.append(f'<circle class="pt tm{t}" data-t="{t}" cx="{a:.1f}" cy="{b:.1f}" r="3"><title>{html.escape(lab)}</title></circle>')
@@ -37,7 +39,7 @@ def chart(kind):
     el=''.join(f'<text class="el tm{t}" data-t="{t}" x="{L+pw+8}" y="{y+4:.1f}">{html.escape(n)} {(str(v)) if kind=="rank" else f"{v:.0f}"}</text>' for y,t,n,v in ends)
     cap='每週名次，第 1 名在最上面' if kind=='rank' else '每週總分（0–100）'
     return (f'<svg class="gmtsvg" data-k="{kind}" viewBox="0 0 {VW} {VH}" role="img" aria-label="最佳 GM {cap}，第 1–{LAST} 週">'
-            f'<g>{grid}{xl}</g><g class="lns">{"".join(lines)}</g><g class="pts">{"".join(pts)}</g><g class="els">{el}</g></svg>')
+            f'<g>{grid}{xl}</g><g class="lns">{"".join(lines)}</g><g class="hits">{"".join(hits)}</g><g class="pts">{"".join(pts)}</g><g class="els">{el}</g></svg>')
 order=sorted(D['teams'],key=lambda t:D['teams'][t]['rank'][-1])
 legend=''.join(f'<button type="button" class="gmtk" data-t="{t}" aria-pressed="false"><span class="tm tm{t}">{html.escape(D["teams"][t]["n"])}</span></button>' for t in order)
 hl=''.join(f'    <li>{wrap(x)}</li>\n' for x in TX['gmtrend'])
@@ -60,6 +62,11 @@ CSS='''<style id="gmtrend-css">/* 12/21 最佳 GM 每週走勢 */
 #gmtrend.focus .ln,#gmtrend.focus .pt,#gmtrend.focus .el{opacity:.12}
 #gmtrend.focus .on{opacity:1}
 #gmtrend.focus .ln.on{stroke-width:3.5}
+#gmtrend .hit{fill:none;stroke:transparent;stroke-width:14;stroke-linejoin:round;cursor:pointer;pointer-events:stroke}
+#gmtrend.hover .ln,#gmtrend.hover .pt,#gmtrend.hover .el{opacity:.25}
+#gmtrend.hover .hv{opacity:1}
+#gmtrend.hover .ln.hv{stroke-width:4}
+#gmtrend.hover .pt.hv{r:4.5}
 </style>'''
 JS='''<script>
 (function(){
@@ -74,13 +81,22 @@ JS='''<script>
     S.querySelectorAll('[data-t]').forEach(function(e){ if(e.classList.contains('gmtk')) e.setAttribute('aria-pressed', sel[e.getAttribute('data-t')]?'true':'false'); else e.classList.toggle('on', !!sel[e.getAttribute('data-t')]); });
   }
   S.querySelectorAll('.gmtk').forEach(function(b){ b.addEventListener('click',function(){ var t=b.getAttribute('data-t'); if(sel[t]) delete sel[t]; else sel[t]=1; paint(); }); });
-  S.querySelectorAll('.ln,.el').forEach(function(e){ e.style.cursor='pointer'; e.addEventListener('click',function(){ var t=e.getAttribute('data-t'); if(window.gcTrack) window.gcTrack('gmtrend/line/'+t+'/'+(sel[t]?'off':'on'),'GM 走勢點線條'); if(sel[t]) delete sel[t]; else sel[t]=1; paint(); }); });
+  var hvT=null;
+  function hover(t){ if(t===hvT) return; hvT=t; S.classList.toggle('hover',!!t);
+    S.querySelectorAll('.ln[data-t],.pt[data-t],.el[data-t]').forEach(function(e){ e.classList.toggle('hv', !!t && e.getAttribute('data-t')===t); });
+    if(t){ S.querySelectorAll('.gmtsvg:not([hidden]) .ln[data-t="'+t+'"]').forEach(function(l){ l.parentNode.appendChild(l); });   // 移到最上層
+      if(window.gcTrack) window.gcTrack('gmtrend/hover/'+t,'GM 走勢滑過線條',true); } }
+  S.querySelectorAll('.hit,.ln,.pt,.el,.gmtk').forEach(function(e){
+    e.addEventListener('mouseenter',function(){ hover(e.getAttribute('data-t')); });
+    e.addEventListener('mouseleave',function(){ hover(null); });
+  });
+  S.querySelectorAll('.ln,.el,.hit').forEach(function(e){ e.style.cursor='pointer'; e.addEventListener('click',function(){ var t=e.getAttribute('data-t'); if(window.gcTrack) window.gcTrack('gmtrend/line/'+t+'/'+(sel[t]?'off':'on'),'GM 走勢點線條'); if(sel[t]) delete sel[t]; else sel[t]=1; paint(); }); });
 })();
 </script>'''
 sec=f'''<section class="sec" id="gmtrend">
   <header>
     <h2>最佳 GM 每週走勢</h2>
-    <p class="intro">第 1–{LAST} 週每週結束時重算一次 GM 分數。紀律分項（當時先發格有沒有排傷兵）沒有歷史資料，這裡不算；戰績、實力、陣容、異動照 30:20:20:20 放大成 100 分。所以第 {LAST} 週的數字和上面「最佳 GM 排名」（含紀律、用今天的陣容）會有些不同。點隊名或線條可以突顯，再點一次取消。</p>
+    <p class="intro">第 1–{LAST} 週每週結束時重算一次 GM 分數。紀律分項（當時先發格有沒有排傷兵）沒有歷史資料，這裡不算；戰績、實力、陣容、異動照 30:20:20:20 放大成 100 分。所以第 {LAST} 週的數字和上面「最佳 GM 排名」（含紀律、用今天的陣容）會有些不同。滑鼠移到線上會突顯那一隊、其他線變半透明；點隊名或線條可以固定突顯，再點一次取消。</p>
   </header>
   <ul class="highlights">
 {hl}  </ul>
@@ -95,7 +111,8 @@ s=re.sub(r'<section class="sec" id="gmtrend">.*?</section>\n','',s,flags=re.S)
 a=s.find('<section class="sec" id="gm">'); nx=min(k for k in (s.find('<section class="sec',a+10),s.find('<div class="histdiv"',a+10)) if k>0)
 b=s.rfind('</section>',a,nx)+len('</section>')
 s=s[:b]+'\n\n'+sec+s[b:]
-if 'id="gmtrend-css"' not in s: s=s.replace('</head>',CSS+'\n</head>',1)
+s=re.sub(r'<style id="gmtrend-css">.*?</style>\n?','',s,flags=re.S)   # 每次換成最新版樣式
+s=s.replace('</head>',CSS+'\n</head>',1)
 # 目錄
 if '<a href="#gmtrend">' not in s:
     s,n=re.subn(r'(<a href="#gm">[^<]*</a>)',r'\1<a href="#gmtrend">GM 走勢</a>',s); assert n>=1

@@ -309,6 +309,9 @@ if os.environ.get('WEEK'):
             if not _sv: bad(25,f'GM 走勢少了 {_k} 圖'); continue
             _pl=re.findall(r'<polyline class="ln tm(\d+)" data-t="\d+" points="([^"]+)"',_sv.group(0))
             if len(_pl)!=12 or any(len(p.split())!=_L for _,p in _pl): bad(25,f'GM 走勢 {_k} 圖線條數 {len(_pl)}，或點數不是 {_L}')
+        # 12/21：樣式區塊只在第一次插入、之後不更新，透明感應線被畫成黑色色塊 → 檢查目前的樣式有滑過突顯和感應線
+        if '#gmtrend .hit{fill:none' not in S or '#gmtrend.hover .ln' not in S: bad(25,'GM 走勢樣式不是最新版（缺感應線或滑過突顯）')
+        if 'mouseenter' not in _gs: bad(25,'GM 走勢沒有滑過突顯')
         for _t,_d in _gh['teams'].items():
             if f'{_d["n"]} 第 {_L} 週：第 {_d["rank"][-1]} 名' not in _gs: bad(25,f'GM 走勢 {_d["n"]} 第 {_L} 週名次和資料不同')
 
