@@ -415,6 +415,12 @@ for _t in _fd['teams']:
         if _x[3]=='O' and _x[2] not in('IL','IL+') and not 0<_x[9]<900: bad(35,f'{_x[0]} 標 O 但沒有預估歸隊日')
 if {int(k):v for k,v in _fd.get('adds',{}).items()}!={int(k):v['wk'][-1] for k,v in json.load(open(ROOT+'/data/live_gm.json'))['ST'].items()}: bad(35,'撿人模擬的本週加入次數和 GM 不同')
 
+# 36. 可放／建議放掉不含本季 Yahoo 排名前 100 的人（12/22–23 使用者同意，週報和撿人模擬一致）
+for _x in re.findall(r'<em class="atype a-drop">可放</em><span>(.*?)</span></li>',_sec,re.S):
+    for _n,_d in _pd.items():
+        if isinstance(_d.get('rk'),int) and 0<_d['rk']<=100 and _d.get('oc') and _n in _html.unescape(txt(_x)): bad(36,f'「可放」有前 100 名球員 {_n}（第 {_d["rk"]}）')
+if '!prot(p)' not in _fs or 'p.rk<=100' not in _fs: bad(36,'撿人模擬少了前 100 名保護')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（35 項全部通過）')
+print('verify OK（36 項全部通過）')

@@ -36,7 +36,7 @@ for t in sorted(SN,key=lambda t:STAND[t]):
     nd=need[t]
     best=max(FA,key=lambda f:sum(min(Z[f[0]][k],0) if k==8 else Z[f[0]][k] for k in nd))
     bz=Z[best[0]]; pos=[k for k in nd if bz[k]>=0.05 and k!=8]; neg=[k for k in nd if bz[k]<0.05 and k!=8]
-    mine=[(n,d) for n,d in PD.items() if d.get('oc')==t and d['sl'] not in('IL','IL+') and d['L14'][1] and d['L14'][0]>=4]
+    mine=[(n,d) for n,d in PD.items() if d.get('oc')==t and d['sl'] not in('IL','IL+') and d['L14'][1] and d['L14'][0]>=4 and not (isinstance(d['rk'],int) and 0<d['rk']<=100)]   # 12/23 使用者同意：本季 Yahoo 排名前 100 不列入可放（和撿人模擬一致）
     mine.sort(key=lambda x:x[1]['L14'][2])
     INFO[SN[t]]=dict(pw=round(pw*100,1),sc=sc,need=[(CS[k],CR[t][k]) for k in nd],ps=[round(p*100) for p in r['ps']],pick=best[0],pz=[(CS[k],round(bz[k],1)) for k in nd],drop=[(n,round(d['L14'][2],1),round(d['S'][2],1) if d['S'][2] is not None else None) for n,d in mine[:3]],rem=(x['rem'],y['rem']),op=SN[o])
     INFO[SN[t]]['hdr']=f'<article class="adv">\n  <header><span class="crk num">{STAND[t]}</span><h3>{tmh(t,True)}</h3><span class="tag">{tag}</span></header>\n  <p class="advm num">第 {os.environ['WEEK']} 週對 {tmh(o)} · 目前 {sc} · 已賽 {x["pl"]}/{x["tot"]} 對 {y["pl"]}/{y["tot"]} 場 · 預估勝率 {round(pw*100)}%</p>\n'
