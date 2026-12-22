@@ -17,6 +17,22 @@ P14={}
 for ln in open(RAW+'per.txt'):
     k,n,g,raw=ln.rstrip('\n').split('|')
     if k=='14': P14[n]=(int(g),st(raw) if raw!='-' else None)
+# 12/22 使用者同意：標 O 的人從預估歸隊日（傷兵榜，CBS／ESPN）起算場次；本季 Yahoo 排名前 100 不列入建議放掉
+INJR={}
+for x in json.load(open(ROOT+'/data/live_inj.json')):
+    _m,_d=map(int,x['ret'].split('/')); INJR[x['n']]=(__import__('datetime').date(2027 if _m<10 or x['w']>30 else 2026,_m,_d)-__import__('datetime').date(2026,11,30)).days   # 12/1＝1，和賽程表同一套日號
+# 傷兵榜只有前 40 名；其餘直接讀 CBS、ESPN 當下頁面，取較晚者（CBS 寫 Game Time Decision 就看 ESPN 的下一個比賽日）
+_AL={'PJ Washington':'P.J. Washington','Jabari Smith':'Jabari Smith Jr.','Jimmy Butler':'Jimmy Butler III'}; _R2={}
+_MO={m:i+1 for i,m in enumerate('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split())}
+for _f,_c in (('cbs_inj.txt',4),('espn_inj.txt',2)):
+    for _l in open(RAW+_f):
+        _p=_l.rstrip('\n').split('|')
+        if len(_p)<5: continue
+        _x=re.search(r'([A-Z][a-z]{2}) (\d+)\s*$',_p[_c]); _n=_AL.get(_p[0],_p[0])
+        if 'season' in _p[_c]: _R2[_n]=999
+        elif _x and _x[1] in _MO:
+            _m=_MO[_x[1]]; import datetime as _q; _R2[_n]=max(_R2.get(_n,0),(_q.date(2027 if _m<10 else 2026,_m,int(_x[2]))-_q.date(2026,11,30)).days)
+for _n,_v in _R2.items(): INJR.setdefault(_n,_v)
 for t in D['teams']:
     rows=T[t['id']]; l7=L[t['id']]; assert len(rows)==len(l7),(t['id'],len(rows),len(l7))
     pl=[]
@@ -24,7 +40,7 @@ for t in D['teams']:
         slot,n,nb,stt=r[0],r[1],r[2].split()[0],r[3]
         g7=int(l[0]) if l[0].isdigit() else 0; s7=st(l[2]) if g7 else None
         g14,s14=P14.get(n,(0,None))
-        pl.append([n,nb,slot,stt,0 if stt in BAD else 1,g7,s7,g14,s14 if g14 else None])
+        pl.append([n,nb,slot,stt,0 if stt in BAD else 1,g7,s7,g14,s14 if g14 else None,(INJR.get(n,999) if stt in BAD else 0),int(r[6]) if r[6].isdigit() else 0])
     t['p']=pl
 # 可撿
 FA={}

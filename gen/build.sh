@@ -12,7 +12,7 @@ if [ "$MODE" = data ]; then
   python3 gen/live.py "$RAW"; python3 gen/cards.py; python3 gen/today.py
   python3 gen/injsrc.py >/dev/null; python3 gen/injuries.py; python3 gen/fatool_d.py "$READ_AT" "${MV_TODAY:8:2}"
   python3 gen/pldata.py; python3 gen/roster.py; python3 gen/weeks.py; python3 gen/mvtab.py >/dev/null
-  python3 gen/advice.py >/dev/null; python3 gen/gm.py >/dev/null
+  python3 gen/advice.py >/dev/null; python3 gen/gm.py >/dev/null; python3 gen/fatool_adds.py
   python3 gen/power.py >/dev/null; python3 gen/history.py >/dev/null; python3 gen/gmhist.py >/dev/null; python3 gen/facts.py
   echo "第一段完成：接著寫本版文字（第二段），再跑 render"
 elif [ "$MODE" = render ]; then

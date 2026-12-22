@@ -398,6 +398,23 @@ for _n in _GL: _sfx.setdefault(re.sub(r' (Jr\.|Sr\.|II|III|IV)$','',_n),set()).a
 for _k,_v in _sfx.items():
     if len(_v)>1: bad(34,f'同一人可能有兩種寫法：{sorted(_v)}')
 
+# 35. 撿人模擬和球員卡同一份資料（12/22 使用者要求；事故 21：模擬頁的球員卡停在 12/17 前）
+_fpd=json.loads(re.search(r'<script[^>]*id="pldata"[^>]*>(.*?)</script>',_fs,re.S).group(1))['D']
+if _fpd!=_pd: bad(35,'撿人模擬頁的球員卡和週報頁不同（舊資料）')
+_fd=json.loads(_fs[_fi:_fs.find(';\n',_fi)]); _c35=0
+for _nm,_nb,_s,_ow,_sl,_g7,_s7,_g14,_s14 in [(x[0],x[1],x[3],t['id'],x[2],x[5],x[6],x[7],x[8]) for t in _fd['teams'] for x in t['p']]+[(f[0],f[1],f[3],None,None,f[5],f[6],f[7],f[8]) for f in _fd['fa']]:
+    _c=_fpd.get(_nm)
+    if not _c or _c['t']!=_nb or _c['st']!=_s or _c.get('oc')!=_ow or (_ow and _c['sl']!=_sl): bad(35,f'{_nm} 球員卡的隊伍／狀態／持有和模擬不同'); continue
+    for _k,_g,_v in (('L7',_g7,_s7),('L14',_g14,_s14)):
+        _c35+=1
+        if (_c[_k][0] or 0)!=(_g or 0) or (_g and _v and max(abs(a-b) for a,b in zip(_c[_k][1],_v))>.051): bad(35,f'{_nm} {_k} 球員卡和模擬不同')
+if _c35<400: bad(35,f'只比對到 {_c35} 筆')
+for _t in _fd['teams']:
+    for _x in _t['p']:
+        if len(_x)<11: bad(35,f'{_x[0]} 缺歸隊日／排名欄'); break
+        if _x[3]=='O' and _x[2] not in('IL','IL+') and not 0<_x[9]<900: bad(35,f'{_x[0]} 標 O 但沒有預估歸隊日')
+if {int(k):v for k,v in _fd.get('adds',{}).items()}!={int(k):v['wk'][-1] for k,v in json.load(open(ROOT+'/data/live_gm.json'))['ST'].items()}: bad(35,'撿人模擬的本週加入次數和 GM 不同')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（34 項全部通過）')
+print('verify OK（35 項全部通過）')

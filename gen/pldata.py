@@ -60,5 +60,7 @@ for k,v in last.items():
     if len(v)==1 and k not in A and v[0] not in OLD['D'] and len(k)>4 and k not in('Battle','Small','Young','Green','Brown','Wolf','Black','White','Grant','Jones','Wagner','Collins','Murray'): A[k]=v[0]
 J=json.dumps(dict(D=D,A=A),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 H=H[:m.start(2)]+J+H[m.end(2):]; open(P,'w').write(H)
+# 12/22 事故 21：撿人模擬頁自己也有一份球員卡資料，12/17 重建後一直沒跟著更新；兩頁寫同一份
+F=open(ROOT+'/fatool.html').read(); fm=re.search(r'(<script[^>]*id="pldata"[^>]*>)(.*?)(</script>)',F,re.S); open(ROOT+'/fatool.html','w').write(F[:fm.start(2)]+J+F[fm.end(2):])
 print(len(D),len(A),'no id:',miss)
 print('gamelog 補回',FIXED)
