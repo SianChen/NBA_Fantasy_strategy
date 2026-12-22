@@ -32,18 +32,17 @@ G=load_gamelog('2099-12-31')
 CUR={t:{p for p,o in M.ROST.items() if o==t} for t in SN}
 def roster_at(t,E):
     r=set(CUR[t])
-    for d,act,p,how in reversed(M.EV[t]):
+    for d,act,p,how,_tw in reversed(M.EV[t]):
         if d<=E: break
         if act=='add': r.discard(p)
         else: r.add(p)
     return r
 def var_at(t,E):
     ev=[e for e in M.EV[t] if e[0]<=E]; plus=[]; minus=[]
-    for i,(d,act,p,how) in enumerate(ev):
+    for i,(d,act,p,how,_tw) in enumerate(ev):
         later=[e for e in ev[i+1:] if e[2]==p]
         if act=='add':
             dr=next((e for e in later if e[1]=='drop'),None); a,b=d,(dr[0]-dt.timedelta(days=1) if dr else E)
-            if dr and b<a: b=dr[0]
         else:
             ra=next((e for e in later if e[1]=='add'),None); a,b=d,(ra[0]-dt.timedelta(days=1) if ra else E)
         v,n,_=player_val(G,p,a,b,'val_of_mean') if a<=b else (None,0,None)

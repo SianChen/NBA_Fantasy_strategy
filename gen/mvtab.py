@@ -7,41 +7,38 @@ SN={1:'叫爸爸',2:'功夫',3:'YUMA',4:'OH',5:'CBC',6:'啞唬',7:'唐粉',8:'TW
 FULL={'叫爸爸🥵':1,'功夫肯尼':2,'YUMA':3,'OH MY GAWD 💅':4,'CBC':5,'啞唬奇摩管理員':6,'唐粉俱樂部':7,'TWCA Paladin':8,'金融監督管理委員會主委':9,'閃身步 蝦嘎啦嘎嘣':10,'波波維奇娶徒弟前妻':11,'瑰骰狠大':12}
 CS=['FG%','FT%','三分','得分','籃板','助攻','抄截','阻攻','失誤']
 TODAY=dt.date.fromisoformat(os.environ['MV_TODAY']); GEND=dt.date.fromisoformat(os.environ['MV_GEND']); SEASON0=dt.date(2026,10,20)
-ref=json.load(open(ROOT+'/data/moves_1216_ref.json'))
-EV={t:[] for t in SN}
-for t in ref['all']:
-    for r in reversed(t['rows']): EV[t['tm']].append([md(r[0]),'add' if r[1]=='加入' else 'drop',r[2],''])
-MON={'Dec':12,'Nov':11,'Oct':10}
-new=[]
+EV={t:[] for t in SN}   # [美東生效日, add|drop, 球員, 交易標記, 台灣日期]
+MON={'Dec':12,'Nov':11,'Oct':10,'Jan':1,'Feb':2,'Mar':3,'Apr':4}
 import glob
-TXL=[]
-for f in sorted(glob.glob(ROOT+'/data/raw/2026-12-*/txraw.txt')):
-    for x in open(f):
-        x=re.sub(r'[\ue000-\uf8ff]','',x).rstrip('\n')
-        if x.strip() and x not in TXL: TXL.append(x)
-for ln in TXL:
-    m=re.search(r'(\w{3}) (\d+), (\d+):(\d+) (am|pm)\s*$',ln); d=dt.date(2026,MON[m.group(1)],int(m.group(2)))
-    hh=int(m.group(3))%12+(12 if m.group(5)=='pm' else 0); ts=(d,hh*60+int(m.group(4)))
-    if ts<=(dt.date(2026,12,16),19*60+54): continue
-    body=ln[:m.start()].strip()
+# 事故 18（12/22）：交易頁時間是台灣時間、比賽日期是美東，早上做的異動差一天（McConnell 台灣 12/21 10:53 撿，美東 12/20 21:53，當晚就在先發）。
+# 生效日＝交易時間換成美東的日期；93 筆「台灣與美東不同天、且當天有出賽」的異動逐一對 Yahoo 當天陣容，全部當天生效（data/check/eff_rosters.txt）。
+# 整季交易：data/tx_season.txt（12/22 從 Yahoo 交易頁整季抓下）＋之後各次 txraw.txt
+new=set()
+DST_END=dt.datetime(2026,11,1,14)   # 台灣時間；之前美東差 12 小時、之後 13 小時
+from mvlog import NAMEFIX
+def parse_tx(ln):
+    ln=re.sub(r'[\ue000-\uf8ff]','',ln).strip()
+    m=re.search(r'(\w{3}) (\d+), (\d+):(\d+) (am|pm)\s*$',ln)
+    if not m or 'Vetoed Trade' in ln: return []
+    mo=MON[m.group(1)]; ts=dt.datetime(2026 if mo>=10 else 2027,mo,int(m.group(2)),int(m.group(3))%12+(12 if m.group(5)=='pm' else 0),int(m.group(4)))
+    body=re.sub(r'\s*\(\s*lee\s*\)$','',ln[:m.start()].strip())
     if 'Traded to' in body:
-        p=re.match(r'(.+?) [A-Z]{2,3} - .*Traded to (.+)$',body); new.append((ts,'trade',p.group(1),p.group(2).strip())); continue
-    own=[k for k in FULL if body.endswith(k)][0]; tid=FULL[own]; body=body[:-len(own)].strip()
-    for seg in re.finditer(r'(.+?) [A-Z]{2,3} - [A-Z,]+(?: [A-Z]+)? (Free Agent|Waiver|To Waivers|To Free Agent)',body):
-        nm=seg.group(1).strip(); act='drop' if seg.group(2).startswith('To ') else 'add'
-        new.append((ts,act,nm,tid))
-new=sorted(set(new),key=lambda x:x[0])   # 不同天抓的 txraw 同一筆可能字面不同（狀態 O/Q 變了），以 (時間, 動作, 球員, 隊) 去重
-# 交易：對方隊伍由 12/16 版之後的陣容判斷（換出者＝原持有隊）
-OWN_OLD={}
-for t in ref['all']:
-    for r in t['rows']:
-        if r[5]=='還在隊上' and r[1]=='加入': OWN_OLD.setdefault(r[2],t['tm'])
+        p=re.match(r'(.+?) [A-Z]{2,3} - .*Traded to (.+)$',body); return [(ts,'trade',p.group(1),p.group(2).strip())]
+    own=[k for k in FULL if body.endswith(k)]
+    if not own: return []
+    tid=FULL[own[0]]; body=body[:-len(own[0])].strip()
+    return [(ts,'drop' if g.group(2).startswith('To ') else 'add',NAMEFIX.get(g.group(1).strip(),g.group(1).strip()),tid)
+            for g in re.finditer(r'(.+?) [A-Z]{2,3} - [A-Z,]+(?: [A-Z]+)? (Free Agent|Waiver|To Waivers|To Free Agent)',body)]
+for f in [ROOT+'/data/tx_season.txt']+sorted(glob.glob(ROOT+'/data/raw/20*/txraw.txt')):
+    for x in open(f): new.update(parse_tx(x))
+new=sorted(new,key=lambda x:(x[0],x[1]!='drop'))   # 不同天抓的同一筆字面可能不同（狀態 O/Q 變了），以 (時間, 動作, 球員, 隊) 去重；同一筆先放後撿
+def us_date(ts): return (ts-dt.timedelta(hours=12 if ts<DST_END else 13)).date()
 TRADE_FROM={'Anthony Black':3,'Saddiq Bey':9}   # 12/17 金融 ↔ YUMA（Yahoo 交易紀錄只寫換入方）
 for ts,act,nm,tid in new:
     if act=='trade':
         to=FULL[tid]; fr=TRADE_FROM[nm]
-        EV[fr].append([ts[0],'drop',nm,'trade']); EV[to].append([ts[0],'add',nm,'trade'])
-    else: EV[tid].append([ts[0],act,nm,''])
+        EV[fr].append([us_date(ts),'drop',nm,'trade',ts.date()]); EV[to].append([us_date(ts),'add',nm,'trade',ts.date()])
+    else: EV[tid].append([us_date(ts),act,nm,'',ts.date()])
 # 12/22：同隊同球員連續兩筆同向（加入後又加入、釋出後又釋出）不可能發生，是舊資料重複記錄（瑰骰 12/4 Poole 加入、Cissoko 釋出各兩筆），只留第一筆
 for t_ in EV:
     _last={}; _keep=[]
@@ -49,7 +46,7 @@ for t_ in EV:
         if _last.get(e[2])==e[1]: continue
         _last[e[2]]=e[1]; _keep.append(e)
     EV[t_]=_keep
-json.dump({k:[[str(e[0]),e[1],e[2],e[3]] for e in v] for k,v in EV.items()},open(ROOT+'/data/mv_events.json','w'),ensure_ascii=False,indent=0)
+json.dump({k:[[str(e[4]),e[1],e[2],e[3],str(e[0])] for e in v] for k,v in EV.items()},open(ROOT+'/data/mv_events.json','w'),ensure_ascii=False,indent=0)
 # 目前持有者
 NOW={}
 for ln in open(RAW+'rkraw.txt').read().splitlines()+open(RAW+'rkraw2.txt').read().splitlines()+open(RAW+'fa.txt').read().splitlines():
@@ -83,24 +80,23 @@ RES={}
 for rk,lab,days in RNG:
     st=TODAY-dt.timedelta(days=days-1) if days else SEASON0
     ndays=days or (TODAY-SEASON0).days+1
-    gst=st  # 期間內比賽：US 日期 ≥ 期間第一天
+    gst=st-dt.timedelta(days=1)  # 期間是台灣日期，台灣第一天上午的比賽＝美東前一天（12/22）
     teams=[]
     for t,ev in EV.items():
         rows=[]; plus=[]; minus=[]
-        for i,(d,act,p,how) in enumerate(ev):
+        for i,(us,act,p,how,d) in enumerate(ev):
             if not (st<=d<=TODAY): continue
             later=[e for e in ev[i+1:] if e[2]==p]
             if act=='add':
                 dr=next((e for e in later if e[1]=='drop'),None)
-                a,b=d,(dr[0]-dt.timedelta(days=1) if dr else GEND)
-                if dr and b<a: b=dr[0]
+                a,b=us,(dr[0]-dt.timedelta(days=1) if dr else GEND)   # 同一個美東日撿了又放＝那天不在隊上，0 場
                 cnt='＋'   # 12/18：撿了又放的也算（在隊期間），放掉之後另算一筆釋出
                 if dr:
-                    o=now_of(p); nowt=f'{fx(dr[0])} 又放掉'+(f'，現在在 {tmh(o)}' if isinstance(o,int) else '')
+                    o=now_of(p); nowt=f'{fx(dr[4])} 又放掉'+(f'，現在在 {tmh(o)}' if isinstance(o,int) else '')
                 else: nowt='還在隊上'
             else:
                 readd=next((e for e in later if e[1]=='add'),None)
-                a,b=d,(readd[0]-dt.timedelta(days=1) if readd else GEND)   # 12/18：算到被同隊撿回來前
+                a,b=us,(readd[0]-dt.timedelta(days=1) if readd else GEND)   # 12/18：算到被同隊撿回來前
                 cnt='−'
                 o=now_of(p)
                 nowt='又撿回來' if readd else (f'被 {tmh(o)} 撿走' if isinstance(o,int) else ('在 waiver' if o=='W' else '自由球員'))

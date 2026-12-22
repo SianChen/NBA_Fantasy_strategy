@@ -335,7 +335,7 @@ if os.environ.get('INJ_TODAY'):
 _ev=json.load(open(ROOT+'/data/mv_events.json'))
 for _t,_l in _ev.items():
     _p={}
-    for _d,_a,_n,_h in _l:
+    for _d,_a,_n,_h,*_u in _l:
         if _p.get(_n)==_a: bad(28,f'異動紀錄重複：隊 {_t} {_d} {_a} {_n}')
         _p[_n]=_a
 # 29. 陣容強度含傷停，標題不能寫「健康前 13 人」；兩頁都要支援 ?nogc=1（12/22）
@@ -364,6 +364,25 @@ for _f in json.loads(_fs[_fi:_fs.find(';\n',_fi)])['fa']:
 for _n,_d in _pd.items():
     if _d.get('sim') and _d['st'] in _FO: bad(32,f'傷停球員 {_n} 的球員卡還有試撿連結')
 
+# 33. 異動生效日用美東日期（12/22 事故 18：McConnell 開賽前 7 分鐘被撿、當晚先發，表格卻寫 0 場）：
+#   (a) 對 Yahoo 當天陣容標準答案（data/check/eff_rosters.txt）：美東生效日當天，加入的人要在隊上、釋出的人不在隊上；
+#   (b) 每隊每週加入不超過 4 人（Yahoo 上限），超過代表日期歸錯週。
+_er={}
+for _l in open(ROOT+'/data/check/eff_rosters.txt'):
+    _a=_l.rstrip('\n').split('|',2)
+    if len(_a)==3: _er[(_a[0],_a[1])]={x.split(':',1)[1] for x in _a[2].strip().split(';') if ':' in x}
+_nchk=0
+for _t,_l in _ev.items():
+    for _i,_e in enumerate(_l):
+        _k=(_t,_e[4])
+        if _k not in _er or _e[0]==_e[4]: continue
+        if any(x[2]==_e[2] and x[4]==_e[4] for x in _l[_i+1:]): continue   # 同一天又有反向異動，看最後一筆
+        _nchk+=1
+        if (_e[2] in _er[_k])!=(_e[1]=='add'): bad(33,f'異動生效日和 Yahoo 當天陣容不符：隊 {_t} 台灣 {_e[0]} {_e[1]} {_e[2]}')
+if _nchk<80: bad(33,f'生效日只核對到 {_nchk} 筆，標準答案或事件格式有誤')
+for _t,_s in json.load(open(ROOT+'/data/live_gm.json'))['ST'].items():
+    if max(_s['wk'])>4: bad(33,f'隊 {_t} 單週加入 {max(_s["wk"])} 人，超過 Yahoo 上限 4 人')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（32 項全部通過）')
+print('verify OK（33 項全部通過）')
