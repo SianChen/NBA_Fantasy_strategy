@@ -13,6 +13,8 @@ for t in sorted(int(k) for k in D['t']):
     seen|={t,o}; a,b=D['t'][str(t)],D['t'][str(o)]; r=probs(a,b,D); r0=probs(P['t'][str(t)],P['t'][str(o)],P)
     sw=round((r['pw']-r0['pw'])*100,1)
     L.append(f"- {SN[t]} 對 {SN[o]}：{r['w']}-{r['l']}-{r['t']}，勝率 {r0['pw']*100:.1f}% → {r['pw']*100:.1f}%（{sw:+}{'，≥30 要回 Yahoo 確認' if abs(sw)>=30 else ''}），剩 {a['rem']} 對 {b['rem']}（前一版 {P['t'][str(t)]['rem']} 對 {P['t'][str(o)]['rem']}），類別機率 {[round(p*100) for p in r['ps']]}（前一版 {[round(p*100) for p in r0['ps']]}）")
+    _pt,_po=P['t'][str(t)]['tot'],P['t'][str(o)]['tot']; _sh=(a['tot']-_pt)-(b['tot']-_po)
+    if abs(_sh)>=5: L.append(f"  - ⚠ 本週總場次變動：{SN[t]} {_pt}→{a['tot']}、{SN[o]} {_po}→{b['tot']}，勝率差異要先扣掉場次影響再解釋（12/22 事故 16）")
 pw=json.load(open(ROOT+'/data/live_power.json')) if os.path.exists(ROOT+'/data/live_power.json') else None
 if pw:
     for k,n in [('cur','目前累計'),('prj','預估終值')]:
