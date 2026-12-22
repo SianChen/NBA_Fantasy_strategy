@@ -55,7 +55,7 @@ put('tiers',tiers)
 # 各隊點評
 def teams(x):
     x=nostale(x)
-    x=re.sub(r'(<p class="intro">依實際名次排序。上方色條是 )\d+( 週累計的九類名次，下方是目前健康陣容的九類名次，兩者差距大代表陣容已經和前 )\d+( 週不同。)',rf'\g<1>{LAST}\g<2>{LAST}\3',x,count=1)
+    x=re.sub(r'(<p class="intro">依實際名次排序。上方色條是 )\d+( 週累計的九類名次，下方是目前陣容的九類名次，兩者差距大代表陣容已經和前 )\d+( 週不同。)',rf'\g<1>{LAST}\g<2>{LAST}\3',x,count=1)
     a=x.find('<div class="cards">')+len('<div class="cards">'); b=x.rfind('</div>')
     return x[:a]+'\n'+H['cards']+x[b:]
 put('teams',teams)

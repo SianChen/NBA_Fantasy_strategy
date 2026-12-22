@@ -272,3 +272,13 @@
 - 事故 13（12/21）：傷兵 CBS 來源沿用前一版那份（12/20 14:20 UTC），Edwards 歸隊日（GTD→最快 12/28）、Herro（背）、Holiday（肩）、Hyland（腳踝）傷因都過期。
   - 每版都要重抓 CBS、ESPN，並查當天比賽的官方／球隊傷病報告（NBA injury report、各隊 injury report），逐一對 40 人；inj_src.tsv 第 8 欄＝當天官方報告（Out／Q／P／-），列 Out 的歸隊日至少算到隔天。
   - verify 27：CBS 版本日期不得早於讀取日前一天、不得標「和上一版同一份」，每列要有第 8 欄。
+
+## 12/22 使用者指定與事故
+- 每場預估（使用者選）：近 14 天有打滿 4 場就列入前 13 人，不看現在有沒有標傷停；本季每場產量的倒推不變。
+- 剩餘場次（使用者選）：維持 Yahoo 對戰頁的 Remaining，並在即時戰況說明寫清楚限制（verify 30）。它把今天的先發推到整週：12/22 同一晚啞唬 Dončić 坐板凳時剩 29 場、勝率 1.9%；排回先發變 36 場、39.5%。
+- 自己檢查線上頁面一律加 `?nogc=1`，不計入 GoatCounter（verify 29）。
+- 傷兵來源自動化：tools/inj_export.js（在 Chrome 匯出 CBS／ESPN 當下頁面）→ gen/injsrc.py 合併 inj_off.tsv（當天官方報告，手填）→ inj_src.tsv。
+- 搬資料：tools/xfer.py；單日出賽轉 gamelog：tools/day2log.py。
+- 重複異動（同人同方向連續兩筆）在 gen/mvtab.py 去除，verify 28。
+- 事故 14（12/22）：重抓時單日名單翻頁位移，漏了 Bilodeau、Yang Hansen、Gillespie。gen/daycheck.py 檢查每支 NBA 球隊上場分鐘合計 ≥236、無重複；data 階段不過就停，verify 31。
+- 事故 15（12/22）：verify 18 的格式不認「60 排第 3」（有空格），GM 點評名次一直沒檢查到，由 selftest gm_rank 抓出後修正。

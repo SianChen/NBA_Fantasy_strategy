@@ -77,7 +77,7 @@ def build(PAY, last):
     for g in ['systems', 'browsers', 'languages', 'referrers']:
         tot = sum(W[g].values())
         for k, v in W[g].items(): add('env_' + g, k, k, v, tot)
-    SUMS = {'range', 'fold', 'matrix', 'h2h', 'injf', 'nav', 'lang', 'toc', 'out', 'copy', 'heatsort'}
+    SUMS = {'range', 'fold', 'matrix', 'h2h', 'injf', 'nav', 'lang', 'toc', 'out', 'copy', 'heatsort', 'gmtrend', 'l7range'}
     for r in rows:
         if (r['group'] == 'feature' and r['key'] in SUMS) or r['group'] in ('fatool', 'player', 'pick', 'sim_left', 'sim_right', 'simday', 'h2hday', 'h2hrow', 'injf', 'range'):
             r['pct'] = None

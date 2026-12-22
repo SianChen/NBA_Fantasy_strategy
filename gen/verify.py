@@ -227,7 +227,7 @@ for _r in _gm:
     if len(_v)==5 and _x: _rows.append((_v,txt(_x.group(1))))
 _K=['戰績','實力','陣容','異動','紀律']
 for _v,_t in _rows:
-    for _k,_n,_rk in re.findall(r'(戰績|實力|陣容|異動|紀律) (\d+)(?: 分)?排第 (\d+)',_t):
+    for _k,_n,_rk in re.findall(r'(戰績|實力|陣容|異動|紀律) (\d+)(?: ?分)? ?排第 (\d+)',_t):
         _i=_K.index(_k); _real=1+sum(1 for w,_ in _rows if w[_i]>_v[_i])
         if int(_n)!=_v[_i] or int(_rk)!=_real: bad(18,f'GM 點評「{_k} {_n} 排第 {_rk}」，表格是 {_v[_i]} 分、第 {_real}')
 
@@ -327,8 +327,28 @@ if os.environ.get('INJ_TODAY'):
     _src=open(ROOT+'/data/raw/'+os.environ['RAW']+'/inj_src.tsv').read().splitlines()
     _m=re.search(r'CBS（stored (\d+)/(\d+) ',_src[0]); _it=_dt.date.fromisoformat(os.environ['INJ_TODAY'])
     if not _m or '和上一版同一份' in _src[0] or _dt.date(_it.year,int(_m.group(1)),int(_m.group(2)))<_it-_dt.timedelta(days=1): bad(27,f'傷兵 CBS 來源不是當天抓的：{_src[0][:60]}')
+    _old=subprocess.run(['git','-C',ROOT,'grep','-hF',_src[0],os.environ['VERIFY_PREV'],'--','data/raw/*/inj_src.tsv'],capture_output=True,text=True).stdout
+    if _old.strip(): bad(27,'傷兵來源標頭和上一個發布版完全相同，沒有重抓')   # 12/22
     if any(len(l.split('\t'))<8 for l in _src[1:] if l.strip()): bad(27,'傷兵來源缺當天官方傷病報告欄（第 8 欄）')
+
+# 28. 異動紀錄不能有同隊同球員連續兩筆同向（加入後又加入）；加入－釋出要在 0–4 之間（12/22：瑰骰 12/4 Poole、Cissoko 各重複一筆，算進淨效益和加入次數）
+_ev=json.load(open(ROOT+'/data/mv_events.json'))
+for _t,_l in _ev.items():
+    _p={}
+    for _d,_a,_n,_h in _l:
+        if _p.get(_n)==_a: bad(28,f'異動紀錄重複：隊 {_t} {_d} {_a} {_n}')
+        _p[_n]=_a
+# 29. 陣容強度含傷停，標題不能寫「健康前 13 人」；兩頁都要支援 ?nogc=1（12/22）
+if '健康前 13 人' in S or '健康陣容前 13 人' in S: bad(29,'頁面還寫「健康前 13 人」，實際算法含傷停')
+for _f in ('index.html','fatool.html','en/index.html','en/fatool.html'):
+    if 'nogc=1' not in (S if _f=='index.html' else open(ROOT+'/'+_f).read()): bad(29,f'{_f} 沒有 ?nogc=1 開關')
+# 30. 即時戰況說明要寫明 Yahoo 剩餘場次用今天先發推整週的限制（12/22 使用者選擇維持 Yahoo 數字並加註）
+if '今天排的先發名單推到整週' not in txt(sec('week5')): bad(30,'即時戰況沒有註明 Yahoo 剩餘場次的限制')
+
+# 31. 單日名單完整：每支 NBA 球隊上場分鐘合計 ≥236、沒有重複列（12/22 事故 14：翻頁位移漏了 3 人）
+from daycheck import check as _dc
+for _e in _dc(ROOT+'/data/raw/'+os.environ['RAW']+'/dayraw.txt')[0]: bad(31,_e)
 
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（27 項全部通過）')
+print('verify OK（31 項全部通過）')

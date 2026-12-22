@@ -353,6 +353,18 @@
 "add",
 "Bennett Stirtz",
 ""
+],
+[
+"2026-12-22",
+"drop",
+"Peyton Watson",
+""
+],
+[
+"2026-12-22",
+"add",
+"Santi Aldama",
+""
 ]
 ],
 "2": [
@@ -1086,14 +1098,14 @@
 ],
 [
 "2026-12-17",
-"add",
-"Sam Hauser",
+"drop",
+"Jamison Battle",
 ""
 ],
 [
 "2026-12-17",
-"drop",
-"Jamison Battle",
+"add",
+"Sam Hauser",
 ""
 ],
 [
@@ -1124,6 +1136,24 @@
 "2026-12-18",
 "add",
 "Kevin Porter Jr.",
+""
+],
+[
+"2026-12-22",
+"drop",
+"Corey Kispert",
+""
+],
+[
+"2026-12-22",
+"drop",
+"Sam Hauser",
+""
+],
+[
+"2026-12-22",
+"add",
+"Duncan Robinson",
 ""
 ]
 ],
@@ -1528,26 +1558,26 @@
 ],
 [
 "2026-12-19",
-"drop",
-"Julian Strawther",
-""
-],
-[
-"2026-12-19",
 "add",
 "Jalen Green",
 ""
 ],
 [
-"2026-12-21",
+"2026-12-19",
 "drop",
-"Buddy Hield",
+"Julian Strawther",
 ""
 ],
 [
 "2026-12-21",
 "add",
 "T.J. McConnell",
+""
+],
+[
+"2026-12-21",
+"drop",
+"Buddy Hield",
 ""
 ]
 ],
@@ -1953,6 +1983,18 @@
 "add",
 "Naji Marshall",
 ""
+],
+[
+"2026-12-22",
+"drop",
+"Alex Caruso",
+""
+],
+[
+"2026-12-22",
+"add",
+"Sam Merrill",
+""
 ]
 ],
 "7": [
@@ -2252,12 +2294,6 @@
 ],
 [
 "2026-12-19",
-"add",
-"John Collins",
-""
-],
-[
-"2026-12-19",
 "drop",
 "Joan Beringer",
 ""
@@ -2265,6 +2301,18 @@
 [
 "2026-12-19",
 "add",
+"John Collins",
+""
+],
+[
+"2026-12-19",
+"add",
+"Nic Claxton",
+""
+],
+[
+"2026-12-21",
+"drop",
 "Nic Claxton",
 ""
 ],
@@ -2276,13 +2324,13 @@
 ],
 [
 "2026-12-21",
-"drop",
-"Nic Claxton",
+"add",
+"Isaiah Stewart",
 ""
 ],
 [
-"2026-12-21",
-"add",
+"2026-12-22",
+"drop",
 "Isaiah Stewart",
 ""
 ]
@@ -2580,6 +2628,18 @@
 "2026-12-21",
 "add",
 "Kon Knueppel",
+""
+],
+[
+"2026-12-22",
+"add",
+"Pelle Larsson",
+""
+],
+[
+"2026-12-22",
+"add",
+"Kenrich Williams",
 ""
 ]
 ],
@@ -2949,6 +3009,30 @@
 "drop",
 "Morez Johnson Jr.",
 ""
+],
+[
+"2026-12-22",
+"drop",
+"Luguentz Dort",
+""
+],
+[
+"2026-12-22",
+"add",
+"Nikola Vučević",
+""
+],
+[
+"2026-12-22",
+"add",
+"Ja'Kobe Walter",
+""
+],
+[
+"2026-12-22",
+"drop",
+"Keaton Wagler",
+""
 ]
 ],
 "10": [
@@ -3302,19 +3386,31 @@
 ],
 [
 "2026-12-19",
-"drop",
-"Ja'Kobe Walter",
-""
-],
-[
-"2026-12-19",
 "add",
 "Christian Braun",
 ""
 ],
 [
+"2026-12-19",
+"drop",
+"Ja'Kobe Walter",
+""
+],
+[
 "2026-12-21",
 "add",
+"Max Strus",
+""
+],
+[
+"2026-12-22",
+"add",
+"Egor Dëmin",
+""
+],
+[
+"2026-12-22",
+"drop",
 "Max Strus",
 ""
 ]
@@ -3732,20 +3828,8 @@
 ],
 [
 "2026-12-04",
-"add",
-"Jordan Poole",
-""
-],
-[
-"2026-12-04",
 "drop",
 "Dillon Brooks",
-""
-],
-[
-"2026-12-04",
-"drop",
-"Sidy Cissoko",
 ""
 ],
 [

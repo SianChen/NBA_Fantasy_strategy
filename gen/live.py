@@ -19,8 +19,8 @@ def val(x):
         q=(v-FD['mu'][k])/FD['sd'][k]; z+=min(q,0) if k==8 else q
     return z
 BAD={'O','INJ','SUSP','NA'}
-def top13(pl):  # pl: list of (status, gp14, s14)；未達 4 場＝沒有數據；前 13 人每場合計 ÷13
-    ok=[p for p in pl if p[0] not in BAD and p[1]>=4 and p[2]]
+def top13(pl,inj=False):  # pl: list of (status, gp14, s14)；未達 4 場＝沒有數據；前 13 人每場合計 ÷13。inj=True：標 O 的人也算
+    ok=[p for p in pl if (inj or p[0] not in BAD) and p[1]>=4 and p[2]]
     ok.sort(key=lambda p:-val(p[2])); return [sum(p[2][k] for p in ok[:13])/13 for k in range(11)]
 # 前一版的「前七週每場產量」：由前一版 f、sa、rem 與前一版陣容近 14 天反推（第 8 週內固定不變）
 SEAS={}
@@ -66,7 +66,8 @@ NAME={t['id']:t['n'] for t in FD['teams']}
 T={}
 for tid,m in MU.items():
     pl=[(p['st'],*P14.get(p['n'],(0,None))) for p in ROST[tid]]
-    l=top13(pl); pg=[0.6*l[k]+0.4*SEAS[tid][k] for k in range(11)]
+    l=top13(pl,True)   # 12/22 使用者指定：近 14 天有出賽（≥4 場）就用那段平均算，不看目前有沒有標 O（反推 SEAS 的基準版仍用舊算法）
+    pg=[0.6*l[k]+0.4*SEAS[tid][k] for k in range(11)]
     T[tid]=dict(n=NAME[tid],sa=m['sa'],f=[round(m['sa'][k]+m['rem']*pg[k],2) for k in range(11)],pl=m['pl'],tot=m['tot'],rem=m['rem'],op=m['op'])
 # 本週名次（12 隊目前累計；失誤越少越好；同分依隊號）
 cvs={t:cv(T[t]['sa']) for t in T}

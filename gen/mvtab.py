@@ -42,6 +42,13 @@ for ts,act,nm,tid in new:
         to=FULL[tid]; fr=TRADE_FROM[nm]
         EV[fr].append([ts[0],'drop',nm,'trade']); EV[to].append([ts[0],'add',nm,'trade'])
     else: EV[tid].append([ts[0],act,nm,''])
+# 12/22：同隊同球員連續兩筆同向（加入後又加入、釋出後又釋出）不可能發生，是舊資料重複記錄（瑰骰 12/4 Poole 加入、Cissoko 釋出各兩筆），只留第一筆
+for t_ in EV:
+    _last={}; _keep=[]
+    for e in EV[t_]:
+        if _last.get(e[2])==e[1]: continue
+        _last[e[2]]=e[1]; _keep.append(e)
+    EV[t_]=_keep
 json.dump({k:[[str(e[0]),e[1],e[2],e[3]] for e in v] for k,v in EV.items()},open(ROOT+'/data/mv_events.json','w'),ensure_ascii=False,indent=0)
 # 目前持有者
 NOW={}
