@@ -1,4 +1,4 @@
 export RAW=2026-12-22 MV_TODAY=2026-12-22 MV_GEND=2026-12-21 INJ_TODAY=2026-12-22 GM_PREV=56b2683 WEEK=9
 export MV_TEXT=text_mv1222.json ADV_TEXT=text_adv1222.json GM_TEXT=text_gm1222.json INJ_TEXT=text_inj1222.json WK_TEXT=text_wk1222.json
-export READ_AT='2026/12/22 22:12' LIVE_TEXT=gen/text1222.json
+export READ_AT='2026/12/22 23:17' LIVE_TEXT=gen/text1222.json
 export VERIFY_PREV=56b2683   # 上一個發布版

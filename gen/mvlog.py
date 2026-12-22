@@ -1,5 +1,6 @@
 # 異動評比（12/14 規則，12/17 重建）：每筆只算異動之後、期間之內的比賽；淨效益＝留下的補進單場平均價值相加 − 釋出者相加
 import json,os,re,math,datetime as dt,collections
+FAOUT={'O','OFS','INJ','SUSP','NA'}   # 12/22 使用者指定：所有「可撿」建議都不含這些狀態（OFS＝本季報銷）；Q、GTD 照列
 ROOT=os.path.join(os.path.dirname(__file__),'..')
 F=open(ROOT+'/fatool.html').read(); i=F.find('const D='); j=F.find(';\n',i); FD=json.loads(F[i+8:j])
 FGP,FTP,MU,SD=FD['fgp'],FD['ftp'],FD['mu'],FD['sd']

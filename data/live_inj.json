@@ -10,6 +10,16 @@
 "part": "輪休"
 },
 {
+"n": "Stephen Curry",
+"rk": 4,
+"st": "Q",
+"owner": "啞唬",
+"ret": "12/22",
+"w": 9,
+"slot": "Util",
+"part": "手肘"
+},
+{
 "n": "Anthony Edwards",
 "rk": 8,
 "st": "O",
@@ -388,15 +398,5 @@
 "w": 11,
 "slot": "IL",
 "part": "大腿後側"
-},
-{
-"n": "Dillon Brooks",
-"rk": 153,
-"st": "O",
-"owner": "閃身步",
-"ret": "12/23",
-"w": 9,
-"slot": "PF",
-"part": "膝"
 }
 ]

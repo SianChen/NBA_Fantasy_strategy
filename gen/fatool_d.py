@@ -4,7 +4,7 @@ ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.envi
 READ=sys.argv[1]; FROMD=int(sys.argv[2])  # 讀取時間；本週剩餘從美東幾號起
 P=ROOT+'/fatool.html'; s=open(P).read(); i=s.find('const D='); j=s.find(';\n',i); D=json.loads(s[i+8:j])
 def st(x): a=x.replace('/',' ').split(); return [float(v) for v in a] if len(a)==11 else None
-BAD={'O','INJ','SUSP','NA'}
+BAD={'O','INJ','SUSP','NA','OFS'}
 # 陣容
 T={};cur=None;L={};lc=None
 for ln in open(RAW+'r23_rost.txt'):
@@ -35,12 +35,12 @@ for ln in open(RAW+'fa.txt'):
     lab='自由球員' if own=='FA' else 'waiver '+re.sub(r'W \(Dec (\d+)\)',r'12/\1',own)
     FA[p[1]]=(nb,pos,p[3],lab)
 fa=[]
-sys.path.insert(0,os.path.dirname(__file__)); from mvlog import load_gamelog,period_from_gamelog
+sys.path.insert(0,os.path.dirname(__file__)); from mvlog import load_gamelog,period_from_gamelog,FAOUT
 import datetime as _dt
 TODAY_=_dt.date.fromisoformat(os.environ['MV_TODAY']); GL=load_gamelog((TODAY_-_dt.timedelta(days=1)).isoformat())
 for ln in open(RAW+'fa_per.txt'):
     n,g7,s7,g14,s14=ln.rstrip('\n').split('|'); g7=int(g7); g14=int(g14)
-    if n not in FA: continue
+    if n not in FA or FA[n][2] in FAOUT: continue   # 12/22：可撿名單不含傷停
     s7=st(s7) if g7 else None; s14=st(s14) if g14 else None
     if not g7: g7,s7=period_from_gamelog(GL,n,TODAY_,'L7')     # 12/20：Yahoo 名單外不等於 0 場
     if not g14: g14,s14=period_from_gamelog(GL,n,TODAY_,'L14')

@@ -1,6 +1,6 @@
 # 給各隊的建議（12/17 重建）：可撿名單表、每隊 該補／可撿／可放
 import json,os,re,sys,html
-sys.path.insert(0,os.path.dirname(__file__)); from mvlog import val,zs; from model import probs
+sys.path.insert(0,os.path.dirname(__file__)); from mvlog import val,zs,FAOUT; from model import probs
 ROOT=os.path.join(os.path.dirname(__file__),'..'); P=ROOT+'/index.html'; S=open(P).read()
 SN={1:'叫爸爸',2:'功夫',3:'YUMA',4:'OH',5:'CBC',6:'啞唬',7:'唐粉',8:'TWCA',9:'金融',10:'閃身步',11:'波波',12:'瑰骰'}
 CS=['FG%','FT%','三分','得分','籃板','助攻','抄截','阻攻','失誤']
@@ -13,8 +13,8 @@ FULLN={int(t):n for t,n in re.findall(r'<h3><span class="tm tm(\d+)">([^<]+)</sp
 def sg(v): return f'{v:+.1f}'.replace('-','−')
 def tmh(t,full=False): return f'<span class="tm tm{t}">{FULLN[t] if full else SN[t]}</span>'
 def fg(m,a): return (f'{m/a:.3f}'.lstrip('0') if m<a else f'{m/a:.3f}') if a else '—'
-# 可撿：近 7 天 ≥2、近 14 天 ≥4、非 O
-FA=[(n,d) for n,d in PD.items() if d.get('fa') and d['st']!='O' and d['L7'][0]>=2 and d['L14'][0]>=4 and d['L14'][1]]
+# 可撿：近 7 天 ≥2、近 14 天 ≥4、不含 O、OFS 等傷停（FAOUT）
+FA=[(n,d) for n,d in PD.items() if d.get('fa') and d['st'] not in FAOUT and d['L7'][0]>=2 and d['L14'][0]>=4 and d['L14'][1]]
 FA.sort(key=lambda x:-x[1]['L14'][2])
 Z={n:zs(d['L14'][1]) for n,d in FA}
 need={t:sorted(range(9),key=lambda k:-CR[t][k])[:3] for t in SN}

@@ -349,6 +349,21 @@ if '今天排的先發名單推到整週' not in txt(sec('week5')): bad(30,'即�
 from daycheck import check as _dc
 for _e in _dc(ROOT+'/data/raw/'+os.environ['RAW']+'/dayraw.txt')[0]: bad(31,_e)
 
+import html as _html
+# 32. 可撿建議不含傷停（O、OFS 等）：可撿名單表、各隊「可撿」、撿人模擬名單、球員卡試撿連結（12/22 使用者指定）
+from mvlog import FAOUT as _FO
+_pd=json.loads(re.search(r'<script[^>]*id="pldata"[^>]*>(.*?)</script>',S,re.S).group(1))['D']; _sec=sec('advice')
+for _n in re.findall(r'<th scope="row" class="pn">([^<]+)<span',_sec):
+    if _pd.get(_html.unescape(_n),{}).get('st') in _FO: bad(32,f'可撿名單有傷停球員 {_n}')
+for _x in re.findall(r'<em class="atype a-pick">可撿</em><span>(.*?)</span></li>',_sec,re.S):
+    for _n,_d in _pd.items():
+        if _d.get('fa') and _d['st'] in _FO and _n in _html.unescape(txt(_x)): bad(32,f'「可撿」建議有傷停球員 {_n}')
+_fs=open(ROOT+'/fatool.html').read(); _fi=_fs.find('const D=')+8
+for _f in json.loads(_fs[_fi:_fs.find(';\n',_fi)])['fa']:
+    if _f[3] in _FO: bad(32,f'撿人模擬名單有傷停球員 {_f[0]}（{_f[3]}）')
+for _n,_d in _pd.items():
+    if _d.get('sim') and _d['st'] in _FO: bad(32,f'傷停球員 {_n} 的球員卡還有試撿連結')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（31 項全部通過）')
+print('verify OK（32 項全部通過）')

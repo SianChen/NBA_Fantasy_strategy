@@ -1,4 +1,4 @@
-# 讀取 2026-12-22T13:55:33.674Z
+# 讀取 2026-12-22T15:16:37.341Z
 Aaron Wiggins|G|Jan 10|Out|Dec 19: Wiggins has been diagnosed with left Achilles tendinitis and will be re-evaluated in 10-14 days, Brad Rowland of the Locked On Podcast Network reports.
 Mouhamed Gueye|F|Jan 7|Out|Dec 16: Atlanta recalled Gueye (foot) from the G League's College Park Skyhawks on Tuesday.
 CJ McCollum|G|Dec 26|Out|Dec 15: The Hawks announced Tuesday that McCollum (calf) has progressed to basketball activities and will be re-evaluated in approximately 10-to-14 days.
@@ -26,6 +26,7 @@ Trevon Brazile|F|Dec 23|Out|Dec 20: Brazile (thumb) is out for Monday's game aga
 Jalen Duren|C|Dec 23|Out|Dec 21: Duren (hamstring) has been ruled out for Tuesday's game against the Thunder.
 Cade Cunningham|G|Dec 27|Out|Dec 10: Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN.
 Taurean Prince|F|Dec 27|Out|Nov 24: Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports.
+Stephen Curry|G|Dec 22|Day-To-Day|Dec 22: Curry (elbow) is questionable to face the Mavs on Tuesday.
 Gary Payton II|G|Dec 22|Day-To-Day|Dec 21: Payton is questionable for Tuesday's game against the Mavericks due to a left ankle sprain.
 De'Anthony Melton|G|Dec 22|Out|Dec 21: Melton (knee) is questionable for Tuesday's game against the Mavericks, Anthony Slater of ESPN.com reports.
 Al Horford|C|Dec 22|Day-To-Day|Dec 21: Horford (back) is questionable for Tuesday's game against the Mavericks.
@@ -48,7 +49,7 @@ Adou Thiero|F|Dec 23|Out|Dec 21: Thiero (face) has been ruled out for Monday's g
 Jaylen Wells|F|Dec 23|Day-To-Day|Dec 22: Wells (neck) did not return to Monday's 102-90 win over the Pelicans, finishing with seven points (3-4 FG, 1-2 3Pt), two rebounds and one turnover in 11 minutes.
 Karim Lopez|F|Dec 29|Out|Dec 21: Lopez (hamstring) has been ruled out for Monday's game at New Orleans.
 Quinten Post|C|Dec 23|Out|Dec 21: Post (ankle) has been ruled out for Monday's game against New Orleans.
-Lawson Lovering|C|Dec 21|Day-To-Day|Dec 15: Lovering will come off the bench in Tuesday's tilt with the 76ers.
+Lawson Lovering|C|Dec 27|Day-To-Day|Dec 15: Lovering will come off the bench in Tuesday's tilt with the 76ers.
 Ty Jerome|G|Jan 3|Out|Dec 10: Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports.
 GG Jackson|F|Jan 18|Out|Nov 17: Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three months.
 Richie Saunders|G|Jan 18|Out|Nov 7: Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports.
@@ -88,7 +89,7 @@ Collin Gillespie|G|Dec 23|Out|Dec 21: Gillespie (ankle) has been ruled out for M
 Koa Peat|F|Dec 23|Out|Dec 21: Peat (ankle) has been ruled out for Monday's game against Minnesota due to left ankle bone edema.
 Dillon Brooks|F|Dec 23|Out|Dec 21: Brooks (knee) has been ruled out for Monday's game at Minnesota.
 Mark Williams|C|Feb 3|Out|Sep 11: Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports.
-Robert Williams III|C|Dec 21|Day-To-Day|Dec 21: Williams (knee) has been ruled out for the remainder of Monday's game against Brooklyn.
+Robert Williams III|C|Dec 23|Day-To-Day|Dec 21: Williams (knee) has been ruled out for the remainder of Monday's game against Brooklyn.
 Ja Morant|G|Dec 23|Out|Dec 21: Morant (nose) won't return to Monday's game versus the Nets.
 Damian Lillard|G|Jan 2|Out|Dec 15: Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN.
 Vit Krejci|G|Jan 12|Out|Nov 11: Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports.

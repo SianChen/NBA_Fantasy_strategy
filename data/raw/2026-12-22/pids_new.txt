@@ -61,7 +61,7 @@
 6512|Cade Cunningham
 6417|Immanuel Quickley
 4840|Kyrie Irving
-6418|Payton Pritchard
+10333|Jamal Shead
 6166|De'Andre Hunter
 5475|Kelly Oubre Jr.
 10265|Matas Buzelis
@@ -69,7 +69,7 @@
 5642|Domantas Sabonis
 4614|DeMar DeRozan
 10285|Donovan Clingan
-5582|T.J. McConnell
+6418|Payton Pritchard
 6513|Jalen Green
 5327|Jusuf Nurkić
 6562|Jalen Johnson
@@ -226,6 +226,7 @@
 6694|Keegan Murray
 6254|Luguentz Dort
 6396|Patrick Williams
+5582|T.J. McConnell
 10099|Bilal Coulibaly
 6596|Sandro Mamukelashvili
 6206|Goga Bitadze
@@ -235,7 +236,6 @@
 10051|Sidy Cissoko
 10570|Allen Graves
 10121|Noah Clowney
-10494|Javon Small
 5958|Deandre Ayton
 6047|Mitchell Robinson
 10295|Tidjane Salaün
@@ -292,13 +292,13 @@
 6652|Dru Smith
 5336|Clint Capela
 5825|Luke Kennard
-10333|Jamal Shead
 10563|Jayson Kent
 6569|Cam Thomas
 5855|Thomas Bryant
 10575|Christian Anderson Jr.
 6745|Gui Santos
 10488|Adou Thiero
+10494|Javon Small
 5903|Luke Kornet
 10112|Julian Strawther
 6210|Grant Williams
