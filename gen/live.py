@@ -22,28 +22,20 @@ BAD={'O','INJ','SUSP','NA'}
 def top13(pl,inj=False):  # pl: list of (status, gp14, s14)；未達 4 場＝沒有數據；前 13 人每場合計 ÷13。inj=True：標 O 的人也算
     ok=[p for p in pl if (inj or p[0] not in BAD) and p[1]>=4 and p[2]]
     ok.sort(key=lambda p:-val(p[2])); return [sum(p[2][k] for p in ok[:13])/13 for k in range(11)]
-# 前一版的「前七週每場產量」：由前一版 f、sa、rem 與前一版陣容近 14 天反推（第 8 週內固定不變）
-SEAS={}
-for t in FD['teams']:
-    d=ID['t'][str(t['id'])]; pg=[(f-a)/d['rem'] for f,a in zip(d['f'],d['sa'])]
-    l=top13([(p[3] if p[4]==1 else 'O',p[7],p[8]) for p in t['p']])
-    SEAS[t['id']]=[(pg[k]-0.6*l[k])/0.4 for k in range(11)]
-# 12/21 換週：本季每場產量＝（前七週總量＋第 8 週以後各週總量）÷（前七週場數＋之後各週 Yahoo 已賽場數）。
-# 前七週總量＝基準版每場產量 × 基準版用的前七週場數（舊戰績表「季初至今」出賽欄），各週總量讀 data/weeks.txt。
-WEEK=int(os.environ['WEEK'])
-GP7={8:326,11:323,7:321,5:323,6:298,2:314,10:311,9:315,12:290,1:312,3:320,4:302}
-if WEEK>8:
-    ADD={t:[0.0]*11 for t in GP7}; AG={t:0 for t in GP7}
-    for ln in open(ROOT+'/data/weeks.txt'):
-        if ln.startswith('#') or not ln.strip(): continue
-        p=ln.strip().split('|'); w=int(p[0][1:])
-        if not 8<=w<WEEK: continue
-        a,b=map(int,p[1].split(',')); g=list(map(int,p[2].split(',')))
-        for t,st_,gg in ((a,p[3],g[1]),(b,p[4],g[3])):
-            v=[float(x) for x in st_.replace('/',' ').split()]; ADD[t]=[x+y for x,y in zip(ADD[t],v)]; AG[t]+=gg
-    for t in GP7:
-        SEAS[t]=[(SEAS[t][k]*GP7[t]+ADD[t][k])/(GP7[t]+AG[t]) for k in range(11)]
-    assert all(AG[t]>0 for t in GP7), '第 8 週以後的週資料缺'
+# 本季每場產量＝第 1–(WEEK−1) 週各週總量相加 ÷ 各週 Yahoo 已賽場數相加，直接讀 data/weeks.txt（Yahoo 各週終局）。
+# 12/22 事故 19：之前由 12/16 版的預估值反推前七週，再乘上舊表的場數（9 隊和 Yahoo 差 2–10 場），OH 高估 7%（勝率 17.0% → 12.0%）。
+WEEK=int(os.environ['WEEK']); SEAS={}; _T={}; _N={}; _W={}
+for ln in open(ROOT+'/data/weeks.txt'):
+    if ln.startswith('#') or not ln.strip(): continue
+    p=ln.strip().split('|'); w=int(p[0][1:])
+    if w>=WEEK: continue
+    a,b=map(int,p[1].split(',')); g=list(map(int,p[2].split(',')))
+    assert g[0]==g[5]==0 and g[1]==g[2] and g[3]==g[4],'weeks.txt 有還沒打完的週：'+ln[:30]
+    for t,st_,gg in ((a,p[3],g[1]),(b,p[4],g[3])):
+        v=[float(x) for x in st_.replace('/',' ').split()]; _T[t]=[x+y for x,y in zip(_T.get(t,[0.0]*11),v)]; _N[t]=_N.get(t,0)+gg; _W.setdefault(t,set()).add(w)
+for t in range(1,13):
+    assert _W.get(t)==set(range(1,WEEK)),f'隊 {t} 週資料不齊'
+    SEAS[t]=[x/_N[t] for x in _T[t]]
 # 本次資料
 def pst(x):  # 開打前 Yahoo 顯示「-/-」與「-」，當 0（12/14 規則）
     a=x.replace('/',' ').split(); return [0.0 if v=='-' else float(v) for v in a] if len(a)==11 else None

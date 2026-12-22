@@ -383,6 +383,21 @@ if _nchk<80: bad(33,f'生效日只核對到 {_nchk} 筆，標準答案或事件�
 for _t,_s in json.load(open(ROOT+'/data/live_gm.json'))['ST'].items():
     if max(_s['wk'])>4: bad(33,f'隊 {_t} 單週加入 {max(_s["wk"])} 人，超過 Yahoo 上限 4 人')
 
+# 34. 場數核對（12/22 使用者要求全面檢查；事故 20：逐日紀錄漏 61 列、多 2 列）：逐日出賽紀錄算出的場數＝Yahoo 近 7／14／30 天與本季場數（875 筆逐一比）
+from mvlog import load_gamelog as _lg,NAMEFIX as _NF
+_GL=_lg('2099-12-31'); _T0=_dt.date.fromisoformat(os.environ['MV_TODAY']); _cnt=0
+for _f in ('rkraw.txt','rkraw2.txt'):
+    for _l in open(ROOT+'/data/raw/'+os.environ['RAW']+'/'+_f):
+        _p=_l.rstrip('\n').split('|'); _d={'S_AL7':7,'S_AL14':14,'S_AL30':30,'S_AS_2026':999}.get(_p[0])
+        if not _d: continue
+        _n=_NF.get(_p[1],_p[1]); _a=(_T0-_dt.timedelta(days=_d)).isoformat(); _m=sum(1 for u in _GL.get(_n,{}) if _a<=u<_T0.isoformat()); _cnt+=1
+        if _m!=int(_p[5]): bad(34,f'{_n} {_p[0]} 場數：Yahoo {_p[5]}、逐日紀錄 {_m}')
+if _cnt<800: bad(34,f'只核對到 {_cnt} 筆場數')
+_sfx={}
+for _n in _GL: _sfx.setdefault(re.sub(r' (Jr\.|Sr\.|II|III|IV)$','',_n),set()).add(_n)
+for _k,_v in _sfx.items():
+    if len(_v)>1: bad(34,f'同一人可能有兩種寫法：{sorted(_v)}')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（33 項全部通過）')
+print('verify OK（34 項全部通過）')

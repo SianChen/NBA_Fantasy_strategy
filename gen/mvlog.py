@@ -8,7 +8,7 @@ def cats(x):  # x: fgm fga ftm fta 3pm pts reb ast stl blk to
     return [x[0]-FGP*x[1],x[2]-FTP*x[3],x[4],x[5],x[6],x[7],x[8],x[9],-x[10]]
 def zs(x): return [(v-MU[k])/SD[k] for k,v in enumerate(cats(x))]
 def val(x): return sum(min(q,0) if k==8 else q for k,q in enumerate(zs(x)))
-NAMEFIX={'Bobby Portis Jr.':'Bobby Portis'}   # 同一人兩種寫法，統一成 Yahoo 現行寫法
+NAMEFIX={'Bobby Portis Jr.':'Bobby Portis','Christian Anderson':'Christian Anderson Jr.'}   # 同一人兩種寫法，統一成 Yahoo 現行寫法
 def load_gamelog(upto):
     G=collections.defaultdict(dict)  # name -> {usdate: line}
     for f in sorted(os.listdir(ROOT+'/data/gamelog')):
