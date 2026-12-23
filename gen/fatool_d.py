@@ -33,6 +33,10 @@ for _f,_c in (('cbs_inj.txt',4),('espn_inj.txt',2)):
         elif _x and _x[1] in _MO:
             _m=_MO[_x[1]]; import datetime as _q; _R2[_n]=max(_R2.get(_n,0),(_q.date(2027 if _m<10 else 2026,_m,int(_x[2]))-_q.date(2026,11,30)).days)
 for _n,_v in _R2.items(): INJR.setdefault(_n,_v)
+import unicodedata as _u; _na=lambda s:''.join(c for c in _u.normalize('NFD',s) if not _u.combining(c)); _R3={_na(k):v for k,v in _R2.items()}
+class _I(dict):
+    def get(self,k,d=None): return dict.get(self,k) if k in self else _R3.get(_na(k),d)
+INJR=_I(INJR)
 for t in D['teams']:
     rows=T[t['id']]; l7=L[t['id']]; assert len(rows)==len(l7),(t['id'],len(rows),len(l7))
     pl=[]

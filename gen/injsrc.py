@@ -14,6 +14,13 @@ for n,pos,up,part,st in C:
     st2='OUT:10/1' if 'season' in st else 'OUT:'+md(st) if 'at least' in st else 'GTD'
     CBS[AL.get(n,n)]=(md(up),part.lower(),st2)
 ESPN={x[0]:(md(x[4]),md(x[2]),'DTD' if x[3]=='Day-To-Day' else x[3],x[4]) for x in E}
+# 12/23 事故 22：CBS／ESPN 不寫重音（Diabate），Yahoo 寫（Diabaté），對不到就變成「未說明」。用去重音的名字補對照
+import unicodedata as _u
+_na=lambda s:''.join(c for c in _u.normalize('NFD',s) if not _u.combining(c))
+class _D(dict):
+    def get(self,k,d=None): return dict.get(self,k) or self._x.get(_na(k),d)
+def _wrap(d): r=_D(d); r._x={_na(k):v for k,v in d.items()}; return r
+CBS=_wrap(CBS); ESPN=_wrap(ESPN)
 OFF={}
 if os.path.exists(R+'inj_off.tsv'):
     for l in open(R+'inj_off.tsv'):

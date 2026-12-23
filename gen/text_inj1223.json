@@ -1,0 +1,9 @@
+{
+ "intro": "從 Yahoo 本季排名裡挑出有傷病標記（O、Q、D、P、OFS）的 NBA 球員，不論有沒有人持有，取排名前 40。歸隊時間對照三個來源：CBS Sports 和 ESPN（Rotowire），兩個都是 12/23 晚上直接讀網站當下的頁面；再加上 12/23 比賽的官方／球隊傷病報告。CBS、ESPN 取較晚的日期，只寫 game-time decision 的看 ESPN 寫的下一個比賽日；官方報告列 12/23 缺陣的，最快算到 12/24；寫到下個賽季的標成本季報銷。長條從 12/23 畫到 1/21，顏色分第 9 週（12/21–12/27）、第 10 週（12/28–1/3）和更晚。",
+ "hl": [
+  "<b>排名最高的傷兵是 Curry</b>（啞唬）：右手肘管理，12/22 對小牛沒打，Yahoo 改標 O，人還擺在 Util 先發。CBS、ESPN 都寫最快 12/23，勇士總教練也是為了今天這場才讓他休；真的上場就沒事，沒上場，啞唬那格就是空氣。",
+  "<b>CBC、叫爸爸各 5 人上榜，並列最多</b>：CBC 是 Edwards、Irving、Jalen Johnson、Lillard 加上 Sabonis（Q，大腿），最後這位還排在先發。叫爸爸的 Embiid 最快 12/29，IL 三格早就客滿，只好讓他在板凳上長草。",
+  "<b>LeBron 也進了保健室</b>：背傷，官方報告列缺陣，最快 12/25。波波的 IL 現在是 LeBron、Haliburton、Turner 三位，住院陣容比很多隊的先發還貴；Brunson 手腕列 Q，在板凳待命。",
+  "<b>往後延的兩個</b>：Darryn Peterson（OH，鼠蹊）從前一版的 12/23 延到 12/26；Moussa Diabaté（TWCA）新增腦震盪，最快也是 12/26。Wembanyama、Murphy、Garland 輪休結束，從名單上消失，先發裡的傷兵也跟著少了一大半。"
+ ]
+}

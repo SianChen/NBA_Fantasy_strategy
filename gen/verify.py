@@ -421,6 +421,13 @@ for _x in re.findall(r'<em class="atype a-drop">可放</em><span>(.*?)</span></l
         if isinstance(_d.get('rk'),int) and 0<_d['rk']<=100 and _d.get('oc') and _n in _html.unescape(txt(_x)): bad(36,f'「可放」有前 100 名球員 {_n}（第 {_d["rk"]}）')
 if '!prot(p)' not in _fs or 'p.rk<=100' not in _fs: bad(36,'撿人模擬少了前 100 名保護')
 
+# 37. 傷兵榜每人至少有一個來源列出（12/23 事故 22：重音字對不到，Diabaté 變成「未說明」）
+for _l in open(ROOT+'/data/raw/'+os.environ['RAW']+'/inj_src.tsv'):
+    _p=_l.rstrip('\n').split('\t')
+    if not _l.startswith('#') and _p[3]=='-' and _p[6]=='-':
+        _b=re.sub(r'[^a-z]','',''.join(c for c in __import__('unicodedata').normalize('NFD',_p[0].split()[-1].lower()) if ord(c)<128)); _t=(open(ROOT+'/data/raw/'+os.environ['RAW']+'/cbs_inj.txt').read()+open(ROOT+'/data/raw/'+os.environ['RAW']+'/espn_inj.txt').read()).lower()
+        if _b in _t: bad(37,f'{_p[0]} 在 CBS／ESPN 有列出，但名字沒對到')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（36 項全部通過）')
+print('verify OK（37 項全部通過）')
