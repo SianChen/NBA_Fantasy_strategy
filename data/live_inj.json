@@ -2,11 +2,11 @@
 {
 "n": "Stephen Curry",
 "rk": 4,
-"st": "O",
+"st": "Q",
 "owner": "啞唬",
 "ret": "12/23",
 "w": 9,
-"slot": "Util",
+"slot": "G",
 "part": "手肘"
 },
 {
@@ -352,7 +352,7 @@
 {
 "n": "Jakob Poeltl",
 "rk": 118,
-"st": "O",
+"st": "Q",
 "owner": "閃身步",
 "ret": "12/23",
 "w": 9,

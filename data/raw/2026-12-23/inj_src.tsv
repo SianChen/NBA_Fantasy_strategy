@@ -1,5 +1,5 @@
-# CBS（stored 12/23 15:10 UTC，即時頁面）＋ESPN（stored 12/23 15:10 UTC，即時頁面）＋12/23 比賽傷病報告（第 8 欄）
-Stephen Curry	12/22	elbow	OUT:12/23	12/23	12/23	DTD	-
+# CBS（stored 12/23 15:31 UTC，即時頁面）＋ESPN（stored 12/23 15:31 UTC，即時頁面）＋12/23 比賽傷病報告（第 8 欄）
+Stephen Curry	12/23	elbow	GTD	12/23	12/23	DTD	-
 Anthony Edwards	12/20	knee	OUT:12/28	12/20	12/28	Out	-
 Kawhi Leonard	12/17	knee	OUT:2/26	12/17	2/26	Out	-
 Scottie Barnes	12/20	knee	OUT:12/28	12/20	12/28	Out	-
@@ -21,7 +21,7 @@ Jalen Johnson	12/14	ankle	OUT:12/26	12/14	12/26	Out	-
 Damian Lillard	12/15	calf	OUT:1/2	12/15	1/2	Out	-
 Caleb Wilson	12/22	hand	GTD	12/22	12/23	Out	D
 Jalen Brunson	12/22	wrist	GTD	12/22	12/23	DTD	Q
-Jalen Duren	12/21	hamstring	OUT:12/23	12/21	12/23	Out	-
+Jalen Duren	12/23	hamstring	GTD	12/21	12/23	Out	-
 Tyler Herro	12/22	back	GTD	12/22	12/23	Out	Q
 Domantas Sabonis	12/22	thigh	GTD	12/22	12/23	DTD	Q
 Tari Eason	12/22	toe	GTD	12/22	12/23	DTD	Q
@@ -32,9 +32,9 @@ Darryn Peterson	12/22	groin	OUT:12/26	12/15	12/26	Out	-
 Ajay Mitchell	12/19	knee	OUT:10/1	12/19	10/1	Out	-
 Ja Morant	12/22	nose	GTD	12/22	12/23	DTD	D
 CJ McCollum	12/15	calf	OUT:12/26	12/15	12/26	Out	-
-De'Anthony Melton	12/22	knee	OUT:12/23	12/22	12/23	Out	-
-Alex Caruso	12/21	ankle	OUT:12/23	12/21	12/23	Out	-
-Jakob Poeltl	12/22	oblique	OUT:12/23	12/22	12/23	Out	-
+De'Anthony Melton	12/23	knee	GTD	12/22	12/23	Out	-
+Alex Caruso	12/23	ankle	GTD	12/21	12/23	Out	-
+Jakob Poeltl	12/23	oblique	GTD	12/23	12/23	DTD	-
 Collin Gillespie	12/22	ankle	GTD	12/22	12/23	Out	Q
 Jalen Williams	10/26	leg	OUT:3/2	11/23	3/2	Out	-
 Bones Hyland	12/22	ankle	GTD	12/22	12/23	DTD	Q

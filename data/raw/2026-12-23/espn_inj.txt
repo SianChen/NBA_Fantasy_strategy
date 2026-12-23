@@ -1,4 +1,4 @@
-# 讀取 2026-12-23T15:10:51.190Z
+# 讀取 2026-12-23T15:31:18.763Z
 Aaron Wiggins|G|Jan 10|Out|Dec 19: Wiggins has been diagnosed with left Achilles tendinitis and will be re-evaluated in 10-14 days, Brad Rowland of the Locked On Podcast Network reports.
 Mouhamed Gueye|F|Jan 7|Out|Dec 16: Atlanta recalled Gueye (foot) from the G League's College Park Skyhawks on Tuesday.
 CJ McCollum|G|Dec 26|Out|Dec 15: The Hawks announced Tuesday that McCollum (calf) has progressed to basketball activities and will be re-evaluated in approximately 10-to-14 days.
@@ -72,7 +72,7 @@ Landry Shamet|G|Dec 25|Out|Dec 22: Shamet (calf) has been ruled out for Wednesda
 Jalen Brunson|G|Dec 23|Day-To-Day|Dec 22: Brunson (wrist) is Ian Begley of SportsNet New York for Wednesday's game against the Jazz.
 Mohamed Diawara|F|Dec 25|Out|Dec 18: Diawara (calf) will miss at least one week, Kristian Winfield of the New York Daily News reports.
 Jordan Clarkson|G|Dec 25|Out|Dec 16: Clarkson (foot) will be re-evaluated in one week, Stefan Bondy of The New York Post reports.
-Jaylin Williams|F|Dec 23|Out|Dec 22: Williams (back) is out for Tuesday's game against the Pistons.
+Jaylin Williams|F|Dec 23|Day-To-Day|Dec 23: Williams (back) is out for Tuesday's game against the Pistons.
 Alex Caruso|G|Dec 23|Out|Dec 21: Caruso (ankle) has been ruled out for Tuesday's game against Detroit.
 Ajay Mitchell|G|Oct 1|Out|Dec 19: The Thunder announced that Mitchell suffered a torn ACL and MCL in his left knee and will miss the remainder of the season, Shams Charania of ESPN reports.
 Jalen Williams|G|Mar 2|Out|Nov 23: Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report.
@@ -107,7 +107,7 @@ Maliq Brown|F|Dec 27|Day-To-Day|Dec 22: Brown (back) scored eight points (3-3 FG
 Jayden Quaintance|F|Jan 1|Out|Dec 14: Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.
 De'Aaron Fox|G|Jan 6|Out|Dec 14: Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports.
 Keldon Johnson|F|Jan 1|Out|Dec 10: Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports.
-Jakob Poeltl|C|Dec 23|Out|Dec 22: Poeltl (oblique) has been ruled out for Tuesday's game against the Wizards, Blake Murphy of Sportsnet.ca reports.
+Jakob Poeltl|C|Dec 23|Day-To-Day|Dec 23: Poeltl (oblique) has been ruled out for Tuesday's game against the Wizards, Blake Murphy of Sportsnet.ca reports.
 Trayce Jackson-Davis|F|Dec 28|Out|Dec 21: Jackson-Davis (ankle) has been ruled out for Tuesday's game at Washington, Blake Murphy of Sportsnet.ca reports.
 Scottie Barnes|F|Dec 28|Out|Dec 20: Head coach Darko Rajakovic said Sunday that Barnes will miss at least one more week due to a right knee hyperextension, though he avoided structural damage, per NBA reporter Marc Stein.
 Kawhi Leonard|F|Feb 26|Out|Dec 17: Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swelling, NBA reporter Marc Stein reports.

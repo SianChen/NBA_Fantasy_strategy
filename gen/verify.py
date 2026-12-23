@@ -428,6 +428,14 @@ for _l in open(ROOT+'/data/raw/'+os.environ['RAW']+'/inj_src.tsv'):
         _b=re.sub(r'[^a-z]','',''.join(c for c in __import__('unicodedata').normalize('NFD',_p[0].split()[-1].lower()) if ord(c)<128)); _t=(open(ROOT+'/data/raw/'+os.environ['RAW']+'/cbs_inj.txt').read()+open(ROOT+'/data/raw/'+os.environ['RAW']+'/espn_inj.txt').read()).lower()
         if _b in _t: bad(37,f'{_p[0]} 在 CBS／ESPN 有列出，但名字沒對到')
 
+# 38. 頁面剩餘場次＝原始對戰頁；同一頁的陣容和場次要一起讀（12/23 事故 23：23:16 讀到還沒排好的先發，場次少 3）
+_mw={}
+for _l in open(ROOT+'/data/raw/'+os.environ['RAW']+'/r17_w7.txt'):
+    if '|' in _l: _p=_l.split('|'); _a,_b=_p[0].split(','); _g=_p[1].split(','); _mw[_a]=int(_g[0]); _mw[_b]=int(_g[5])
+_dt=json.load(open(ROOT+'/data/live_D.json'))['t']
+for _t,_v in _mw.items():
+    if _dt[_t]['rem']!=_v: bad(38,f"{_dt[_t]['n']} 剩餘場次 {_dt[_t]['rem']}，對戰頁是 {_v}")
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（37 項全部通過）')
+print('verify OK（38 項全部通過）')

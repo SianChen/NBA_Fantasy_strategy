@@ -1,15 +1,15 @@
-10573|Bennett Stirtz
+5638|Jamal Murray
 10622|Ryan Conwell
 6568|Bones Hyland
 10065|Toumani Camara
 6572|Santi Aldama
 10104|Brandon Miller
 6595|Charles Bassey
-6038|Robert Williams III
+5185|Giannis Antetokounmpo
 6018|Wendell Carter Jr.
 5836|OG Anunoby
-5638|Jamal Murray
-5185|Giannis Antetokounmpo
+10573|Bennett Stirtz
+6038|Robert Williams III
 5294|Joel Embiid
 6212|Ty Jerome
 10595|Caleb Wilson
@@ -77,17 +77,17 @@
 6355|Anthony Edwards
 6014|Luka Dončić
 6030|Kevin Huerter
-6406|Aaron Nesmith
-6032|Grayson Allen
-6499|Naji Marshall
-10391|Jamison Battle
-6226|Daniel Gafford
-6450|Paul Reed
-6023|Miles Bridges
 4612|Stephen Curry
-6514|Evan Mobley
-10100|Keyonte George
+6032|Grayson Allen
+6023|Miles Bridges
 6452|Sam Merrill
+6226|Daniel Gafford
+6514|Evan Mobley
+6406|Aaron Nesmith
+10100|Keyonte George
+10391|Jamison Battle
+6499|Naji Marshall
+6450|Paul Reed
 6164|Ja Morant
 6175|Tyler Herro
 6550|Franz Wagner
