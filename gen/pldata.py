@@ -1,6 +1,6 @@
 # 球員卡資料 pldata（12/17 重建）：持有球員＋可撿名單；本季／近 30／14／7 天場均與每場價值；傷病
 import json,os,re,sys,html
-sys.path.insert(0,os.path.dirname(__file__)); from mvlog import val,load_gamelog,period_from_gamelog
+sys.path.insert(0,os.path.dirname(__file__)); from mvlog import val,load_gamelog,period_from_gamelog,NAMEFIX
 import datetime as _dt
 TODAY_=_dt.date.fromisoformat(os.environ['MV_TODAY']); GL=load_gamelog((TODAY_-_dt.timedelta(days=1)).isoformat()); FIXED=[]
 ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.environ['RAW']+'/'
@@ -51,6 +51,40 @@ for ln in open(RAW+'fa.txt'):
     if n in FAN: D[n]['sim']=1
 for n,d in D.items():
     if n in INJ: d['inj']=[INJ[n]['part'],INJ[n]['ret']+' 前後',re.sub('<[^>]+>','',INJH.get(n,''))]
+# 12/25 使用者要求：近 14 天逐場。g14＝新到舊 [台灣日期, 對手, 分鐘, 命中, 出手, 罰進, 罰球, 三分, 得分, 籃板, 助攻, 抄截, 阻攻, 失誤, 價值]；球隊有比賽但沒上場只有 [日期, 對手]
+MIN={}
+for _f in sorted(os.listdir(ROOT+'/data/gamelog')):
+    for _l in open(ROOT+'/data/gamelog/'+_f):
+        _p=_l.rstrip('\n').split('|')
+        if len(_p)>=11: MIN[(NAMEFIX.get(_p[0],_p[0]),_f[:10])]=int(float(_p[1].split(':')[0]))
+SCH={}
+for _l in open(ROOT+'/data/sched_season.txt'):
+    _p=_l.rstrip('\n').split('|')
+    if len(_p)>=3: SCH.setdefault(_p[1],{})[_p[0]]='@'+_p[2]; SCH.setdefault(_p[2],{})[_p[0]]=_p[1]
+TMH={}   # 球員當天所屬球隊（換過隊的人要用當時的隊查對手）
+for _f in sorted(os.listdir(ROOT+'/data/gamelog_team')):
+    for _l in open(ROOT+'/data/gamelog_team/'+_f):
+        _n,_t=_l.rstrip('\n').split('|'); TMH.setdefault(NAMEFIX.get(_n,_n),{})[_f[:10]]=_t
+def team_on(n,u,cur):
+    h=TMH.get(n,{})
+    if u in h: return h[u]
+    e=[x for x in h if x<u]; l=[x for x in h if x>u]
+    return cur if not l else (h[max(e)] if e else h[min(l)])
+_a=(TODAY_-_dt.timedelta(days=14)).isoformat(); _b=(TODAY_-_dt.timedelta(days=1)).isoformat(); NOOPP=[]
+_i=lambda v:int(v) if v==int(v) else v
+for n,d in D.items():
+    pl={u:x for u,x in GL.get(n,{}).items() if _a<=u<=_b}; tm={}
+    for k in range(14):
+        u=(TODAY_-_dt.timedelta(days=14-k)).isoformat(); o=SCH.get(team_on(n,u,d['t']),{}).get(u)
+        if o: tm[u]=o
+    R=[]
+    for u in sorted(set(pl)|set(tm),reverse=True):
+        t=_dt.date.fromisoformat(u)+_dt.timedelta(days=1); lab=f'{t.month}/{t.day}'
+        if u in pl:
+            if u not in tm: NOOPP.append((n,u))
+            R.append([lab,tm.get(u,'')]+[MIN.get((n,u),0)]+[_i(v) for v in pl[u]]+[round(val(pl[u]),1)])
+        else: R.append([lab,tm[u]])
+    if R: d['g14']=R
 miss=[n for n,d in D.items() if not d['id']]
 # 姓氏別名：沿用舊的，再補新球員中唯一的姓氏
 A={k:v for k,v in OLD.get('A',{}).items() if v in D}
@@ -63,4 +97,4 @@ H=H[:m.start(2)]+J+H[m.end(2):]; open(P,'w').write(H)
 # 12/22 事故 21：撿人模擬頁自己也有一份球員卡資料，12/17 重建後一直沒跟著更新；兩頁寫同一份
 F=open(ROOT+'/fatool.html').read(); fm=re.search(r'(<script[^>]*id="pldata"[^>]*>)(.*?)(</script>)',F,re.S); open(ROOT+'/fatool.html','w').write(F[:fm.start(2)]+J+F[fm.end(2):])
 print(len(D),len(A),'no id:',miss)
-print('gamelog 補回',FIXED)
+print('gamelog 補回',FIXED); print('逐場對不到賽程（換過隊）',NOOPP)
