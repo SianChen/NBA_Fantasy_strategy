@@ -1,21 +1,41 @@
 [
 {
+"n": "Luka Dončić",
+"rk": 2,
+"st": "O",
+"owner": "啞唬",
+"ret": "12/27",
+"w": 9,
+"slot": "PG",
+"part": "股四頭肌"
+},
+{
 "n": "Stephen Curry",
-"rk": 4,
+"rk": 3,
 "st": "Q",
 "owner": "啞唬",
-"ret": "12/23",
+"ret": "12/25",
 "w": 9,
-"slot": "G",
+"slot": "Util",
 "part": "手肘"
+},
+{
+"n": "Anthony Davis",
+"rk": 7,
+"st": "O",
+"owner": "波波",
+"ret": "12/26",
+"w": 9,
+"slot": "C",
+"part": "背"
 },
 {
 "n": "Anthony Edwards",
 "rk": 8,
 "st": "O",
 "owner": "CBC",
-"ret": "12/28",
-"w": 10,
+"ret": "1/18",
+"w": 13,
 "slot": "IL",
 "part": "膝"
 },
@@ -40,18 +60,8 @@
 "part": "膝"
 },
 {
-"n": "Tyrese Haliburton",
-"rk": 13,
-"st": "O",
-"owner": "波波",
-"ret": "1/9",
-"w": 11,
-"slot": "IL",
-"part": "大腿後側"
-},
-{
 "n": "Chet Holmgren",
-"rk": 14,
+"rk": 13,
 "st": "O",
 "owner": "OH",
 "ret": "1/2",
@@ -60,8 +70,18 @@
 "part": "膝"
 },
 {
+"n": "Tyrese Haliburton",
+"rk": 14,
+"st": "O",
+"owner": "波波",
+"ret": "1/9",
+"w": 11,
+"slot": "IL",
+"part": "大腿後側"
+},
+{
 "n": "Cade Cunningham",
-"rk": 16,
+"rk": 15,
 "st": "O",
 "owner": "OH",
 "ret": "12/27",
@@ -70,18 +90,8 @@
 "part": "膝"
 },
 {
-"n": "Cedric Coward",
-"rk": 25,
-"st": "Q",
-"owner": "金融",
-"ret": "12/23",
-"w": 9,
-"slot": "BN",
-"part": "頸"
-},
-{
 "n": "Franz Wagner",
-"rk": 26,
+"rk": 25,
 "st": "O",
 "owner": "啞唬",
 "ret": "12/29",
@@ -90,9 +100,19 @@
 "part": "腳踝"
 },
 {
-"n": "LeBron James",
-"rk": 34,
+"n": "Zion Williamson",
+"rk": 27,
 "st": "O",
+"owner": "金融",
+"ret": "12/26",
+"w": 9,
+"slot": "IL",
+"part": "個人因素"
+},
+{
+"n": "LeBron James",
+"rk": 33,
+"st": "P",
 "owner": "波波",
 "ret": "12/25",
 "w": 9,
@@ -101,7 +121,7 @@
 },
 {
 "n": "Kyrie Irving",
-"rk": 37,
+"rk": 36,
 "st": "O",
 "owner": "CBC",
 "ret": "12/26",
@@ -111,17 +131,17 @@
 },
 {
 "n": "Joel Embiid",
-"rk": 41,
+"rk": 37,
 "st": "O",
 "owner": "叫爸爸",
 "ret": "12/29",
 "w": 10,
-"slot": "BN",
+"slot": "C",
 "part": "腳踝"
 },
 {
 "n": "Paolo Banchero",
-"rk": 48,
+"rk": 45,
 "st": "O",
 "owner": "金融",
 "ret": "12/29",
@@ -131,7 +151,7 @@
 },
 {
 "n": "Ty Jerome",
-"rk": 49,
+"rk": 46,
 "st": "O",
 "owner": "叫爸爸",
 "ret": "1/3",
@@ -140,18 +160,8 @@
 "part": "大腿後側"
 },
 {
-"n": "Day'Ron Sharpe",
-"rk": 51,
-"st": "Q",
-"owner": "TWCA",
-"ret": "12/23",
-"w": 9,
-"slot": "IL",
-"part": "髖"
-},
-{
 "n": "Jabari Smith Jr.",
-"rk": 59,
+"rk": 57,
 "st": "O",
 "owner": "功夫",
 "ret": "12/27",
@@ -161,7 +171,7 @@
 },
 {
 "n": "Jalen Smith",
-"rk": 62,
+"rk": 60,
 "st": "O",
 "owner": "閃身步",
 "ret": "12/26",
@@ -171,7 +181,7 @@
 },
 {
 "n": "Moussa Diabaté",
-"rk": 66,
+"rk": 64,
 "st": "O",
 "owner": "TWCA",
 "ret": "12/26",
@@ -184,14 +194,24 @@
 "rk": 73,
 "st": "O",
 "owner": "CBC",
-"ret": "12/26",
-"w": 9,
+"ret": "12/29",
+"w": 10,
 "slot": "IL",
 "part": "腳踝"
 },
 {
-"n": "Damian Lillard",
+"n": "Caleb Wilson",
 "rk": 74,
+"st": "O",
+"owner": "叫爸爸",
+"ret": "12/26",
+"w": 9,
+"slot": "IL",
+"part": "手"
+},
+{
+"n": "Damian Lillard",
+"rk": 75,
 "st": "O",
 "owner": "CBC",
 "ret": "1/2",
@@ -200,68 +220,48 @@
 "part": "小腿"
 },
 {
-"n": "Caleb Wilson",
-"rk": 75,
-"st": "O",
-"owner": "叫爸爸",
-"ret": "12/23",
-"w": 9,
-"slot": "IL",
-"part": "手"
-},
-{
-"n": "Jalen Brunson",
-"rk": 79,
-"st": "Q",
-"owner": "波波",
-"ret": "12/23",
-"w": 9,
-"slot": "BN",
-"part": "手腕"
-},
-{
 "n": "Jalen Duren",
-"rk": 81,
+"rk": 78,
 "st": "O",
 "owner": "叫爸爸",
-"ret": "12/23",
+"ret": "12/26",
 "w": 9,
 "slot": "IL",
 "part": "大腿後側"
 },
 {
 "n": "Tyler Herro",
-"rk": 85,
+"rk": 79,
 "st": "O",
 "owner": "啞唬",
-"ret": "12/23",
+"ret": "12/27",
 "w": 9,
 "slot": "IL",
 "part": "背"
 },
 {
-"n": "Domantas Sabonis",
-"rk": 86,
+"n": "Grayson Allen",
+"rk": 91,
 "st": "Q",
-"owner": "CBC",
-"ret": "12/23",
+"owner": "啞唬",
+"ret": "12/26",
 "w": 9,
-"slot": "Util",
-"part": "大腿"
+"slot": "SF",
+"part": "膝"
 },
 {
-"n": "Tari Eason",
-"rk": 87,
-"st": "Q",
-"owner": "瑰骰",
-"ret": "12/23",
-"w": 9,
+"n": "P.J. Washington",
+"rk": 96,
+"st": "O",
+"owner": "OH",
+"ret": "12/29",
+"w": 10,
 "slot": "BN",
-"part": "腳趾"
+"part": "手指"
 },
 {
 "n": "Justin Champagnie",
-"rk": 92,
+"rk": 98,
 "st": "O",
 "owner": "自由球員",
 "ret": "2/25",
@@ -270,18 +270,8 @@
 "part": "腳"
 },
 {
-"n": "P.J. Washington",
-"rk": 95,
-"st": "O",
-"owner": "OH",
-"ret": "12/26",
-"w": 9,
-"slot": "BN",
-"part": "手指"
-},
-{
 "n": "Myles Turner",
-"rk": 101,
+"rk": 100,
 "st": "O",
 "owner": "波波",
 "ret": "1/12",
@@ -291,17 +281,17 @@
 },
 {
 "n": "Darryn Peterson",
-"rk": 106,
+"rk": 105,
 "st": "O",
 "owner": "OH",
-"ret": "12/26",
-"w": 9,
+"ret": "12/30",
+"w": 10,
 "slot": "BN",
 "part": "鼠蹊"
 },
 {
 "n": "Ajay Mitchell",
-"rk": 107,
+"rk": 110,
 "st": "OFS",
 "owner": "自由球員",
 "ret": "10/1",
@@ -311,21 +301,21 @@
 },
 {
 "n": "Ja Morant",
-"rk": 108,
-"st": "D",
+"rk": 112,
+"st": "O",
 "owner": "啞唬",
-"ret": "12/23",
+"ret": "12/26",
 "w": 9,
 "slot": "IL",
 "part": "鼻"
 },
 {
 "n": "CJ McCollum",
-"rk": 114,
+"rk": 115,
 "st": "O",
 "owner": "閃身步",
-"ret": "12/26",
-"w": 9,
+"ret": "12/29",
+"w": 10,
 "slot": "IL",
 "part": "小腿"
 },
@@ -334,44 +324,34 @@
 "rk": 116,
 "st": "O",
 "owner": "自由球員",
-"ret": "12/23",
+"ret": "12/27",
 "w": 9,
 "slot": null,
 "part": "膝"
 },
 {
-"n": "Alex Caruso",
-"rk": 117,
-"st": "O",
-"owner": "waiver",
-"ret": "12/23",
-"w": 9,
-"slot": null,
-"part": "腳踝"
-},
-{
 "n": "Jakob Poeltl",
-"rk": 118,
-"st": "Q",
+"rk": 120,
+"st": "O",
 "owner": "閃身步",
-"ret": "12/23",
+"ret": "12/26",
 "w": 9,
 "slot": "BN",
 "part": "腹斜肌"
 },
 {
-"n": "Collin Gillespie",
-"rk": 122,
-"st": "O",
-"owner": "自由球員",
-"ret": "12/23",
+"n": "Coby White",
+"rk": 121,
+"st": "Q",
+"owner": "OH",
+"ret": "12/26",
 "w": 9,
-"slot": null,
-"part": "腳踝"
+"slot": "PG",
+"part": "鼠蹊"
 },
 {
 "n": "Jalen Williams",
-"rk": 124,
+"rk": 123,
 "st": "O",
 "owner": "自由球員",
 "ret": "3/2",
@@ -380,11 +360,31 @@
 "part": "腿"
 },
 {
+"n": "Collin Gillespie",
+"rk": 124,
+"st": "O",
+"owner": "自由球員",
+"ret": "12/26",
+"w": 9,
+"slot": null,
+"part": "腳踝"
+},
+{
 "n": "Bones Hyland",
-"rk": 128,
-"st": "Q",
+"rk": 127,
+"st": "O",
 "owner": "叫爸爸",
-"ret": "12/23",
+"ret": "12/27",
+"w": 9,
+"slot": "G",
+"part": "腳踝"
+},
+{
+"n": "Darius Garland",
+"rk": 138,
+"st": "Q",
+"owner": "OH",
+"ret": "12/26",
 "w": 9,
 "slot": "G",
 "part": "腳踝"

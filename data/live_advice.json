@@ -1,234 +1,234 @@
 {
-"rows": "<tr><th scope=\"row\" class=\"pn\">Mitchell Robinson<span class=\"nba\">BOS · C</span></th><td>自由球員</td><td class=\"num\">+0.4</td><td class=\"num\">+0.4<small class=\"gp\">3 場</small></td><td class=\"num\">+0.0<small class=\"gp\">4 場</small></td><td class=\"num\">3</td><td class=\"num fgc\">.833<small>2.5/3.0</small></td><td class=\"num fgc\">.600<small>3.0/5.0</small></td><td class=\"num\">0.0</td><td class=\"num\">8.0</td><td class=\"num\">7.5</td><td class=\"num\">1.5</td><td class=\"num\">0.8</td><td class=\"num\">3.0</td><td class=\"num\">1.0</td><td>阻攻、FG%</td><td class=\"fit\"><span class=\"tm tm7\">唐粉</span>、<span class=\"tm tm10\">閃身步</span>、<span class=\"tm tm6\">啞唬</span></td></tr><tr><th scope=\"row\" class=\"pn\">Tidjane Salaün<span class=\"nba\">CHA · PF,C</span></th><td>自由球員</td><td class=\"num\">−0.7</td><td class=\"num\">−0.7<small class=\"gp\">4 場</small></td><td class=\"num\">−1.3<small class=\"gp\">5 場</small></td><td class=\"num\">4</td><td class=\"num fgc\">.882<small>3.0/3.4</small></td><td class=\"num fgc\">1.000<small>0.4/0.4</small></td><td class=\"num\">2.8</td><td class=\"num\">9.2</td><td class=\"num\">2.8</td><td class=\"num\">0.8</td><td class=\"num\">0.8</td><td class=\"num\">0.4</td><td class=\"num\">0.6</td><td>FG%、三分</td><td class=\"fit\"><span class=\"tm tm3\">YUMA</span>、<span class=\"tm tm8\">TWCA</span>、<span class=\"tm tm11\">波波</span></td></tr><tr><th scope=\"row\" class=\"pn\">Matisse Thybulle<span class=\"nba\">LAL · SG,SF</span></th><td>自由球員</td><td class=\"num\">−0.9</td><td class=\"num\">−5.5<small class=\"gp\">3 場</small></td><td class=\"num\">−1.8<small class=\"gp\">5 場</small></td><td class=\"num\">28</td><td class=\"num fgc\">.381<small>1.6/4.2</small></td><td class=\"num fgc\">1.000<small>0.6/0.6</small></td><td class=\"num\">0.6</td><td class=\"num\">4.4</td><td class=\"num\">2.4</td><td class=\"num\">1.6</td><td class=\"num\">2.8</td><td class=\"num\">0.2</td><td class=\"num\">0.6</td><td>抄截、FT%</td><td class=\"fit\"><span class=\"tm tm1\">叫爸爸</span>、<span class=\"tm tm8\">TWCA</span>、<span class=\"tm tm7\">唐粉</span></td></tr><tr><th scope=\"row\" class=\"pn\">Carter Bryant<span class=\"nba\">SAS · SF,PF</span></th><td>自由球員</td><td class=\"num\">+1.9</td><td class=\"num\">+1.9<small class=\"gp\">4 場</small></td><td class=\"num\">−1.9<small class=\"gp\">6 場</small></td><td class=\"num\">4</td><td class=\"num fgc\">.452<small>2.8/6.2</small></td><td class=\"num fgc\">.583<small>0.7/1.2</small></td><td class=\"num\">1.7</td><td class=\"num\">8.0</td><td class=\"num\">4.3</td><td class=\"num\">1.7</td><td class=\"num\">2.0</td><td class=\"num\">0.2</td><td class=\"num\">1.0</td><td>抄截、三分</td><td class=\"fit\"><span class=\"tm tm8\">TWCA</span>、<span class=\"tm tm11\">波波</span>、<span class=\"tm tm5\">CBC</span></td></tr><tr><th scope=\"row\" class=\"pn\">Craig Porter Jr.<span class=\"nba\">CLE · PG,SG</span></th><td>自由球員</td><td class=\"num\">−2.2</td><td class=\"num\">−2.2<small class=\"gp\">4 場</small></td><td class=\"num\">−2.2<small class=\"gp\">4 場</small></td><td class=\"num\">4</td><td class=\"num fgc\">.375<small>1.5/4.0</small></td><td class=\"num fgc\">.867<small>1.3/1.5</small></td><td class=\"num\">0.5</td><td class=\"num\">4.8</td><td class=\"num\">5.0</td><td class=\"num\">4.0</td><td class=\"num\">1.3</td><td class=\"num\">0.8</td><td class=\"num\">1.3</td><td>抄截、阻攻</td><td class=\"fit\"><span class=\"tm tm8\">TWCA</span>、<span class=\"tm tm10\">閃身步</span>、<span class=\"tm tm7\">唐粉</span></td></tr><tr><th scope=\"row\" class=\"pn\">Gary Trent Jr.<span class=\"nba\">MIL · SG,SF</span></th><td>自由球員</td><td class=\"num\">−2.4</td><td class=\"num\">−2.4<small class=\"gp\">4 場</small></td><td class=\"num\">−2.4<small class=\"gp\">4 場</small></td><td class=\"num\">4</td><td class=\"num fgc\">.442<small>5.0/11.3</small></td><td class=\"num fgc\">1.000<small>2.5/2.5</small></td><td class=\"num\">3.3</td><td class=\"num\">15.8</td><td class=\"num\">0.8</td><td class=\"num\">1.3</td><td class=\"num\">0.8</td><td class=\"num\">0.0</td><td class=\"num\">1.0</td><td>三分、FT%</td><td class=\"fit\"><span class=\"tm tm9\">金融</span>、<span class=\"tm tm8\">TWCA</span>、<span class=\"tm tm11\">波波</span></td></tr><tr><th scope=\"row\" class=\"pn\">Sam Hauser<span class=\"nba\">BOS · SF,PF</span></th><td>waiver（12/25 清空）</td><td class=\"num\">−4.9</td><td class=\"num\">−6.1<small class=\"gp\">3 場</small></td><td class=\"num\">−2.4<small class=\"gp\">5 場</small></td><td class=\"num\">29</td><td class=\"num fgc\">.553<small>4.2/7.6</small></td><td class=\"num fgc\">1.000<small>0.6/0.6</small></td><td class=\"num\">3.0</td><td class=\"num\">12.0</td><td class=\"num\">2.2</td><td class=\"num\">2.6</td><td class=\"num\">0.4</td><td class=\"num\">0.2</td><td class=\"num\">0.6</td><td>三分、FG%</td><td class=\"fit\"><span class=\"tm tm3\">YUMA</span>、<span class=\"tm tm8\">TWCA</span>、<span class=\"tm tm11\">波波</span></td></tr><tr><th scope=\"row\" class=\"pn\">Nic Claxton<span class=\"nba\">CHI · C</span></th><td>waiver（12/24 清空）</td><td class=\"num\">−4.0</td><td class=\"num\">−3.0<small class=\"gp\">4 場</small></td><td class=\"num\">−2.6<small class=\"gp\">7 場</small></td><td class=\"num\">19</td><td class=\"num fgc\">.696<small>3.9/5.6</small></td><td class=\"num fgc\">.765<small>1.3/1.7</small></td><td class=\"num\">0.0</td><td class=\"num\">9.0</td><td class=\"num\">5.6</td><td class=\"num\">1.6</td><td class=\"num\">0.6</td><td class=\"num\">0.9</td><td class=\"num\">0.7</td><td>FG%、阻攻</td><td class=\"fit\"><span class=\"tm tm7\">唐粉</span>、<span class=\"tm tm10\">閃身步</span>、<span class=\"tm tm6\">啞唬</span></td></tr>",
+"rows": "<tr><th scope=\"row\" class=\"pn\">Mitchell Robinson<span class=\"nba\">BOS · C</span></th><td>自由球員</td><td class=\"num\">+0.7</td><td class=\"num\">+0.7<small class=\"gp\">3 場</small></td><td class=\"num\">+0.3<small class=\"gp\">5 場</small></td><td class=\"num\">3</td><td class=\"num fgc\">.769<small>2.0/2.6</small></td><td class=\"num fgc\">.667<small>3.2/4.8</small></td><td class=\"num\">0.0</td><td class=\"num\">7.2</td><td class=\"num\">8.2</td><td class=\"num\">1.2</td><td class=\"num\">1.2</td><td class=\"num\">2.4</td><td class=\"num\">1.0</td><td>阻攻、籃板</td><td class=\"fit\"><span class=\"tm tm6\">啞唬</span>、<span class=\"tm tm11\">波波</span>、<span class=\"tm tm10\">閃身步</span></td></tr><tr><th scope=\"row\" class=\"pn\">Luguentz Dort<span class=\"nba\">ATL · SG,SF</span></th><td>自由球員</td><td class=\"num\">−3.8</td><td class=\"num\">+2.0<small class=\"gp\">3 場</small></td><td class=\"num\">−0.8<small class=\"gp\">5 場</small></td><td class=\"num\">27</td><td class=\"num fgc\">.367<small>3.6/9.8</small></td><td class=\"num fgc\">.947<small>3.6/3.8</small></td><td class=\"num\">2.0</td><td class=\"num\">12.8</td><td class=\"num\">5.2</td><td class=\"num\">2.2</td><td class=\"num\">1.4</td><td class=\"num\">0.2</td><td class=\"num\">1.0</td><td>FT%、抄截</td><td class=\"fit\"><span class=\"tm tm1\">叫爸爸</span>、<span class=\"tm tm8\">TWCA</span>、<span class=\"tm tm7\">唐粉</span></td></tr><tr><th scope=\"row\" class=\"pn\">Kris Dunn<span class=\"nba\">DEN · PG,SG</span></th><td>自由球員</td><td class=\"num\">−1.6</td><td class=\"num\">+5.1<small class=\"gp\">3 場</small></td><td class=\"num\">−1.0<small class=\"gp\">5 場</small></td><td class=\"num\">28</td><td class=\"num fgc\">.450<small>1.8/4.0</small></td><td class=\"num fgc\">.500<small>0.2/0.4</small></td><td class=\"num\">1.0</td><td class=\"num\">4.8</td><td class=\"num\">1.6</td><td class=\"num\">3.6</td><td class=\"num\">2.6</td><td class=\"num\">0.4</td><td class=\"num\">0.8</td><td>抄截、助攻</td><td class=\"fit\"><span class=\"tm tm1\">叫爸爸</span>、<span class=\"tm tm8\">TWCA</span>、<span class=\"tm tm10\">閃身步</span></td></tr><tr><th scope=\"row\" class=\"pn\">Caleb Martin<span class=\"nba\">DAL · SF,PF</span></th><td>自由球員</td><td class=\"num\">−2.7</td><td class=\"num\">+2.0<small class=\"gp\">3 場</small></td><td class=\"num\">−1.7<small class=\"gp\">6 場</small></td><td class=\"num\">22</td><td class=\"num fgc\">.433<small>4.2/9.7</small></td><td class=\"num fgc\">.800<small>0.8/1.0</small></td><td class=\"num\">1.8</td><td class=\"num\">11.0</td><td class=\"num\">3.2</td><td class=\"num\">3.2</td><td class=\"num\">1.2</td><td class=\"num\">0.7</td><td class=\"num\">1.2</td><td>抄截、阻攻</td><td class=\"fit\"><span class=\"tm tm8\">TWCA</span>、<span class=\"tm tm7\">唐粉</span>、<span class=\"tm tm6\">啞唬</span></td></tr><tr><th scope=\"row\" class=\"pn\">Buddy Hield<span class=\"nba\">CHI · SG,SF</span></th><td>自由球員</td><td class=\"num\">−2.6</td><td class=\"num\">−1.2<small class=\"gp\">4 場</small></td><td class=\"num\">−1.8<small class=\"gp\">7 場</small></td><td class=\"num\">28</td><td class=\"num fgc\">.474<small>3.6/7.6</small></td><td class=\"num fgc\">.750<small>0.3/0.4</small></td><td class=\"num\">2.7</td><td class=\"num\">10.1</td><td class=\"num\">3.4</td><td class=\"num\">2.4</td><td class=\"num\">0.9</td><td class=\"num\">0.6</td><td class=\"num\">1.0</td><td>三分、FG%</td><td class=\"fit\"><span class=\"tm tm5\">CBC</span>、<span class=\"tm tm8\">TWCA</span>、<span class=\"tm tm11\">波波</span></td></tr><tr><th scope=\"row\" class=\"pn\">Tidjane Salaün<span class=\"nba\">CHA · PF,C</span></th><td>自由球員</td><td class=\"num\">−1.5</td><td class=\"num\">−1.5<small class=\"gp\">4 場</small></td><td class=\"num\">−1.9<small class=\"gp\">6 場</small></td><td class=\"num\">4</td><td class=\"num fgc\">.848<small>2.8/3.3</small></td><td class=\"num fgc\">1.000<small>0.3/0.3</small></td><td class=\"num\">2.7</td><td class=\"num\">8.7</td><td class=\"num\">2.7</td><td class=\"num\">0.7</td><td class=\"num\">0.7</td><td class=\"num\">0.5</td><td class=\"num\">0.5</td><td>FG%、三分</td><td class=\"fit\"><span class=\"tm tm5\">CBC</span>、<span class=\"tm tm8\">TWCA</span>、<span class=\"tm tm11\">波波</span></td></tr><tr><th scope=\"row\" class=\"pn\">Ryan Kalkbrenner<span class=\"nba\">CHA · C</span></th><td>自由球員</td><td class=\"num\">−3.9</td><td class=\"num\">+1.2<small class=\"gp\">4 場</small></td><td class=\"num\">−2.2<small class=\"gp\">7 場</small></td><td class=\"num\">28</td><td class=\"num fgc\">.750<small>3.3/4.4</small></td><td class=\"num fgc\">.538<small>0.7/1.3</small></td><td class=\"num\">0.0</td><td class=\"num\">7.3</td><td class=\"num\">7.1</td><td class=\"num\">1.7</td><td class=\"num\">0.3</td><td class=\"num\">1.7</td><td class=\"num\">0.9</td><td>阻攻、FG%</td><td class=\"fit\"><span class=\"tm tm8\">TWCA</span>、<span class=\"tm tm5\">CBC</span>、<span class=\"tm tm7\">唐粉</span></td></tr><tr><th scope=\"row\" class=\"pn\">Carter Bryant<span class=\"nba\">SAS · SF,PF</span></th><td>自由球員</td><td class=\"num\">+0.9</td><td class=\"num\">+0.9<small class=\"gp\">4 場</small></td><td class=\"num\">−2.2<small class=\"gp\">7 場</small></td><td class=\"num\">4</td><td class=\"num fgc\">.492<small>2.9/5.9</small></td><td class=\"num fgc\">.636<small>0.7/1.1</small></td><td class=\"num\">1.6</td><td class=\"num\">8.0</td><td class=\"num\">3.9</td><td class=\"num\">1.4</td><td class=\"num\">1.9</td><td class=\"num\">0.1</td><td class=\"num\">1.0</td><td>抄截、FG%</td><td class=\"fit\"><span class=\"tm tm8\">TWCA</span>、<span class=\"tm tm2\">功夫</span>、<span class=\"tm tm4\">OH</span></td></tr>",
 "info": {
 "TWCA": {
-"pw": 37.7,
-"sc": "1-8",
+"pw": 61.1,
+"sc": "2-7",
 "need": [
 [
-"抄截",
-9
+"失誤",
+10
 ],
 [
-"失誤",
+"抄截",
 8
 ],
 [
-"三分",
+"FG%",
 6
 ]
 ],
 "ps": [
-11,
-9,
-6,
-50,
+8,
+1,
+33,
+98,
 100,
-95,
-34,
-93,
-25
+94,
+43,
+99,
+1
 ],
-"pick": "Matisse Thybulle",
+"pick": "Kris Dunn",
 "pz": [
 [
-"抄截",
-4.7
-],
-[
 "失誤",
-1.7
+1.4
 ],
 [
-"三分",
--1.1
+"抄截",
+4.1
+],
+[
+"FG%",
+-0.1
 ]
 ],
 "drop": [
 [
 "Kenrich Williams",
--6.0,
+-5.7,
 -4.9
 ],
 [
-"Pelle Larsson",
--3.5,
--2.6
+"Scoot Henderson",
+-4.2,
+-5.8
 ],
 [
-"Scoot Henderson",
--3.5,
--6.0
+"Pelle Larsson",
+-3.8,
+-2.5
 ]
 ],
 "rem": [
-30,
-30
+22,
+16
 ],
 "op": "啞唬",
-"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">1</span><h3><span class=\"tm tm8\">TWCA Paladin</span></h3><span class=\"tag\">勢均力敵</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm6\">啞唬</span> · 目前 1-8 · 已賽 11/41 對 12/42 場 · 預估勝率 38%</p>\n"
+"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">1</span><h3><span class=\"tm tm8\">TWCA Paladin</span></h3><span class=\"tag\">勢均力敵</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm6\">啞唬</span> · 目前 2-7 · 已賽 21/43 對 22/38 場 · 預估勝率 61%</p>\n"
 },
 "波波": {
-"pw": 63.1,
-"sc": "8-1",
+"pw": 75.7,
+"sc": "6-3",
 "need": [
 [
 "三分",
 10
 ],
 [
-"得分",
-7
+"籃板",
+8
 ],
 [
-"籃板",
+"得分",
 7
 ]
 ],
 "ps": [
-91,
-71,
-22,
-65,
-56,
-3,
-23,
+100,
+35,
+53,
+96,
+14,
+0,
+30,
 97,
-59
+92
 ],
-"pick": "Gary Trent Jr.",
+"pick": "Max Strus",
 "pz": [
 [
 "三分",
-1.6
-],
-[
-"得分",
-0.0
+1.0
 ],
 [
 "籃板",
--1.9
+0.1
+],
+[
+"得分",
+-1.0
 ]
 ],
 "drop": [
 [
 "Julian Champagnie",
--5.2,
--3.0
+-4.8,
+-2.8
 ],
 [
 "Isaac Okoro",
--3.2,
--5.5
+-4.2,
+-5.8
 ],
 [
 "Khaman Maluach",
--2.7,
--3.6
+-1.7,
+-3.8
 ]
 ],
 "rem": [
-30,
-32
+20,
+22
 ],
 "op": "唐粉",
-"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">2</span><h3><span class=\"tm tm11\">波波維奇娶徒弟前妻</span></h3><span class=\"tag\">勢均力敵</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm7\">唐粉</span> · 目前 8-1 · 已賽 12/42 對 12/44 場 · 預估勝率 63%</p>\n"
+"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">2</span><h3><span class=\"tm tm11\">波波維奇娶徒弟前妻</span></h3><span class=\"tag\">占上風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm7\">唐粉</span> · 目前 6-3 · 已賽 22/42 對 22/44 場 · 預估勝率 76%</p>\n"
 },
 "CBC": {
-"pw": 0.3,
-"sc": "5-3-1",
+"pw": 0.0,
+"sc": "3-6",
 "need": [
+[
+"FG%",
+12
+],
 [
 "三分",
 12
 ],
 [
 "得分",
-12
-],
-[
-"助攻",
 12
 ]
 ],
 "ps": [
-3,
-99,
-9,
+0,
+100,
+2,
 0,
 0,
-6,
 0,
-34,
-88
+0,
+33,
+97
 ],
-"pick": "Gary Trent Jr.",
+"pick": "Tidjane Salaün",
 "pz": [
 [
+"FG%",
+1.8
+],
+[
 "三分",
-1.6
+1.0
 ],
 [
 "得分",
-0.0
-],
-[
-"助攻",
 -1.2
 ]
 ],
 "drop": [
 [
+"DeMar DeRozan",
+-6.3,
+-5.9
+],
+[
 "Jamal Shead",
--5.6,
+-5.2,
 -4.2
 ],
 [
-"DeMar DeRozan",
--4.0,
--6.0
-],
-[
-"Derik Queen",
--2.9,
--2.2
+"De'Andre Hunter",
+-3.6,
+-3.6
 ]
 ],
 "rem": [
-26,
-29
+14,
+19
 ],
 "op": "瑰骰",
-"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">3</span><h3><span class=\"tm tm5\">CBC</span></h3><span class=\"tag\">處於下風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm12\">瑰骰</span> · 目前 5-3-1 · 已賽 12/38 對 9/38 場 · 預估勝率 0%</p>\n"
+"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">3</span><h3><span class=\"tm tm5\">CBC</span></h3><span class=\"tag\">處於下風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm12\">瑰骰</span> · 目前 3-6 · 已賽 22/36 對 19/38 場 · 預估勝率 0%</p>\n"
 },
 "閃身步": {
-"pw": 96.9,
-"sc": "5-4",
+"pw": 98.5,
+"sc": "7-2",
 "need": [
 [
 "失誤",
 12
 ],
 [
-"阻攻",
-7
+"助攻",
+8
 ],
 [
 "籃板",
-6
+7
 ]
 ],
 "ps": [
-50,
-29,
-62,
-84,
-98,
-98,
-98,
-91,
-44
+71,
+1,
+95,
+79,
+99,
+88,
+82,
+89,
+82
 ],
 "pick": "Mitchell Robinson",
 "pz": [
@@ -237,108 +237,108 @@
 1.2
 ],
 [
-"阻攻",
-4.7
+"助攻",
+-1.2
 ],
 [
 "籃板",
-0.8
+1.1
 ]
 ],
 "drop": [
 [
-"Brook Lopez",
--3.7,
--1.9
-],
-[
-"Naz Reid",
--3.4,
--2.6
+"Precious Achiuwa",
+-2.9,
+-3.8
 ],
 [
 "Jakob Poeltl",
--2.0,
+-2.5,
 -1.6
+],
+[
+"Naz Reid",
+-1.5,
+-2.3
 ]
 ],
 "rem": [
-30,
-29
+18,
+20
 ],
 "op": "OH",
-"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">4</span><h3><span class=\"tm tm10\">閃身步 蝦嘎啦嘎嘣</span></h3><span class=\"tag\">占上風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm4\">OH</span> · 目前 5-4 · 已賽 12/42 對 11/40 場 · 預估勝率 97%</p>\n"
+"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">4</span><h3><span class=\"tm tm10\">閃身步 蝦嘎啦嘎嘣</span></h3><span class=\"tag\">占上風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm4\">OH</span> · 目前 7-2 · 已賽 22/40 對 21/41 場 · 預估勝率 99%</p>\n"
 },
 "唐粉": {
-"pw": 36.9,
-"sc": "1-8",
+"pw": 24.3,
+"sc": "3-6",
 "need": [
-[
-"阻攻",
-11
-],
 [
 "FT%",
 10
 ],
 [
-"FG%",
+"阻攻",
+10
+],
+[
+"三分",
 9
 ]
 ],
 "ps": [
-9,
-29,
-78,
-35,
-44,
-97,
-77,
+0,
+65,
+47,
+4,
+86,
+100,
+70,
 3,
-41
+8
 ],
-"pick": "Mitchell Robinson",
+"pick": "Gary Trent Jr.",
 "pz": [
 [
-"阻攻",
-4.7
-],
-[
 "FT%",
--2.5
+1.3
 ],
 [
-"FG%",
+"阻攻",
+-1.3
+],
+[
+"三分",
 1.6
 ]
 ],
 "drop": [
 [
 "Jonathan Kuminga",
--5.7,
--3.2
+-4.0,
+-3.1
 ],
 [
-"Cameron Johnson",
--1.8,
--2.2
+"Josh Giddey",
+-1.9,
+-2.5
 ],
 [
-"Josh Hart",
--1.6,
--1.7
+"Yaxel Lendeborg",
+-1.5,
+-0.7
 ]
 ],
 "rem": [
-32,
-30
+22,
+20
 ],
 "op": "波波",
-"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">5</span><h3><span class=\"tm tm7\">唐粉俱樂部</span></h3><span class=\"tag\">勢均力敵</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm11\">波波</span> · 目前 1-8 · 已賽 12/44 對 12/42 場 · 預估勝率 37%</p>\n"
+"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">5</span><h3><span class=\"tm tm7\">唐粉俱樂部</span></h3><span class=\"tag\">處於下風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm11\">波波</span> · 目前 3-6 · 已賽 22/44 對 22/42 場 · 預估勝率 24%</p>\n"
 },
 "啞唬": {
-"pw": 62.3,
-"sc": "8-1",
+"pw": 38.9,
+"sc": "7-2",
 "need": [
 [
 "阻攻",
@@ -346,7 +346,7 @@
 ],
 [
 "籃板",
-11
+9
 ],
 [
 "失誤",
@@ -354,25 +354,25 @@
 ]
 ],
 "ps": [
-89,
-91,
-94,
-50,
+92,
+99,
+67,
+2,
 0,
-5,
-66,
-7,
-75
+6,
+57,
+1,
+99
 ],
 "pick": "Mitchell Robinson",
 "pz": [
 [
 "阻攻",
-4.7
+3.5
 ],
 [
 "籃板",
-0.8
+1.1
 ],
 [
 "失誤",
@@ -381,38 +381,38 @@
 ],
 "drop": [
 [
-"Naji Marshall",
--2.9,
--3.2
-],
-[
 "Jamison Battle",
--2.7,
+-3.6,
 -5.4
 ],
 [
-"Kevin Huerter",
--1.7,
--2.8
+"Naji Marshall",
+-3.1,
+-3.2
+],
+[
+"Evan Mobley",
+-3.0,
+-1.0
 ]
 ],
 "rem": [
-30,
-30
+16,
+22
 ],
 "op": "TWCA",
-"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">6</span><h3><span class=\"tm tm6\">啞唬奇摩管理員</span></h3><span class=\"tag\">勢均力敵</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm8\">TWCA</span> · 目前 8-1 · 已賽 12/42 對 11/41 場 · 預估勝率 62%</p>\n"
+"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">6</span><h3><span class=\"tm tm6\">啞唬奇摩管理員</span></h3><span class=\"tag\">勢均力敵</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm8\">TWCA</span> · 目前 7-2 · 已賽 22/38 對 21/43 場 · 預估勝率 39%</p>\n"
 },
 "功夫": {
-"pw": 77.9,
-"sc": "5-4",
+"pw": 54.0,
+"sc": "3-6",
 "need": [
 [
-"FG%",
-7
+"失誤",
+8
 ],
 [
-"失誤",
+"FG%",
 7
 ],
 [
@@ -421,149 +421,82 @@
 ]
 ],
 "ps": [
-52,
-88,
-64,
-64,
+8,
+81,
+7,
+68,
 24,
-97,
-91,
-35,
-29
+100,
+100,
+66,
+4
 ],
-"pick": "Matisse Thybulle",
+"pick": "Kris Dunn",
 "pz": [
 [
-"FG%",
--0.5
+"失誤",
+1.4
 ],
 [
-"失誤",
-1.7
+"FG%",
+-0.1
 ],
 [
 "抄截",
-4.7
+4.1
 ]
 ],
 "drop": [
 [
+"Jake LaRavia",
+-4.0,
+-4.0
+],
+[
 "Zach Edey",
--1.7,
--2.8
+-2.2,
+-3.0
 ],
 [
 "Ivica Zubac",
--1.0,
--2.6
-],
-[
-"Jake LaRavia",
--0.7,
--3.7
+-1.1,
+-2.7
 ]
 ],
 "rem": [
-30,
-32
+20,
+21
 ],
 "op": "叫爸爸",
-"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">7</span><h3><span class=\"tm tm2\">功夫肯尼</span></h3><span class=\"tag\">占上風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm1\">叫爸爸</span> · 目前 5-4 · 已賽 9/39 對 13/45 場 · 預估勝率 78%</p>\n"
+"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">7</span><h3><span class=\"tm tm2\">功夫肯尼</span></h3><span class=\"tag\">勢均力敵</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm1\">叫爸爸</span> · 目前 3-6 · 已賽 19/39 對 23/44 場 · 預估勝率 54%</p>\n"
 },
 "瑰骰": {
-"pw": 99.7,
-"sc": "3-5-1",
-"need": [
-[
-"失誤",
-10
-],
-[
-"三分",
-7
-],
-[
-"助攻",
-7
-]
-],
-"ps": [
-97,
-1,
-91,
-100,
-100,
-94,
-100,
-66,
-12
-],
-"pick": "Sam Hauser",
-"pz": [
-[
-"失誤",
-1.7
-],
-[
-"三分",
-1.3
-],
-[
-"助攻",
--0.5
-]
-],
-"drop": [
-[
-"Jeremiah Fears",
--4.2,
--1.7
-],
-[
-"Brice Sensabaugh",
--2.6,
--3.5
-],
-[
-"Quentin Grimes",
--2.2,
--3.2
-]
-],
-"rem": [
-29,
-26
-],
-"op": "CBC",
-"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">8</span><h3><span class=\"tm tm12\">瑰骰狠大</span></h3><span class=\"tag\">占上風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm5\">CBC</span> · 目前 3-5-1 · 已賽 9/38 對 12/38 場 · 預估勝率 100%</p>\n"
-},
-"金融": {
-"pw": 85.2,
-"sc": "4-5",
+"pw": 100.0,
+"sc": "6-3",
 "need": [
 [
 "FT%",
-11
+8
 ],
 [
-"失誤",
-11
+"助攻",
+7
 ],
 [
 "三分",
-9
+6
 ]
 ],
 "ps": [
-36,
-54,
-84,
-92,
-97,
-97,
-48,
-18,
-44
+100,
+0,
+98,
+100,
+100,
+100,
+100,
+67,
+3
 ],
 "pick": "Gary Trent Jr.",
 "pz": [
@@ -572,8 +505,8 @@
 1.3
 ],
 [
-"失誤",
-1.2
+"助攻",
+-1.2
 ],
 [
 "三分",
@@ -582,98 +515,165 @@
 ],
 "drop": [
 [
-"Nikola Vučević",
--6.6,
--7.7
+"Quentin Grimes",
+-2.5,
+-3.3
 ],
 [
-"Deni Avdija",
--5.8,
--0.8
+"Brice Sensabaugh",
+-2.2,
+-3.6
 ],
 [
-"Rudy Gobert",
--4.1,
--6.1
+"Jeremiah Fears",
+-1.4,
+-1.4
 ]
 ],
 "rem": [
-32,
-33
+19,
+14
 ],
-"op": "YUMA",
-"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">9</span><h3><span class=\"tm tm9\">金融監督管理委員會主委</span></h3><span class=\"tag\">占上風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm3\">YUMA</span> · 目前 4-5 · 已賽 11/43 對 12/45 場 · 預估勝率 85%</p>\n"
+"op": "CBC",
+"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">8</span><h3><span class=\"tm tm12\">瑰骰狠大</span></h3><span class=\"tag\">占上風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm5\">CBC</span> · 目前 6-3 · 已賽 19/38 對 22/36 場 · 預估勝率 100%</p>\n"
 },
-"YUMA": {
-"pw": 14.8,
+"金融": {
+"pw": 88.4,
 "sc": "5-4",
 "need": [
 [
+"FT%",
+11
+],
+[
+"失誤",
+11
+],
+[
 "FG%",
-12
-],
-[
-"三分",
-11
-],
-[
-"得分",
-11
+10
 ]
 ],
 "ps": [
-64,
-46,
-16,
-8,
-3,
-3,
-52,
+35,
+9,
+94,
 82,
-56
+100,
+97,
+86,
+5,
+55
 ],
 "pick": "Tidjane Salaün",
 "pz": [
 [
-"FG%",
-2.0
+"FT%",
+0.2
 ],
 [
+"失誤",
+1.8
+],
+[
+"FG%",
+1.8
+]
+],
+"drop": [
+[
+"Rudy Gobert",
+-4.7,
+-6.3
+],
+[
+"Nikola Vučević",
+-4.7,
+-7.3
+],
+[
+"Rui Hachimura",
+-3.1,
+-2.7
+]
+],
+"rem": [
+22,
+22
+],
+"op": "YUMA",
+"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">9</span><h3><span class=\"tm tm9\">金融監督管理委員會主委</span></h3><span class=\"tag\">占上風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm3\">YUMA</span> · 目前 5-4 · 已賽 21/43 對 22/44 場 · 預估勝率 88%</p>\n"
+},
+"YUMA": {
+"pw": 11.6,
+"sc": "4-5",
+"need": [
+[
 "三分",
-1.1
+11
 ],
 [
 "得分",
--1.1
+11
+],
+[
+"籃板",
+11
+]
+],
+"ps": [
+65,
+91,
+6,
+18,
+0,
+3,
+14,
+95,
+45
+],
+"pick": "Max Strus",
+"pz": [
+[
+"三分",
+1.0
+],
+[
+"得分",
+-1.0
+],
+[
+"籃板",
+0.1
 ]
 ],
 "drop": [
 [
 "RJ Barrett",
--6.5,
--3.8
-],
-[
-"Aaron Gordon",
--3.8,
--4.4
+-6.2,
+-4.0
 ],
 [
 "Kevin Porter Jr.",
--3.3,
--4.9
+-5.1,
+-4.7
+],
+[
+"AJ Dybantsa",
+-3.9,
+-2.4
 ]
 ],
 "rem": [
-33,
-32
+22,
+22
 ],
 "op": "金融",
-"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">10</span><h3><span class=\"tm tm3\">YUMA</span></h3><span class=\"tag\">處於下風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm9\">金融</span> · 目前 5-4 · 已賽 12/45 對 11/43 場 · 預估勝率 15%</p>\n"
+"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">10</span><h3><span class=\"tm tm3\">YUMA</span></h3><span class=\"tag\">處於下風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm9\">金融</span> · 目前 4-5 · 已賽 22/44 對 21/43 場 · 預估勝率 12%</p>\n"
 },
 "叫爸爸": {
-"pw": 22.1,
-"sc": "4-5",
+"pw": 46.0,
+"sc": "6-3",
 "need": [
 [
 "FT%",
@@ -681,7 +681,7 @@
 ],
 [
 "助攻",
-10
+11
 ],
 [
 "抄截",
@@ -689,58 +689,58 @@
 ]
 ],
 "ps": [
-48,
-12,
-36,
-36,
+92,
+19,
+93,
+32,
 76,
-3,
-9,
-65,
-71
+0,
+0,
+34,
+96
 ],
-"pick": "Matisse Thybulle",
+"pick": "Kris Dunn",
 "pz": [
 [
 "FT%",
-0.3
+-0.3
 ],
 [
 "助攻",
--1.0
+-0.0
 ],
 [
 "抄截",
-4.7
+4.1
 ]
 ],
 "drop": [
 [
-"Robert Williams III",
--6.0,
--4.0
-],
-[
 "Ryan Conwell",
--5.3,
--5.8
+-6.4,
+-5.6
 ],
 [
-"Santi Aldama",
--3.5,
--6.5
+"Robert Williams III",
+-5.8,
+-3.8
+],
+[
+"Wendell Carter Jr.",
+-5.3,
+-1.4
 ]
 ],
 "rem": [
-32,
-30
+21,
+20
 ],
 "op": "功夫",
-"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">11</span><h3><span class=\"tm tm1\">叫爸爸🥵</span></h3><span class=\"tag\">處於下風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm2\">功夫</span> · 目前 4-5 · 已賽 13/45 對 9/39 場 · 預估勝率 22%</p>\n"
+"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">11</span><h3><span class=\"tm tm1\">叫爸爸🥵</span></h3><span class=\"tag\">勢均力敵</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm2\">功夫</span> · 目前 6-3 · 已賽 23/44 對 19/39 場 · 預估勝率 46%</p>\n"
 },
 "OH": {
-"pw": 3.1,
-"sc": "4-5",
+"pw": 1.5,
+"sc": "2-7",
 "need": [
 [
 "籃板",
@@ -756,79 +756,94 @@
 ]
 ],
 "ps": [
-50,
-71,
-38,
-16,
-2,
-2,
-2,
-9,
-56
+29,
+99,
+5,
+21,
+1,
+12,
+18,
+11,
+18
 ],
-"pick": "Matisse Thybulle",
+"pick": "Mitchell Robinson",
 "pz": [
 [
 "籃板",
--1.3
+1.1
 ],
 [
 "抄截",
-4.7
+0.6
 ],
 [
 "FG%",
--0.5
+1.1
 ]
 ],
 "drop": [
 [
-"Tristan da Silva",
--6.0,
+"Dejounte Murray",
+-8.0,
 -3.0
 ],
 [
-"Dejounte Murray",
--5.4,
--2.3
+"Brandon Ingram",
+-4.9,
+-2.9
 ],
 [
-"Brandon Ingram",
--3.5,
--2.1
+"Tristan da Silva",
+-3.8,
+-2.8
 ]
 ],
 "rem": [
-29,
-30
+20,
+18
 ],
 "op": "閃身步",
-"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">12</span><h3><span class=\"tm tm4\">OH MY GAWD</span></h3><span class=\"tag\">處於下風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm10\">閃身步</span> · 目前 4-5 · 已賽 11/40 對 12/42 場 · 預估勝率 3%</p>\n"
+"hdr": "<article class=\"adv\">\n  <header><span class=\"crk num\">12</span><h3><span class=\"tm tm4\">OH MY GAWD</span></h3><span class=\"tag\">處於下風</span></header>\n  <p class=\"advm num\">第 9 週對 <span class=\"tm tm10\">閃身步</span> · 目前 2-7 · 已賽 21/41 對 22/40 場 · 預估勝率 1%</p>\n"
 }
 },
 "fa": [
 [
 "Mitchell Robinson",
-0.0,
+0.3,
 "自由球員"
 ],
 [
-"Tidjane Salaün",
--1.3,
+"Luguentz Dort",
+-0.8,
 "自由球員"
 ],
 [
-"Matisse Thybulle",
+"Kris Dunn",
+-1.0,
+"自由球員"
+],
+[
+"Caleb Martin",
+-1.7,
+"自由球員"
+],
+[
+"Buddy Hield",
 -1.8,
 "自由球員"
 ],
 [
-"Carter Bryant",
+"Tidjane Salaün",
 -1.9,
 "自由球員"
 ],
 [
-"Craig Porter Jr.",
+"Ryan Kalkbrenner",
+-2.2,
+"自由球員"
+],
+[
+"Carter Bryant",
 -2.2,
 "自由球員"
 ],
@@ -838,186 +853,163 @@
 "自由球員"
 ],
 [
-"Sam Hauser",
--2.4,
-"waiver（12/25 清空）"
-],
-[
-"Nic Claxton",
--2.6,
-"waiver（12/24 清空）"
-],
-[
-"Jordan Goodwin",
--2.7,
-"自由球員"
-],
-[
 "Derrick Jones Jr.",
--2.8,
+-2.5,
 "自由球員"
 ]
 ],
 "fa_all": [
 [
 "Mitchell Robinson",
-0.0,
+0.3,
 "自由球員",
-4,
+5,
 3,
-0.4
+0.7
+],
+[
+"Luguentz Dort",
+-0.8,
+"自由球員",
+5,
+3,
+2.0
+],
+[
+"Kris Dunn",
+-1.0,
+"自由球員",
+5,
+3,
+5.1
+],
+[
+"Caleb Martin",
+-1.7,
+"自由球員",
+6,
+3,
+2.0
+],
+[
+"Buddy Hield",
+-1.8,
+"自由球員",
+7,
+4,
+-1.2
 ],
 [
 "Tidjane Salaün",
--1.3,
-"自由球員",
-5,
-4,
--0.7
-],
-[
-"Matisse Thybulle",
--1.8,
-"自由球員",
-5,
-3,
--5.5
-],
-[
-"Carter Bryant",
 -1.9,
 "自由球員",
 6,
 4,
-1.9
+-1.5
 ],
 [
-"Craig Porter Jr.",
+"Ryan Kalkbrenner",
 -2.2,
 "自由球員",
+7,
 4,
+1.2
+],
+[
+"Carter Bryant",
+-2.2,
+"自由球員",
+7,
 4,
--2.2
+0.9
 ],
 [
 "Gary Trent Jr.",
 -2.4,
 "自由球員",
 4,
-4,
--2.4
-],
-[
-"Sam Hauser",
--2.4,
-"waiver（12/25 清空）",
-5,
 3,
--6.1
-],
-[
-"Nic Claxton",
--2.6,
-"waiver（12/24 清空）",
-7,
-4,
--3.0
-],
-[
-"Jordan Goodwin",
--2.7,
-"自由球員",
-7,
-4,
--1.8
+-2.0
 ],
 [
 "Derrick Jones Jr.",
--2.8,
+-2.5,
 "自由球員",
 5,
 3,
--1.7
+-1.4
 ],
 [
-"Danny Wolf",
--2.9,
-"自由球員",
-7,
-4,
--3.7
-],
-[
-"Morez Johnson Jr.",
--3.0,
+"Peyton Watson",
+-2.8,
 "自由球員",
 6,
-4,
--0.7
+3,
+0.5
 ],
 [
 "Isaiah Stewart",
 -3.0,
 "自由球員",
-6,
+7,
 4,
--3.5
+-4.3
 ],
 [
-"Trey Lyles",
+"Nic Claxton",
+-3.0,
+"自由球員",
+7,
+4,
+-3.9
+],
+[
+"Jordan Goodwin",
 -3.1,
 "自由球員",
-6,
-3,
--2.4
-],
-[
-"Javon Small",
--3.1,
-"自由球員",
-6,
+7,
 4,
--5.5
+-3.6
 ],
 [
-"Patrick Williams",
+"T.J. McConnell",
+-3.2,
+"自由球員",
+5,
+2,
+-2.3
+],
+[
+"Sam Hauser",
 -3.5,
 "自由球員",
-7,
-4,
--0.8
-],
-[
-"Ryan Kalkbrenner",
--3.6,
-"自由球員",
-7,
-4,
--0.2
-],
-[
-"Luguentz Dort",
--3.7,
-"waiver（12/25 清空）",
-4,
-3,
--3.1
-],
-[
-"Precious Achiuwa",
--3.7,
-"waiver（12/25 清空）",
 6,
-4,
--1.4
+3,
+-7.5
 ],
 [
-"Buddy Hield",
--3.9,
+"Julian Strawther",
+-3.8,
 "自由球員",
+6,
+3,
+-4.9
+],
+[
+"Ja'Kobe Walter",
+-3.8,
+"waiver（12/26 清空）",
 7,
 4,
--4.4
+-4.5
+],
+[
+"Marcus Smart",
+-4.0,
+"自由球員",
+6,
+3,
+-1.4
 ],
 [
 "Luka Garza",
@@ -1028,196 +1020,164 @@
 -3.1
 ],
 [
-"Noah Clowney",
+"Jaxson Hayes",
+-4.1,
+"自由球員",
+6,
+3,
+-4.4
+],
+[
+"Max Strus",
 -4.2,
 "自由球員",
-7,
-4,
--7.6
-],
-[
-"Reed Sheppard",
--4.3,
-"自由球員",
-6,
-3,
-1.3
-],
-[
-"T.J. McConnell",
--4.3,
-"waiver（12/25 清空）",
-5,
-3,
--3.6
-],
-[
-"Oso Ighodaro",
--4.3,
-"自由球員",
-7,
-4,
--1.8
-],
-[
-"Jaxson Hayes",
--4.4,
-"自由球員",
-6,
-3,
--7.7
-],
-[
-"Caleb Martin",
--4.6,
-"waiver（12/24 清空）",
 6,
 4,
--3.2
-],
-[
-"Kris Dunn",
--4.7,
-"自由球員",
-5,
-3,
--1.4
-],
-[
-"Marcus Smart",
--5.0,
-"自由球員",
-6,
-3,
--1.8
+-1.1
 ],
 [
 "K. Caldwell-Pope",
--5.2,
+-4.2,
 "自由球員",
 5,
 2,
--4.5
+-2.5
 ],
 [
-"Gary Payton II",
--5.5,
+"Matisse Thybulle",
+-4.2,
 "自由球員",
-7,
-4,
--3.1
-],
-[
-"Peyton Watson",
--5.5,
-"waiver（12/25 清空）",
-6,
+5,
 3,
--2.8
+-5.6
 ],
 [
 "Jerami Grant",
--5.6,
+-4.3,
 "自由球員",
-6,
+7,
 4,
--4.7
+-1.2
+],
+[
+"Leonard Miller",
+-4.3,
+"自由球員",
+4,
+3,
+-2.6
 ],
 [
 "Ziaire Williams",
--5.7,
+-4.6,
 "自由球員",
 6,
 4,
--5.1
+-3.0
 ],
 [
-"Sidy Cissoko",
--5.8,
+"Christian Braun",
+-4.7,
+"waiver（12/28 清空）",
+6,
+3,
+-6.0
+],
+[
+"Danny Wolf",
+-5.3,
+"自由球員",
+7,
+4,
+-4.5
+],
+[
+"Corey Kispert",
+-5.5,
 "自由球員",
 6,
 3,
--10.8
-],
-[
-"Bryce McGowens",
--6.1,
-"自由球員",
-5,
-3,
--7.8
-],
-[
-"Andrew Wiggins",
--6.2,
-"自由球員",
-5,
-2,
--11.2
-],
-[
-"Jericho Sims",
--6.5,
-"自由球員",
-4,
-2,
--2.7
-],
-[
-"Dominick Barlow",
--6.5,
-"自由球員",
-5,
-2,
--6.8
+-3.3
 ],
 [
 "Bilal Coulibaly",
+-5.8,
+"自由球員",
+7,
+4,
+-2.9
+],
+[
+"Reed Sheppard",
+-6.1,
+"自由球員",
+6,
+3,
+-3.5
+],
+[
+"Nate Bittle",
+-6.4,
+"自由球員",
+6,
+3,
+-2.5
+],
+[
+"Sidy Cissoko",
+-6.7,
+"自由球員",
+6,
+3,
+-9.6
+],
+[
+"Jaylen Wells",
 -6.9,
 "自由球員",
 7,
 4,
--5.5
+-7.7
 ],
 [
 "Meleek Thomas",
--7.0,
-"自由球員",
-6,
-4,
--7.3
-],
-[
-"Leaky Black",
--7.0,
-"自由球員",
-6,
-4,
--8.4
-],
-[
-"Jordan Poole",
--7.4,
+-7.7,
 "自由球員",
 7,
 4,
--8.0
+-8.3
+],
+[
+"Jordan Poole",
+-7.7,
+"自由球員",
+7,
+4,
+-7.8
+],
+[
+"Dominick Barlow",
+-7.8,
+"自由球員",
+5,
+2,
+-6.0
+],
+[
+"Andrew Wiggins",
+-8.2,
+"自由球員",
+5,
+2,
+-8.3
 ],
 [
 "Sandro Mamukelashvili",
--7.9,
+-8.5,
 "自由球員",
 6,
 4,
--8.9
-],
-[
-"Jaylen Wells",
--8.1,
-"自由球員",
-6,
-4,
--9.6
+-7.4
 ]
 ]
 }

@@ -1361,6 +1361,13 @@
 "Obi Toppin",
 "",
 "2026-12-23"
+],
+[
+"2026-12-25",
+"add",
+"Donte DiVincenzo",
+"",
+"2026-12-25"
 ]
 ],
 "4": [
@@ -2654,14 +2661,14 @@
 [
 "2026-11-29",
 "drop",
-"Isaiah Stewart",
+"Christian Anderson Jr.",
 "",
 "2026-11-29"
 ],
 [
 "2026-11-29",
 "drop",
-"Christian Anderson Jr.",
+"Isaiah Stewart",
 "",
 "2026-11-29"
 ],
@@ -3162,14 +3169,14 @@
 [
 "2026-10-26",
 "add",
-"Jaylon Tyson",
+"Aaron Nesmith",
 "",
 "2026-10-26"
 ],
 [
 "2026-10-26",
 "add",
-"Aaron Nesmith",
+"Jaylon Tyson",
 "",
 "2026-10-26"
 ],
@@ -3564,6 +3571,20 @@
 "Ja'Kobe Walter",
 "",
 "2026-12-22"
+],
+[
+"2026-12-23",
+"drop",
+"Ja'Kobe Walter",
+"",
+"2026-12-23"
+],
+[
+"2026-12-24",
+"add",
+"Morez Johnson Jr.",
+"",
+"2026-12-23"
 ]
 ],
 "10": [
@@ -4007,6 +4028,20 @@
 "Egor Dëmin",
 "",
 "2026-12-22"
+],
+[
+"2026-12-25",
+"drop",
+"Christian Braun",
+"",
+"2026-12-25"
+],
+[
+"2026-12-25",
+"add",
+"Precious Achiuwa",
+"",
+"2026-12-25"
 ]
 ],
 "11": [
@@ -4484,14 +4519,14 @@
 [
 "2026-12-04",
 "drop",
-"Sidy Cissoko",
+"Dillon Brooks",
 "",
 "2026-12-04"
 ],
 [
 "2026-12-04",
 "drop",
-"Dillon Brooks",
+"Sidy Cissoko",
 "",
 "2026-12-04"
 ],
