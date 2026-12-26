@@ -99,6 +99,8 @@ setTimeout(async () => {
     log('l30');
     let perT = '';
     for (const [k, q] of [['14', 'S_AL14'], ['30', 'S_AL30']]) { const L2 = await plist(`status=T&stat1=${q}&${P}`, 300); for (const p of L2) perT += `${k}|${p.n}|${p.gp}|${p.raw || '-'}\n`; }
+    let pown = '';   // 12/26：被持有球員全部的 Yahoo 排名與分鐘（近期表現最熱／最冷用；rkraw 只有前 175 名）
+    for (const q of ['S_AL7', 'S_AL14', 'S_AL30']) { const L6 = await plist(`status=T&stat1=${q}&${P}`, 300); for (const p of L6) pown += `${q}|${p.n}|${p.gp}|${p.rk}|${p.mpg}|${p.raw || '-'}\n`; }
     log('perT');
     let rkr = '';
     for (const q of ['S_AL7', 'S_AL14', 'S_AL30', 'S_AS_2026']) { const L4 = await plist(`status=ALL&stat1=${q}&${P}`, q === 'S_AS_2026' ? 350 : 175); for (const p of L4) rkr += `${q}|${p.n}|${p.tp.replace(' ', ' - ')}|${p.st}|${p.own}|${p.gp}|${p.rk}|${p.mpg}|${p.raw || '-'}\n`; }
@@ -110,7 +112,7 @@ setTimeout(async () => {
     const A = `@@FILE r23_rost.txt\n${rost}@@FILE r17_w7.txt\n${mw}@@FILE r17_score.txt\n${msc}@@FILE dayraw.txt\n${day}`;
     const B = `@@FILE fa.txt\n${fa}@@FILE fa_per.txt\n${faper}@@FILE txraw.txt\n${txr}@@FILE pids_new.txt\n${pids}@@FILE fa_l30.txt\n${l30}`;
     const half = rkr.lastIndexOf('\n', Math.floor(rkr.length / 2)) + 1;
-    window.__CH = [A, B, `@@FILE per.txt\n${perT}`, `@@FILE rkraw.txt\n${rkr.slice(0, half)}`, `@@FILE rkraw2.txt\n${rkr.slice(half)}`];
+    window.__CH = [A, B, `@@FILE per.txt\n${perT}@@FILE pown.txt\n${pown}`, `@@FILE rkraw.txt\n${rkr.slice(0, half)}`, `@@FILE rkraw2.txt\n${rkr.slice(half)}`];
     window.__sh = k => { document.body.innerHTML = ''; document.body.textContent = ('---\n' + window.__CH[k] + '@@END').replace(/\n/g, ' ¶ ').padEnd(66000, '.'); return window.__CH[k].length; };
     log('done ' + window.__CH.map(c => c.length).join(','));
   } catch (e) { log('ERR ' + e.message); }

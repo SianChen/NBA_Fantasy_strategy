@@ -65,22 +65,34 @@ for rk,key,TH,pk in RNG:
 json.dump(OUT,open(ROOT+'/data/live_roster.json','w'),ensure_ascii=False)
 for rk in OUT: print(rk,OUT[rk]['rows'][:4],OUT[rk]['top20'][:3],OUT[rk]['exc'])
 # ---------- 近期表現 ----------
+# 12/26：rkraw 只有各期間前 175 名，最冷的球員常排在後面；pown.txt 是「被持有球員」全部的 Yahoo 排名與分鐘
+POWN={}
+for ln in (open(RAW+'pown.txt').read().splitlines() if os.path.exists(RAW+'pown.txt') else []):
+    p=ln.split('|')
+    if len(p)==6: POWN[(p[0],p[1])]=dict(g=int(p[2]),yr=int(p[3]) if p[3].isdigit() else None,mn=p[4])
 LAB={'w1':'近 7 天','w2':'近 14 天','w4':'近 30 天','all':'本季'}
-def pn(n,d,extra): return f'<span class="pn">{html.escape(n)}<span class="nba">{tmh(d["oc"])} · {extra}</span></span>'
 # 12/21：近期表現自己也放一排期間按鈕（和本區最上面那排同步）。之前只有區塊最上面有，使用者在下方切的是「聯盟前 20」那排，近期表現的冷熱一直停在「季初至今」
 blk='\n<div class="rrbar" data-gc="l7" role="group" aria-label="近期表現統計期間">'+''.join(f'<button type="button" data-rng="{k}" aria-pressed="{"true" if k=="w2" else "false"}">{t}</button>' for k,t in [('w1','最近一週'),('w2','最近兩週'),('w4','最近一個月'),('all','季初至今')])+'</div>\n'
 for rk,key,TH,pk in RNG:
     own=[(n,d) for n,d in PD.items() if d.get('oc') and d[key] and d[key][0]>=TH and d[key][1]]
     own.sort(key=lambda x:-x[1][key][2])
-    tb=''.join(f'<tr><td class="num">{i+1}</td><th scope="row" class="pn">{html.escape(n)}<span class="nba">{d["t"]} · {tmh(d["oc"])}</span></th><td class="num">{d[key][0]}</td><td class="num">{d[key][1][5]:.1f}</td><td class="num">{d[key][1][6]:.1f}</td><td class="num">{d[key][1][7]:.1f}</td><td class="num">{sg(d[key][2])}</td></tr>' for i,(n,d) in enumerate(own[:10]))
+    # 12/26 使用者要求：拿掉「表現最好的 10 位」（和上面前 20 名重複），最熱／最冷改成和前 20 同欄位的完整表格，多「比本季」「本季」兩欄
     on=' on' if rk=='w2' else ''
-    blk+=f'<div class="rrv{on}" data-rng="{rk}">\n  <div class="pgrid3">\n    <section class="ptop">\n      <h3>{LAB[rk]}表現最好的 10 位</h3>\n      <div class="scroll">\n        <table class="ptab">\n          <thead><tr><th scope="col">#</th><th scope="col">球員</th><th scope="col">場</th><th scope="col">PTS</th><th scope="col">REB</th><th scope="col">AST</th><th scope="col">價值</th></tr></thead>\n          <tbody>{tb}</tbody>\n        </table>\n      </div>\n    </section>\n'
+    blk+=f'<div class="rrv{on}" data-rng="{rk}">\n'
     if rk=='all':
-        blk+='    <section class="plist"><h3>冷熱比較</h3><p>冷熱是拿期間數據和本季比，「季初至今」本身就是本季，請切換到最近一週／兩週／一個月查看。</p>\n    </section>\n  </div></div>\n'
+        blk+='    <section class="plist"><h3>冷熱比較</h3><p>冷熱是拿期間數據和本季比，「季初至今」本身就是本季，請切換到最近一週／兩週／一個月查看。</p>\n    </section>\n</div>\n'
         continue
     dl=[(n,d,d[key][2]-d['S'][2]) for n,d in own if d['S'][0]>=5 and d['S'][2] is not None]
     hot=sorted(dl,key=lambda x:-x[2])[:8]; cold=sorted(dl,key=lambda x:x[2])[:8]
-    blk+=f'    <section class="plist"><h3>{LAB[rk]}最熱</h3><p>{LAB[rk]}每場價值比本季多最多（本季至少 5 場、{LAB[rk]}至少 {TH} 場）。</p><ol>\n'+''.join(f'<li>{pn(n,d,str(d[key][0])+" 場")}<b class="num pos">{sg(x)}</b></li>\n' for n,d,x in hot)+'</ol>\n    </section>\n'
-    blk+=f'    <section class="plist"><h3>{LAB[rk]}最冷</h3><p>{LAB[rk]}每場價值比本季少最多。</p><ol>\n'+''.join(f'<li>{pn(n,d,str(d[key][0])+" 場")}<b class="num neg">{sg(x)}</b></li>\n' for n,d,x in cold)+'</ol>\n    </section>\n  </div>\n</div>\n'
+    def hc(L,cls):
+        o=''
+        for i,(n,d,x) in enumerate(L):
+            s=d[key][1]; q=POWN.get((pk,n)) or POOL[pk].get(n,{})
+            if q.get('g')!=d[key][0]: raise SystemExit(f'近期表現 {n} {key}：排名檔 {q.get("g")} 場，球員卡 {d[key][0]} 場，pown.txt 要重抓')
+            o+=(f'<tr><td class="num">{i+1}</td><th scope="row" class="pn">{html.escape(n)}<span class="nba">{d["t"]} · {d["ps"]}</span></th><td>{tmh(d["oc"])}</td><td class="num val hc-{cls}">{sg(x)}</td><td class="num">{sg(d[key][2])}</td><td class="num">{sg(d["S"][2])}</td><td class="num yr">{q.get("yr") or "—"}</td><td class="num">{d[key][0]}</td><td class="num">{q.get("mn") or "—"}</td>'
+               f'<td class="num fgc">{fg(s[0],s[1])}<small>{s[0]:.1f}/{s[1]:.1f}</small></td><td class="num fgc">{fg(s[2],s[3])}<small>{s[2]:.1f}/{s[3]:.1f}</small></td>'+''.join(f'<td class="num">{s[k]:.1f}</td>' for k in range(4,11))+'</tr>\n')
+        return '<div class="scroll"><table class="ptab stx hct"><thead><tr>'+''.join(f'<th scope="col">{h}</th>' for h in '# 球員 隊伍 比本季 價值 本季 Yahoo 場次 分鐘 FG% FT% 三分 得分 籃板 助攻 抄截 阻攻 失誤'.split())+f'</tr></thead><tbody>\n{o}</tbody></table></div>'
+    blk+=f'  <section class="ptop"><h3>{LAB[rk]}最熱</h3><p class="note">{LAB[rk]}每場價值比本季多最多的 8 人（本季至少 5 場、{LAB[rk]}至少 {TH} 場）。「比本季」＝{LAB[rk]}價值減本季價值，其餘是{LAB[rk]}每場平均。</p>\n{hc(hot,"up")}\n  </section>\n'
+    blk+=f'  <section class="ptop"><h3>{LAB[rk]}最冷</h3><p class="note">{LAB[rk]}每場價值比本季少最多的 8 人，門檻和欄位同上。</p>\n{hc(cold,"dn")}\n  </section>\n</div>\n'
 OUT['l7']=blk
 json.dump(OUT,open(ROOT+'/data/live_roster.json','w'),ensure_ascii=False)

@@ -306,3 +306,6 @@
 - 12/25 使用者要求：球員卡加「近 14 天逐場」（週報、撿人模擬、中英文四頁）。資料在 pldata 的 g14（gen/pldata.py）：台灣日期、對手（@ 客場）、分鐘、九類、價值；球隊有比賽沒打寫「沒上場」。對手用 data/sched_season.txt（basketball-reference 整季賽程，每月重抓）＋ data/gamelog_team/<日期>.txt（當天所屬球隊，tools/day2log.py 會一起寫），換過隊的人才不會查錯。場數、平均要等於同卡近 14 天（verify 39）；差一點點通常是官方事後更正，用 basketball-reference dailyleaders 重抓更正 gamelog。靜態表格，使用量看 player-open。
 - 事故 24（12/25）：手機版球員卡寬度沒算內距（content-box），左邊被切掉約 18px。改 border-box；改球員卡後要在 375px 逐張檢查不出界、不截斷。
 - 事故 25（12/26）：單日名單（S_L、sort=OR）翻頁位移，漏 3 人（Broome、Dillon Mitchell、Ja'Kobi Gillespie）、重複 1 人；daycheck 擋下（球隊分鐘 <236）。補法：同一頁換排序重抓（sort=12／15／16，取聯集），補到每隊分鐘 ≥236 再跑 data；basketball-reference 當天還沒更新時不能用。
+
+- 12/26 使用者要求：近期表現不再列「表現最好的 10 位」（和「聯盟前 20 名球員」重複）；最熱／最冷各 8 人，欄位＝前 20 的完整欄位＋「比本季」「本季」（共 18 欄），由 gen/roster.py 產生。verify 24 逐格和球員卡（pldata）比對，並擋重複的前 10 表；selftest hc_wrong、top10_back。
+  - 冷榜球員常在 Yahoo 175 名外，rkraw 沒有他們的排名和分鐘：collect_full.js 多產 pown.txt（被持有球員三個期間全抓，放在 per.txt 同一段）；缺值 verify 24 會擋（selftest hc_blank）。

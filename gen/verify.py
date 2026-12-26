@@ -294,8 +294,18 @@ _l7=S[S.find('<h3 class="l7h">'):S.find('<div class="histdiv"')]
 if '<div class="rrbar"' not in _l7[:_l7.find('<div class="rrv"')]: bad(24,'近期表現沒有自己的期間按鈕')
 for _rk,_lb in [('w1','近 7 天'),('w2','近 14 天'),('w4','近 30 天')]:
     for _hc in ['最熱','最冷']:
-        _m=re.search(rf'<h3>{_lb}{_hc}</h3>.*?<ol>(.*?)</ol>',_l7,re.S)
-        if not _m or _m.group(1).count('<li>')<3: bad(24,f'近期表現 {_lb}{_hc} 清單少於 3 人')
+        _m=re.search(rf'<h3>{_lb}{_hc}</h3>.*?<tbody>(.*?)</tbody>',_l7,re.S); _rw=re.findall(r'<tr>(.*?)</tr>',_m.group(1),re.S) if _m else []
+        if len(_rw)<3: bad(24,f'近期表現 {_lb}{_hc} 清單少於 3 人'); continue
+        _ky={'w1':'L7','w2':'L14','w4':'L30'}[_rk]; _pp=json.loads(re.search(r'<script[^>]*id="pldata"[^>]*>(.*?)</script>',S,re.S).group(1))['D']; _pv=None
+        for _r in _rw:   # 12/26：完整 18 欄，數字要等於球員卡同期間
+            _c=[re.sub(r'<small>.*?</small>|<span class="nba">.*?</span>|<[^>]+>','',x).replace('−','-') for x in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>',_r,re.S)]
+            if len(_c)!=18: bad(24,f'近期表現 {_lb}{_hc} 只有 {len(_c)} 欄，應為 18'); break
+            if '—' in (_c[6],_c[8]): bad(24,f'{_c[1]} {_lb}{_hc} 缺 Yahoo 排名或分鐘（重抓 pown.txt）')
+            _d=_pp[html.unescape(_c[1])]; _q=_d[_ky]
+            if [float(x) for x in _c[11:]]!=[float(f'{v:.1f}') for v in _q[1][4:]] or int(_c[7])!=_q[0]: bad(24,f'{_c[1]} {_lb}{_hc} 數據和球員卡不同')
+            if abs(float(_c[3])-(_q[2]-_d['S'][2]))>0.06: bad(24,f'{_c[1]} {_lb}{_hc} 比本季算錯')
+
+if '表現最好的 10 位' in _l7: bad(24,'近期表現又出現和前 20 名重複的前 10 名表')
 
 # 25. 最佳 GM 每週走勢：兩張圖（名次、總分）各 12 條線、每條 WEEK-1 個點，最後一週名次＝data/live_gmhist.json（12/21 新增）
 if os.environ.get('WEEK'):
