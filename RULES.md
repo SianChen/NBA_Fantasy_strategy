@@ -305,3 +305,4 @@
 - 12/25：寫「今天該上場」前先對 sched_w9：該球員的球隊當天有沒有比賽（12/25 只有 10 隊打，Mobley 沒比賽卻寫成該上場，上線後才修）。
 - 12/25 使用者要求：球員卡加「近 14 天逐場」（週報、撿人模擬、中英文四頁）。資料在 pldata 的 g14（gen/pldata.py）：台灣日期、對手（@ 客場）、分鐘、九類、價值；球隊有比賽沒打寫「沒上場」。對手用 data/sched_season.txt（basketball-reference 整季賽程，每月重抓）＋ data/gamelog_team/<日期>.txt（當天所屬球隊，tools/day2log.py 會一起寫），換過隊的人才不會查錯。場數、平均要等於同卡近 14 天（verify 39）；差一點點通常是官方事後更正，用 basketball-reference dailyleaders 重抓更正 gamelog。靜態表格，使用量看 player-open。
 - 事故 24（12/25）：手機版球員卡寬度沒算內距（content-box），左邊被切掉約 18px。改 border-box；改球員卡後要在 375px 逐張檢查不出界、不截斷。
+- 事故 25（12/26）：單日名單（S_L、sort=OR）翻頁位移，漏 3 人（Broome、Dillon Mitchell、Ja'Kobi Gillespie）、重複 1 人；daycheck 擋下（球隊分鐘 <236）。補法：同一頁換排序重抓（sort=12／15／16，取聯集），補到每隊分鐘 ≥236 再跑 data；basketball-reference 當天還沒更新時不能用。

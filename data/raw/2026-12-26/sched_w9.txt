@@ -1,0 +1,54 @@
+# 第 9 週 NBA 賽程（basketball-reference 2027 December，12/21 讀）：日|客|主
+21|Philadelphia 76ers|Charlotte Hornets
+21|New York Knicks|Cleveland Cavaliers
+21|Sacramento Kings|Orlando Magic
+21|Portland Trail Blazers|Brooklyn Nets
+21|Chicago Bulls|Miami Heat
+21|Phoenix Suns|Minnesota Timberwolves
+21|Memphis Grizzlies|New Orleans Pelicans
+21|Milwaukee Bucks|San Antonio Spurs
+21|Indiana Pacers|Los Angeles Lakers
+21|Denver Nuggets|Los Angeles Clippers
+22|Toronto Raptors|Washington Wizards
+22|Detroit Pistons|Oklahoma City Thunder
+22|Dallas Mavericks|Golden State Warriors
+23|Detroit Pistons|Atlanta Hawks
+23|Charlotte Hornets|Orlando Magic
+23|Cleveland Cavaliers|Washington Wizards
+23|Portland Trail Blazers|Boston Celtics
+23|San Antonio Spurs|Brooklyn Nets
+23|Chicago Bulls|Miami Heat
+23|Utah Jazz|New York Knicks
+23|Houston Rockets|Philadelphia 76ers
+23|Toronto Raptors|Memphis Grizzlies
+23|Minnesota Timberwolves|Milwaukee Bucks
+23|Oklahoma City Thunder|New Orleans Pelicans
+23|Indiana Pacers|Phoenix Suns
+23|Denver Nuggets|Los Angeles Lakers
+23|Dallas Mavericks|Sacramento Kings
+23|Golden State Warriors|Los Angeles Clippers
+25|San Antonio Spurs|New York Knicks
+25|Miami Heat|Boston Celtics
+25|Philadelphia 76ers|Los Angeles Lakers
+25|Oklahoma City Thunder|Minnesota Timberwolves
+25|Denver Nuggets|Golden State Warriors
+26|Portland Trail Blazers|Washington Wizards
+26|Charlotte Hornets|Atlanta Hawks
+26|Indiana Pacers|Utah Jazz
+26|New Orleans Pelicans|Brooklyn Nets
+26|Toronto Raptors|Orlando Magic
+26|Detroit Pistons|Chicago Bulls
+26|Phoenix Suns|Dallas Mavericks
+26|Memphis Grizzlies|Los Angeles Clippers
+27|Oklahoma City Thunder|Houston Rockets
+27|Washington Wizards|Cleveland Cavaliers
+27|Charlotte Hornets|Miami Heat
+27|Brooklyn Nets|New York Knicks
+27|Milwaukee Bucks|Orlando Magic
+27|Utah Jazz|Sacramento Kings
+27|Portland Trail Blazers|Detroit Pistons
+27|Atlanta Hawks|San Antonio Spurs
+27|Indiana Pacers|Denver Nuggets
+27|Minnesota Timberwolves|Golden State Warriors
+27|Philadelphia 76ers|Los Angeles Clippers
+27|Memphis Grizzlies|Los Angeles Lakers
