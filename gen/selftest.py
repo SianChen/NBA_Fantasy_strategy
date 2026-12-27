@@ -36,7 +36,10 @@ def gc_drop(s): return s.replace("ev('gmtrend/axis/'","ev('xx/'",1)
 def gmt_css(s): return s.replace('#gmtrend .hit{fill:none','#gmtrend .hit{',1)
 def healthy13(s): return s.replace('>前 13 人每場價值<','>健康前 13 人每場價值<',1)
 def no_note(s): return s.replace('今天排的先發名單推到整週','各隊先發',1)
-def fa_out(s): return re.sub(r'(id="advice".*?<th scope="row" class="pn">)[^<]+',r'\1Collin Gillespie',s,count=1,flags=re.S)
+def fa_out(s):   # 12/27：改成從球員卡資料挑一個現在標 O 的自由球員（寫死的 Gillespie 傷癒後就測不到）
+    import json
+    D=json.loads(re.search(r'<script[^>]*id="pldata"[^>]*>(.*?)</script>',s,re.S).group(1))['D']; n=next(k for k,d in D.items() if d.get('fa') and d['st']=='O')
+    return re.sub(r'(id="advice".*?<th scope="row" class="pn">)[^<]+',lambda m:m.group(1)+n,s,count=1,flags=re.S)
 def drop_top(s): return re.sub(r'(<em class="atype a-drop">可放</em><span>)',r'\1Shai Gilgeous-Alexander、',s,count=1)
 def log_drop(s): return re.sub(r'"g14":\[\[(?:[^\[\]]*,){14}[^\[\]]*\],','"g14":[',s,count=1)
 CASES=[(card_pw,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14),(poole0,15),(inj_past,16),(title_date,17),(gm_rank,18),(today_stale,19),(text_unapplied,20),(adv_week,21),(no_meme,22),(hist_stale,23),(l7_nobar,24),(hc_wrong,24),(hc_blank,24),(top10_back,24),(gmt_drop,25),(gc_drop,26),(gmt_css,25),(healthy13,29),(no_note,30),(fa_out,32),(drop_top,36),(log_drop,39)]

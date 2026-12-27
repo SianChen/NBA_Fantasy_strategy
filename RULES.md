@@ -309,3 +309,7 @@
 
 - 12/26 使用者要求：近期表現不再列「表現最好的 10 位」（和「聯盟前 20 名球員」重複）；最熱／最冷各 8 人，欄位＝前 20 的完整欄位＋「比本季」「本季」（共 18 欄），由 gen/roster.py 產生。verify 24 逐格和球員卡（pldata）比對，並擋重複的前 10 表；selftest hc_wrong、top10_back。
   - 冷榜球員常在 Yahoo 175 名外，rkraw 沒有他們的排名和分鐘：collect_full.js 多產 pown.txt（被持有球員三個期間全抓，放在 per.txt 同一段）；缺值 verify 24 會擋（selftest hc_blank）。
+- 事故 26（12/27）：Yahoo 會依欄寬縮寫名字，掛上 O 之後「Shai Gilgeous-Alexander」變「S. Gilgeous-Alexander」，一人變兩人。搬完資料先跑 `python3 tools/normname.py data/raw/<RAW>`（以 gamelog 的寫法為準）再跑 data。
+- 事故 27（12/27）：單日名單的分鐘不到 1 分鐘會是「0」，被 collect_full 濾掉（Mo Bamba：本季 19→20 場、總分鐘和各項總數不變）。verify 34 抓到時，確認總數沒變就補一列全 0（gamelog、gamelog_team、dayraw）。
+- 搬 per.txt＋pown.txt 那段超過 5 萬字會被截斷，要拆成兩次（window.__CH[5]／[6]）。
+- 12/27：資料 20:22 讀完後工具停了 2.5 小時，原本的 Chrome 斷線，備用瀏覽器擋所有網站，出版前沒重讀 Yahoo（回覆已告知）；公開分析頁超過 30 分鐘也沒更新。
