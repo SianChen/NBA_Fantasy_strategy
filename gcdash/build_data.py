@@ -93,7 +93,7 @@ if __name__ == '__main__':
         o = OLD.get((r['group'], r['key']))
         r['prev_n'] = o['n'] if o else 0; r['prev_pct'] = o['pct'] if o else None
         if r['group'] in PFX and not o: r['prev_n'] = OM.get(PFX[r['group']] + r['key'], 0)
-        if r['group'] == 'kpi' and r['key'] == 'perday': r['prev_n'] = round(OM['report'] / (last - 2), 1)
+        if r['group'] == 'kpi' and r['key'] == 'perday': r['prev_n'] = round(OM['report'] / (int(PP['tot'][-1][0][-2:]) - 1), 1)
         r['dn'] = round(r['n'] - r['prev_n'], 1)
     os.makedirs(out, exist_ok=True)
     code = open(__file__).read()

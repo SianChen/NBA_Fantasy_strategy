@@ -12,7 +12,7 @@ def jsround(x): import math; return math.floor(x+0.5)
 def card(A,B):
     a,b=D['t'][str(A)],D['t'][str(B)]; r=probs(a,b,D); ps=r['ps']; pw=r['pw']; ca,cb=cv(a['sa']),cv(b['sa'])
     cells=''.join(f'<span class="pc {"a" if p>=.5 else "b"}" style="--p:{abs(p-.5)*110:.0f}%"><em>{D["cs"][i]}</em><b class="num">{jsround(p*100)}</b></span>' for i,p in enumerate(ps))
-    rk=lambda r_: f'<small class="num{" rk"+str(r_) if r_<=3 else ""}">第 {r_}</small>'
+    rk=lambda r_: '<small class="num">—</small>' if not r_ else f'<small class="num{" rk"+str(r_) if r_<=3 else ""}">第 {r_}</small>'
     rows=''
     for i in range(9):
         d=(ca[i]-cb[i])*(-1 if i==8 else 1)

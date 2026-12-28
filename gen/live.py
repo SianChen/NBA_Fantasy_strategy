@@ -68,7 +68,7 @@ for t in T:
     for i in range(9):
         sg=-1 if i==8 else 1
         rk.append(1+sum(1 for u in T if u!=t and (cvs[u][i]*sg>cvs[t][i]*sg+1e-12 or (abs(cvs[u][i]-cvs[t][i])<1e-12 and u<t))))
-    T[t]['rk']=rk
+    T[t]['rk']=rk if any(abs(v)>1e-9 for u in T for v in T[u]['sa']) else [0]*9   # 12/28 事故 28：開打前全是 0，不排名（原本照隊號發第 1–12 名）
 D=dict(t={str(k):v for k,v in sorted(T.items())},SD=ID['SD'],N=ID['N'],cs=ID['cs'])
 json.dump(D,open(ROOT+'/data/live_D.json','w'),ensure_ascii=False)
 for a in sorted(T):

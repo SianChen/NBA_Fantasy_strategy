@@ -22,9 +22,10 @@ def title_date(s): return re.sub(r'<title>\d{4}/\d\d/\d\d','<title>2026/01/01',s
 def gm_rank(s): return s.replace('實力 61 分排第 3','實力 61 分排第 5',1) if '實力 61 分排第 3' in s else re.sub(r'(<span class="gmx">)',r'\1戰績 0 排第 1。',s,count=1)
 def today_stale(s): return re.sub(r'(id="today".*?<tbody>)\s*<tr>.*?</tr>',r'\1',s,count=1,flags=re.S)
 def text_unapplied(s): return re.sub(r'(<p class="lede">).*?(</p>)',r'\1舊的導言\2',s,count=1,flags=re.S)
-def adv_week(s): return s.replace('上方灰字是第 9 週對戰','上方灰字是第 8 週對戰',1)
+def adv_week(s): return re.sub(r'上方灰字是第 (\d+) 週對戰',lambda m:f'上方灰字是第 {int(m[1])-1} 週對戰',s,count=1)   # 12/28：換週後寫死的週數測不到
 def no_meme(s): return re.sub(r'(<aside class="bcast".*?<p>).*?(</p>)',r'\1啞唬勝率 63.6%。\2',s,count=1,flags=re.S)
-def hist_stale(s): return s.replace('<span class="rngv on" data-rng="all">第 1–8 週','<span class="rngv on" data-rng="all">第 1–7 週')
+def hist_stale(s): return re.sub(r'(<span class="rngv on" data-rng="all">第 1–)(\d+) 週',lambda m:f'{m[1]}{int(m[2])-1} 週',s)
+def pre_rank(s): return re.sub(r'(<table class="w3s">.*?)<small class="num">—</small>',r'\1<small class="num rk1">第 1</small>',s,count=1,flags=re.S) if '<small class="num">—</small>' in s else card_pw(s)   # 開打後沒有「—」，改測卡片勝率
 def hc_wrong(s):   # 12/26：近期最熱表的得分和球員卡不同
     i=s.index('最熱</h3>'); j=s.index('</tr>',s.index('<tbody>',i)); r=s[i:j]; k=r.rfind('<td class="num">'); return s[:i]+r[:k]+'<td class="num">99.9</td>'+s[j:]
 def hc_blank(s):   # 12/26：最冷表缺分鐘
@@ -42,7 +43,7 @@ def fa_out(s):   # 12/27：改成從球員卡資料挑一個現在標 O 的自�
     return re.sub(r'(id="advice".*?<th scope="row" class="pn">)[^<]+',lambda m:m.group(1)+n,s,count=1,flags=re.S)
 def drop_top(s): return re.sub(r'(<em class="atype a-drop">可放</em><span>)',r'\1Shai Gilgeous-Alexander、',s,count=1)
 def log_drop(s): return re.sub(r'"g14":\[\[(?:[^\[\]]*,){14}[^\[\]]*\],','"g14":[',s,count=1)
-CASES=[(card_pw,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14),(poole0,15),(inj_past,16),(title_date,17),(gm_rank,18),(today_stale,19),(text_unapplied,20),(adv_week,21),(no_meme,22),(hist_stale,23),(l7_nobar,24),(hc_wrong,24),(hc_blank,24),(top10_back,24),(gmt_drop,25),(gc_drop,26),(gmt_css,25),(healthy13,29),(no_note,30),(fa_out,32),(drop_top,36),(log_drop,39)]
+CASES=[(card_pw,2),(pre_rank,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14),(poole0,15),(inj_past,16),(title_date,17),(gm_rank,18),(today_stale,19),(text_unapplied,20),(adv_week,21),(no_meme,22),(hist_stale,23),(l7_nobar,24),(hc_wrong,24),(hc_blank,24),(top10_back,24),(gmt_drop,25),(gc_drop,26),(gmt_css,25),(healthy13,29),(no_note,30),(fa_out,32),(drop_top,36),(log_drop,39)]
 for f,want in CASES:
     m=f(S); assert m!=S,f.__name__
     p=tempfile.mktemp(suffix='_selftest.html'); open(p,'w').write(m)

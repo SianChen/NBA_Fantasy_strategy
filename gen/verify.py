@@ -33,6 +33,11 @@ for a in arts:
     if sc!=want: bad(2,f'{SN[ids[0]]} 卡片比分 {sc}，資料 {want}')
     if rem!=[T[ids[0]]['rem'],T[ids[1]]['rem']]: bad(2,f'{SN[ids[0]]} 卡片剩餘場次 {rem}，資料 {[T[ids[0]]["rem"],T[ids[1]]["rem"]]}')
 
+# 2b. 12/28 事故 28：開打前（全部 0）卡片不能有名次；GM 說明換週版不能寫「變動都來自陣容、異動和紀律」
+if all(abs(v)<1e-9 for t in T for v in T[t]['sa']):
+    if any(any(T[t]['rk']) for t in T) or re.search(r'<table class="w3s">(?:(?!</table>).)*?第 \d+</small>',w5,re.S): bad(2,'開打前對戰卡不該有本週名次')
+    if '這版的變動都來自陣容、異動和紀律' in S: bad(2,'換週版 GM 說明還寫「變動都來自陣容、異動和紀律」')
+
 # 3. 戰況重點：「<b>A 對 B</b>（A N%）」與「A 對 B 5-4，A N%」、剩 X 對 Y 場
 ul=re.search(r'<ul class="highlights">(.*?)</ul>',w5,re.S).group(1)
 for li in re.findall(r'<li>(.*?)</li>',ul,re.S):
