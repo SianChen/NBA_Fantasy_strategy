@@ -49,6 +49,45 @@ for ln in open(RAW+'fa.txt'):
             g,sx=period_from_gamelog(GL,n,TODAY_,key)
             if g: D[n][key]=[g,sx,round(val(sx),2)]; FIXED.append((n,key,g))
     if n in FAN: D[n]['sim']=1
+# 12/29 使用者發現：今日前 10 的自由球員（Herbert Jones、Brandon Williams）沒有卡。render 最後用 --extra 再跑一次：頁面上出現的球員全部補卡
+EXTRA=[]
+if '--extra' in sys.argv:
+    _b=html.unescape(re.sub(r'<script.*?</script>','',H,flags=re.S)); _hist={}
+    for _d in sorted(os.listdir(ROOT+'/data/raw')):   # 隊伍、位置：由舊到新，留最新
+        for _f in ('fa.txt','dayraw.txt','rkraw2.txt','rkraw.txt'):
+            _q=ROOT+f'/data/raw/{_d}/{_f}'
+            if not os.path.exists(_q): continue
+            for _l in open(_q):
+                _p=_l.rstrip('\n').split('|')
+                if len(_p)<4: continue
+                _n,_t=(_p[0],_p[1]) if _f=='dayraw.txt' else (_p[1],_p[2])
+                if re.match(r'[A-Z]{2,3}\b.*[A-Z]',_t): _hist[NAMEFIX.get(_n,_n)]=_t.replace(' - ',' ')
+    NOW={}   # 本次 Yahoo 排名頁：標記、持有、本季
+    for _f in ('rkraw.txt','rkraw2.txt'):
+        for _l in open(RAW+_f):
+            _p=_l.rstrip('\n').split('|'); _e=NOW.setdefault(_p[1],{}); _e['tp']=_p[2].replace(' - ',' '); _e['st']=_p[3]; _e['own']=_p[4]
+            if _p[0]=='S_AS_2026': _e['S']=(_p[5],_p[8]); _e['rk']=_p[6]
+    for _l in open(RAW+'dayraw.txt'):
+        _p=_l.rstrip('\n').split('|'); _e=NOW.setdefault(_p[0],{}); _e.setdefault('tp',_p[1]); _e.setdefault('st',_p[2]); _e.setdefault('own',_p[3])
+    _TX=open(RAW+'txraw.txt').read()
+    _cand=sorted(set(GL)-set(D),key=len,reverse=True)
+    _rx=re.compile(r'(?<![A-Za-zÀ-ž])('+'|'.join(re.escape(x) for x in sorted(set(GL)|set(D),key=len,reverse=True))+r')(?![A-Za-zÀ-ž])')
+    _seen=set(_rx.findall(_b))
+    for n in sorted(_seen-set(D)):
+        e=NOW.get(n,{}); tp=e.get('tp') or _hist.get(n) or ''
+        if not tp: raise SystemExit(f'球員卡：{n} 查不到隊伍／位置')
+        nb,ps=(tp.split(' ',1)+[''])[:2]; own=e.get('own') or 'FA'; m_=re.match(r'W \((\w{3}) (\d+)\)',own)
+        if own!='FA' and not m_: raise SystemExit(f'球員卡：{n} 持有狀態看不懂 {own}')
+        o='自由球員' if not m_ else f"waiver（{'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split().index(m_[1])+1}/{m_[2]} 清空）"
+        d=dict(t=nb,ps=ps,st=e.get('st',''),o=o,fa=1,x=1,rk=e.get('rk'),id=PID.get(n))
+        if not e and re.search(re.escape(n)+r'[^\n]*To Waivers',_TX): d['o']='waiver'
+        if 'S' in e: d['S']=blk(*e['S'])
+        else:
+            L_=[x for u,x in GL[n].items() if u<TODAY_.isoformat()]; sx=[round(sum(c)/len(L_),4) for c in zip(*L_)]; d['S']=[len(L_),sx,round(val(sx),2)]
+        for key in ('L7','L14','L30'):
+            _a0=(TODAY_-_dt.timedelta(days={'L7':7,'L14':14,'L30':30}[key])).isoformat(); L_=[x for u,x in GL[n].items() if _a0<=u<TODAY_.isoformat()]
+            sx=[round(sum(c)/len(L_),4) for c in zip(*L_)] if L_ else None; d[key]=[len(L_),sx,round(val(sx),2) if L_ else None]   # 4 位小數：命中率由場均相除，2 位會差 .002
+        D[n]=d; EXTRA.append(n)
 for n,d in D.items():
     if n in INJ: d['inj']=[INJ[n]['part'],INJ[n]['ret']+' 前後',re.sub('<[^>]+>','',INJH.get(n,''))]
 # 12/25 使用者要求：近 14 天逐場。g14＝新到舊 [台灣日期, 對手, 分鐘, 命中, 出手, 罰進, 罰球, 三分, 得分, 籃板, 助攻, 抄截, 阻攻, 失誤, 價值]；球隊有比賽但沒上場只有 [日期, 對手]
@@ -89,12 +128,13 @@ miss=[n for n,d in D.items() if not d['id']]
 # 姓氏別名：沿用舊的，再補新球員中唯一的姓氏
 A={k:v for k,v in OLD.get('A',{}).items() if v in D}
 last={}
-for n in D: last.setdefault(n.split()[-1],[]).append(n)
+for n in D:
+    if n not in EXTRA: last.setdefault(n.split()[-1],[]).append(n)
 for k,v in last.items():
     if len(v)==1 and k not in A and v[0] not in OLD['D'] and len(k)>4 and k not in('Battle','Small','Young','Green','Brown','Wolf','Black','White','Grant','Jones','Wagner','Collins','Murray'): A[k]=v[0]
 J=json.dumps(dict(D=D,A=A),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 H=H[:m.start(2)]+J+H[m.end(2):]; open(P,'w').write(H)
 # 12/22 事故 21：撿人模擬頁自己也有一份球員卡資料，12/17 重建後一直沒跟著更新；兩頁寫同一份
 F=open(ROOT+'/fatool.html').read(); fm=re.search(r'(<script[^>]*id="pldata"[^>]*>)(.*?)(</script>)',F,re.S); open(ROOT+'/fatool.html','w').write(F[:fm.start(2)]+J+F[fm.end(2):])
-print(len(D),len(A),'no id:',miss)
+print(len(D),len(A),'no id:',miss); print('補卡',len(EXTRA),EXTRA)
 print('gamelog 補回',FIXED); print('逐場對不到賽程（換過隊）',NOOPP)

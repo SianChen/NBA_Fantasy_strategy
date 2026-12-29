@@ -466,6 +466,19 @@ for _n,_d in _pd.items():
 for _nm,_h in(('週報',S),('撿人模擬',_fs)):
     if 'overscroll-behavior:contain;box-sizing:border-box}' not in _h: bad(39,_nm+'球員卡少了 border-box，手機版左邊會被切掉')
 
+# 40. 頁面上出現的球員都要有球員卡（12/29 使用者發現今日前 10 的 Herbert Jones、Brandon Williams 沒有卡）
+import glob as _gl
+_all={l.split('|')[0] for f in _gl.glob(ROOT+'/data/gamelog/*.txt') for l in open(f)}|set(_pd)
+_bd=_html.unescape(re.sub(r'<script.*?</script>','',S,flags=re.S)); _rx=re.compile(r'(?<![A-Za-zÀ-ž])('+'|'.join(re.escape(x) for x in sorted(_all,key=len,reverse=True))+r')(?![A-Za-zÀ-ž])')
+_no=sorted(set(_rx.findall(_bd))-set(_pd))
+if _no: bad(40,f'{len(_no)} 個球員在頁面上卻沒有球員卡：'+'、'.join(_no[:5]))
+_tp=re.findall(r'<th scope="row" class="pn">([^<]+)<span',sec('today'))
+if len(_tp)!=10: bad(40,f'今日前 10 只讀到 {len(_tp)} 人')
+for _n in _tp:
+    if _html.unescape(_n) not in _pd: bad(40,f'今日前 10 的 {_n} 沒有球員卡')
+for _n,_d in _pd.items():
+    if _d.get('x') and (_d.get('oc') or not _d['S'][0] or not _d.get('id')): bad(40,f'{_n} 補卡資料不完整')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（39 項全部通過）')
+print('verify OK（40 項全部通過）')

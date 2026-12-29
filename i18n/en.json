@@ -1913,6 +1913,7 @@
 "<p>本週（{E0}）{E1} 剩 {E2} 場。</p>": "<p>This week ({E0}): {E1} has {E2} games left.</p>",
 "<p>計入團隊的健康球員：加入前 {E0} 人 → 加入後 {E1} 人。</p>": "<p>Healthy players counted: {E0} before → {E1} after.</p>",
 "<small class=\"num{E0}\">第 {E1}</small>": "<small class=\"num{E0}\">#{E1}</small>",
+"<span class=\"pm\" style=\"margin:0;align-self:center\">不在撿人模擬名單（只收 Yahoo 排名較前的可撿球員）</span>": "<span class=\"pm\" style=\"margin:0;align-self:center\">Not in the pickup simulator (it only includes the higher-ranked available players on Yahoo)</span>",
 "<span class=\"pm\" style=\"margin:0;align-self:center\">目前傷停，不列入撿人模擬</span>": "<span class=\"pm\" style=\"margin:0;align-self:center\">Currently out, not included in the pickup simulator</span>",
 "<span class=\"pm\" style=\"margin:0;align-self:center\">近 {0} 天沒有出賽數據，撿人模擬無法計算</span>": "<span class=\"pm\" style=\"margin:0;align-self:center\">No games in the last {0} days, so Waiver Sim can't evaluate him</span>",
 "<span class=\"z\">不變</span>": "<span class=\"z\">no change</span>",

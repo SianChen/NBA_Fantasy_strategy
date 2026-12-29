@@ -20,6 +20,7 @@ elif [ "$MODE" = render ]; then
   python3 gen/patch_inj.py; python3 gen/patch_roster.py; python3 gen/patch_moves.py
   python3 gen/patch_advice.py; python3 gen/patch_gm.py; python3 gen/patch_weeks.py; python3 gen/patch_hist.py; python3 gen/patch_gmtrend.py
   python3 gen/cards.py; python3 gen/patch_live.py "$LIVE_TEXT" "$READ_AT"; python3 gen/power.py >/dev/null
+  python3 gen/pldata.py --extra   # 12/29：頁面上出現的球員全部要有卡（文字都套完才掃得到）
   (cd i18n && python3 i18n.py apply en); python3 gen/en_fix.py
   HIST_LAST=7 python3 gen/history.py >/dev/null && python3 gen/history_check.py   # 新程式重算第 1–7 週要和舊版一致
   python3 gen/verify.py && python3 gen/selftest.py
