@@ -106,13 +106,13 @@ setTimeout(async () => {
     for (const q of ['S_AL7', 'S_AL14', 'S_AL30', 'S_AS_2026']) { const L4 = await plist(`status=ALL&stat1=${q}&${P}`, q === 'S_AS_2026' ? 350 : 175); for (const p of L4) rkr += `${q}|${p.n}|${p.tp.replace(' ', ' - ')}|${p.st}|${p.own}|${p.gp}|${p.rk}|${p.mpg}|${p.raw || '-'}\n`; }
     log('rk');
     let day = '';
-    try { const L5 = await plist(`status=ALL&stat1=S_L&date=${DAYQ}&pos=P&sort=OR&sdir=1`, 750); for (const p of L5) if (p.mpg && p.mpg !== '-' && p.mpg !== '0' && p.s) day += `${p.n}|${p.tp}|${p.st}|${p.own}|${p.mpg}|${p.s.join(' ')}\n`; } catch (e) { log('day failed ' + e.message); }
+    try { const sD = `status=ALL&stat1=S_L&date=${DAYQ}&pos=P&sdir=1&sort=`; const mD = {}; for (const so of ['AR', 'NAME']) for (const p of await plist(sD + so, 750)) if (p.s && !mD[p.n]) mD[p.n] = p; const L5 = Object.values(mD); /* 12/29：兩種排序取聯集，防翻頁位移漏人 */ for (const p of L5) if (p.mpg && p.mpg !== '-' && p.mpg !== '0' && p.s) day += `${p.n}|${p.tp}|${p.st}|${p.own}|${p.mpg}|${p.s.join(' ')}\n`; } catch (e) { log('day failed ' + e.message); }
     log('day');
     const pids = Object.entries(PID).map(([n, i]) => `${i}|${n}`).join('\n') + '\n';
     const A = `@@FILE r23_rost.txt\n${rost}@@FILE r17_w7.txt\n${mw}@@FILE r17_score.txt\n${msc}@@FILE dayraw.txt\n${day}`;
     const B = `@@FILE fa.txt\n${fa}@@FILE fa_per.txt\n${faper}@@FILE txraw.txt\n${txr}@@FILE pids_new.txt\n${pids}@@FILE fa_l30.txt\n${l30}`;
     const half = rkr.lastIndexOf('\n', Math.floor(rkr.length / 2)) + 1;
-    window.__CH = [A, B, `@@FILE per.txt\n${perT}@@FILE pown.txt\n${pown}`, `@@FILE rkraw.txt\n${rkr.slice(0, half)}`, `@@FILE rkraw2.txt\n${rkr.slice(half)}`];
+    window.__CH = [A, B, `@@FILE per.txt\n${perT}`, `@@FILE pown.txt\n${pown}`, `@@FILE rkraw.txt\n${rkr.slice(0, half)}`, `@@FILE rkraw2.txt\n${rkr.slice(half)}`];
     window.__sh = k => { document.body.innerHTML = ''; document.body.textContent = ('---\n' + window.__CH[k] + '@@END').replace(/\n/g, ' ¶ ').padEnd(66000, '.'); return window.__CH[k].length; };
     log('done ' + window.__CH.map(c => c.length).join(','));
   } catch (e) { log('ERR ' + e.message); }
