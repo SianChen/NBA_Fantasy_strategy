@@ -454,12 +454,13 @@ for _t,_v in _mw.items():
 # 39. 球員卡近 14 天逐場（12/25）：場數、平均要等於同卡的「近 14 天」；日期新到舊不重複且在期間內；對手查得到；兩頁相同
 _w=[(datetime.date.fromisoformat(os.environ['MV_TODAY'])-datetime.timedelta(days=i)) for i in range(14)]; _w=[f'{x.month}/{x.day}' for x in _w]
 if 'd.g14.map(' not in S or 'd.g14.map(' not in _fs: bad(39,'球員卡少了近 14 天逐場表')
+_lag={tuple(l.split('|')[:2]) for l in open(ROOT+'/data/check/l14_lag.txt') if l[:1]!='#' and '|' in l}   # 12/29：Yahoo 期間平均還沒跟上單日更正，查證過才登記，只在當天有效
 for _n,_d in _pd.items():
     _g=_d.get('g14',[]); _q=[x for x in _g if len(x)>2]; _x=[_w.index(x[0]) if x[0] in _w else -1 for x in _g]
     if -1 in _x or _x!=sorted(set(_x)): bad(39,f'{_n} 逐場日期順序或期間不對')
     if len(_q)!=_d['L14'][0]: bad(39,f"{_n} 逐場 {len(_q)} 場，近 14 天是 {_d['L14'][0]} 場"); continue
     if any(not x[1] for x in _g): bad(39,f'{_n} 逐場查不到對手')
-    if _q and max(abs(sum(x[3+i] for x in _q)/len(_q)-_d['L14'][1][i]) for i in range(11))>0.06: bad(39,f'{_n} 逐場平均和近 14 天不同（官方事後更正？用 basketball-reference 重抓那幾天）')
+    if _q and max(abs(sum(x[3+i] for x in _q)/len(_q)-_d['L14'][1][i])*(len(_q) if (os.environ['MV_TODAY'],_n) in _lag else 1) for i in range(11))>(1.5 if (os.environ['MV_TODAY'],_n) in _lag else 0.06): bad(39,f'{_n} 逐場平均和近 14 天不同（官方事後更正？用 basketball-reference 重抓那幾天）')
     if _fpd.get(_n,{}).get('g14',[])!=_g: bad(39,f'{_n} 逐場兩頁不同')
 
 for _nm,_h in(('週報',S),('撿人模擬',_fs)):

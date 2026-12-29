@@ -25,7 +25,9 @@ def text_unapplied(s): return re.sub(r'(<p class="lede">).*?(</p>)',r'\1舊的�
 def adv_week(s): return re.sub(r'上方灰字是第 (\d+) 週對戰',lambda m:f'上方灰字是第 {int(m[1])-1} 週對戰',s,count=1)   # 12/28：換週後寫死的週數測不到
 def no_meme(s): return re.sub(r'(<aside class="bcast".*?<p>).*?(</p>)',r'\1啞唬勝率 63.6%。\2',s,count=1,flags=re.S)
 def hist_stale(s): return re.sub(r'(<span class="rngv on" data-rng="all">第 1–)(\d+) 週',lambda m:f'{m[1]}{int(m[2])-1} 週',s)
-def pre_rank(s): return re.sub(r'(<table class="w3s">.*?)<small class="num">—</small>',r'\1<small class="num rk1">第 1</small>',s,count=1,flags=re.S) if '<small class="num">—</small>' in s else card_pw(s)   # 開打後沒有「—」，改測卡片勝率
+def pre_rank(s):   # 開打前把第一張對戰卡的「—」改成名次；開打後卡片沒有「—」（12/29：頁面 JS 裡也有這串字，只能看卡片本身），改測卡片勝率
+    a=s.index('<table class="w3s">'); b=s.index('</table>',a); c=s[a:b]; o='<small class="num">—</small>'
+    return s[:a]+c.replace(o,'<small class="num rk1">第 1</small>',1)+s[b:] if o in c else card_pw(s)
 def hc_wrong(s):   # 12/26：近期最熱表的得分和球員卡不同
     i=s.index('最熱</h3>'); j=s.index('</tr>',s.index('<tbody>',i)); r=s[i:j]; k=r.rfind('<td class="num">'); return s[:i]+r[:k]+'<td class="num">99.9</td>'+s[j:]
 def hc_blank(s):   # 12/26：最冷表缺分鐘
