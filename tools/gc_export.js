@@ -9,11 +9,16 @@
     const t = w.innerText.replace(/\s+/g, ' ').trim();
     if (/^(Top referrers|Browsers|Systems|Languages) /.test(t) && !env.some(e => e.split(' ')[0] === t.split(' ')[0])) env.push(t.replace(/ ⚙️/, ''));
   }
-  const ids = [], all = {}, days = {}, rep = {}, tot = {};
-  let more = true, n = 0;
-  while (more && n < 200) {
+  const all = {}, days = {}, rep = {}, tot = {};
+  let n = 0;
+  // 12/29：路徑超過約 700 條後 exclude 太長會「Failed to fetch」，改成每 5 天一段分開抓再相加
+  for (let a = S; a <= E;) {
+  const nx = new Date(a + 'T00:00:00Z'); nx.setUTCDate(nx.getUTCDate() + 4);
+  const b = nx.toISOString().slice(0, 10) > E ? E : nx.toISOString().slice(0, 10);
+  const ids = []; let more = true;
+  while (more && n < 600) {
     n++;
-    const j = await (await fetch(`/load-widget?widget=0&group=hour&max=10&period-start=${S}&period-end=${E}&exclude=${ids.join(',')}`)).json();
+    const j = await (await fetch(`/load-widget?widget=0&group=hour&max=10&period-start=${a}&period-end=${b}&exclude=${ids.join(',')}`)).json();
     const d = document.createElement('table'); d.innerHTML = j.html;
     const trs = [...d.querySelectorAll('tr[id]')];
     if (!trs.length) break;
@@ -22,7 +27,7 @@
       const p = tr.id, st = JSON.parse(tr.querySelector('[data-stats]').getAttribute('data-stats'));
       for (const s of st) {
         const h = s.hourly.concat(Array(24).fill(0)).slice(0, 24), c = h.reduce((a, b) => a + b, 0);
-        if (!c) continue;
+        if (!c || s.day < a || s.day > b) continue;
         all[p] = (all[p] || 0) + c;
         if (/^\/(en\/)?(report|fatool)$|report\/select\/fm-|report\/matrix\//.test(p)) (days[s.day] = days[s.day] || {})[p] = c;
         if (/^\/(en\/)?(report|fatool)$/.test(p)) (rep[s.day] = rep[s.day] || {})[p] = [c, h];
@@ -32,10 +37,12 @@
     }
     more = j.more;
   }
+  const n2 = new Date(b + 'T00:00:00Z'); n2.setUTCDate(n2.getUTCDate() + 1); a = n2.toISOString().slice(0, 10);
+  }
   const gc = { 'gc_all.txt': all };
   for (const k of Object.keys(days).sort()) gc['gc_' + k + '.txt'] = days[k];
   const pay = { gc, rep, tot: Object.keys(tot).sort().map(k => [k, tot[k][0], tot[k][1]]), env };
   window.__pay = pay;
   document.body.innerText = JSON.stringify(pay) + '@@END';
-  window.__GC_DONE = { pages: n, paths: ids.length, hits: Object.values(all).reduce((a, b) => a + b, 0), env: env.length };
+  window.__GC_DONE = { pages: n, paths: Object.keys(all).length, hits: Object.values(all).reduce((a, b) => a + b, 0), env: env.length };
 })();
