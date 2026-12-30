@@ -323,3 +323,4 @@
 - 事故 32（12/30）：跨年日期。waiver 清空日只認「Dec」，1 月會印出「W (Jan 2)」；撿人模擬寫「剩 12/30–12/34」；md() 把 1/x 當 2026；今日日號 1 月沒接 32。統一用 mvlog.wdate()、_dl()，verify 41＋selftest raw_waiver。1/1、1/3 之後第一版要特別看所有日期。
 - 12/30：GoatCounter 的系統／瀏覽器小工具沒載完就讀會存到「Loading…」，gc_export.js 先等載完。交易未完成（trade pending）的球員，傷兵表寫「交易未完成」，不寫「未說明」。
 - 12/30：Quickley 的 Yahoo 期間平均仍差 1 次出手，重新核對本週總數後續登 l14_lag.txt 一天。
+- 12/30 使用者指定：異動評等加 Z：淨效益 −3 或更差＝Z、黑底白字；−1.5 到 −3 之間仍是 F。S≥+3、A≥+1.5、B≥+0.5、C≥−0.5、D≥−1.5 不變。verify 42＋selftest grade_z。

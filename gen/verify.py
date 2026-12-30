@@ -489,6 +489,15 @@ for _n,_d in _pd.items():
     _w=_wd(_own.get(_n,''))
     if _w and _d['o']!=f'waiver（{_w} 清空）': bad(41,f'{_n} waiver 清空日 {_d["o"]}，Yahoo 是 {_w}')
 
+# 42. 異動評等＝淨效益門檻（12/30 使用者指定：−3 或更差為 Z、黑底）
+_gn=0
+for _g,_net in re.findall(r'<span class="grade g-(\w)" title="[^"]*">\w</span><span class="mv-net">淨效益 <b class="num">([+\-−\d.]+)</b>',S):
+    _v=float(_net.replace('−','-')); _gn+=1
+    _w=next((g for g,t in (('S',3),('A',1.5),('B',.5),('C',-.5),('D',-1.5)) if _v>=t-1e-9),'Z' if _v<=-3+1e-9 else 'F')
+    if _g!=_w: bad(42,f'異動評等：淨效益 {_net} 應為 {_w}，頁面是 {_g}')
+if _gn<30: bad(42,f'異動評等只讀到 {_gn} 張卡')
+if not re.search(r'\.grade\.g-Z \{ background: #000;',S): bad(42,'Z 評等沒有黑底樣式')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（41 項全部通過）')
+print('verify OK（42 項全部通過）')

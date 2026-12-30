@@ -75,7 +75,7 @@ RNG=[('w1','最近 7 天',7),('w2','最近 14 天',14),('w4','最近 30 天',30)
 def grade(net,days):   # 12/18：固定門檻，不隨期間放大
     for g,th in [('S',3),('A',1.5),('B',0.5),('C',-0.5),('D',-1.5)]:
         if net>=th-1e-9: return g
-    return 'F'
+    return 'Z' if net<=-3+1e-9 else 'F'   # 12/30 使用者指定：−3 或更差是 Z（黑底），和 S 對稱
 RES={}
 for rk,lab,days in RNG:
     st=TODAY-dt.timedelta(days=days-1) if days else SEASON0
