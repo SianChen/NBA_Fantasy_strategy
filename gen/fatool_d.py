@@ -1,5 +1,6 @@
 # 撿人模擬資料 D（12/17 重建）：陣容（近 7／14 天）、可撿名單、本週剩餘賽程、本週對戰 mx
 import json,os,re,sys,subprocess
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from mvlog import wdate
 ROOT=os.path.join(os.path.dirname(__file__),'..'); RAW=ROOT+'/data/raw/'+os.environ['RAW']+'/'
 READ=sys.argv[1]; FROMD=int(sys.argv[2])  # 讀取時間；本週剩餘從美東幾號起
 P=ROOT+'/fatool.html'; s=open(P).read(); i=s.find('const D='); j=s.find(';\n',i); D=json.loads(s[i+8:j])
@@ -52,7 +53,7 @@ for ln in open(RAW+'fa.txt'):
     p=ln.rstrip('\n').split('|')
     if len(p)<5: continue
     nb,pos=p[2].split(' ',1); own=p[4]
-    lab='自由球員' if own=='FA' else 'waiver '+re.sub(r'W \(Dec (\d+)\)',r'12/\1',own)
+    lab='自由球員' if own=='FA' else 'waiver '+(wdate(own) or own)
     FA[p[1]]=(nb,pos,p[3],lab)
 fa=[]
 sys.path.insert(0,os.path.dirname(__file__)); from mvlog import load_gamelog,period_from_gamelog,FAOUT
@@ -80,6 +81,7 @@ if os.path.exists(SF):
         if ln.startswith('#') or not ln.strip(): continue
         d,a_,h_=ln.strip().split('|'); sch[AB[a_]].append(int(d)); sch[AB[h_]].append(int(d))
     D['sch']={k:sorted(v) for k,v in sch.items()}; D['wk']=f'{WB[WEEK][0]}–{WB[WEEK][1]}'
+if FROMD<WB[WEEK][2]: FROMD+=31   # 1 月：賽程檔的日號接著 12 月數（1/1＝32）
 assert D['wk']==f'{WB[WEEK][0]}–{WB[WEEK][1]}', 'fatool 賽程不是本週'
 D['sch']={k:[d for d in v if d>=FROMD] for k,v in D['sch'].items()}
 assert any(D['sch'].values()), '本週剩餘賽程是空的（12/14 事故）'
@@ -89,6 +91,7 @@ for a,x in LD.items():
     b=str(x['op']); y=LD[b]
     mx[a]=dict(o=int(b),sa=x['sa'],sb=y['sa'],fa=x['f'],fb=y['f'],ra=x['rem'],rb=y['rem'],rem=x['rem']+y['rem'],tot=x['tot']+y['tot'])
 D['mx']={k:mx[k] for k in D['mx']} if set(D['mx'])<=set(mx) else mx
-D['date']=READ; ED=WB[WEEK][3]; D['tbd']=f'第 {WEEK} 週美東 {WB[WEEK][0]} 開打，剩 12/{FROMD}–12/{ED} {ED+1-FROMD} 天'
+_dl=lambda d:f'12/{d}' if d<=31 else f'1/{d-31}'   # 12/30：以前會寫出 12/34
+D['date']=READ; ED=WB[WEEK][3]; D['tbd']=f'第 {WEEK} 週美東 {WB[WEEK][0]} 開打，剩 {_dl(FROMD)}–{_dl(ED)} {ED+1-FROMD} 天'
 s=s[:i]+'const D='+json.dumps(D,ensure_ascii=False,separators=(',',':'))+s[j:]
 open(P,'w').write(s); print('teams',[len(t['p']) for t in D['teams']],'fa',len(fa))

@@ -1,0 +1,9 @@
+{
+ "intro": "從 Yahoo 本季排名裡挑出有傷病標記（O、Q、D、P、OFS）的 NBA 球員，不論有沒有人持有，取排名前 40。歸隊時間對照三個來源：CBS Sports 和 ESPN（Rotowire），兩個都是 12/30 晚上直接讀網站當下的頁面；再加上 12/30 比賽的 NBA 官方傷病報告（美東早上 8:15 那份，今天 6 場，公牛、76 人、火箭還沒繳）。CBS、ESPN 取較晚的日期，只寫 game-time decision 的看 ESPN 寫的下一個比賽日；官方報告列 12/30 缺陣的，最快算到 12/31；寫到下個賽季的標成本季報銷。長條從 12/30 畫到 1/28，顏色分第 10 週（12/28–1/3）、第 11 週（1/4–1/10）和更晚。",
+ "hl": [
+  "<b>Anthony Davis 不是受傷，是被打包</b>（波波）：ESPN 報導巫師把他交易到勇士，換回 Draymond Green 等人。交易完成前不能上場，CBS 和 ESPN 都寫最快 1/2。他已經躺進 IL，這週當作沒有他。",
+  "<b>Curry 膝蓋最快 1/2</b>（啞唬）：官方報告今晚列 Out，比前一版晚了三天。Franz Wagner 腳踝最快 12/31。Dončić 標記解除，昨天 35 分鐘 40 分，不用再問了。",
+  "<b>OH 的先發剩兩個 O</b>：Garland 腳踝最快 12/31，Peterson 鼠蹊要 1/4。White 鼠蹊延到 1/7，Washington 手指 1/4，兩個總算請去坐板凳。IL 裡 Holmgren 最快 1/2，那是整張名單上離好消息最近的人。",
+  "<b>今晚要等賽前的六個人</b>：Riley 偏頭痛（TWCA）、Quickley 手指（CBC）、Kyshawn George 鼠蹊（波波）、Eason 大腿（瑰骰）、Bey 生病（YUMA）、Duren 大腿後側（叫爸爸，官方已經升到 questionable，人還在 IL）。Lillard 已經回來打了 26 分鐘，CBC 今天的好消息就這一則。"
+ ]
+}

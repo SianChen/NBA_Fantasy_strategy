@@ -1,0 +1,201 @@
+LeBron James|23|6/10|1/5|3|16|10|11|3|0|3
+Jaylen Wells|25|4/7|4/4|3|15|7|0|1|0|0
+Adem Bona|18|2/4|1/2|0|5|13|0|1|2|0
+Bronny James|2|0/1|0/0|0|0|0|0|0|0|0
+Nikola Topić|17|1/7|0/2|0|2|1|2|1|0|1
+Johnny Furphy|9|2/3|0/0|0|4|1|0|0|0|0
+Justin Edwards|11|3/6|2/2|1|9|1|0|0|0|0
+Pelle Larsson|18|4/7|1/1|1|10|3|1|1|0|3
+Cam Spencer|34|3/10|5/6|1|12|5|8|1|0|1
+Isaiah Crawford|11|0/2|0/0|0|0|0|0|0|1|0
+Walter Clayton Jr.|9|0/1|1/2|0|1|1|0|1|0|1
+Jase Richardson|4|0/2|0/0|0|0|0|1|0|0|0
+VJ Edgecombe|30|6/12|2/2|2|16|4|4|3|2|0
+Danny Wolf|27|5/6|1/1|3|14|2|3|0|0|1
+Cedric Coward|34|7/15|4/6|1|19|6|4|2|0|1
+Carter Bryant|21|6/10|3/3|3|18|3|1|1|0|1
+Dylan Harper|33|9/16|0/0|2|20|6|6|0|2|2
+Cooper Flagg|37|13/29|8/8|5|39|11|10|3|3|0
+Nique Clifford|13|0/1|0/0|0|0|1|1|0|0|1
+Kobe Sanders|27|2/4|0/0|2|6|2|1|0|0|0
+Kasparas Jakučionis|17|4/7|3/3|2|13|3|2|0|0|0
+Cormac Ryan|6|0/1|0/0|0|0|0|1|0|1|1
+Y. Konan Niederhäuser|17|2/4|2/2|0|6|7|0|1|2|1
+Noa Essengue|16|0/3|2/4|0|2|1|0|1|0|1
+Egor Dëmin|13|2/6|0/0|2|6|2|2|0|0|0
+Liam McNeeley|3|0/0|0/0|0|0|0|0|0|0|0
+Zaccharie Risacher|27|4/8|3/4|2|13|4|1|3|0|2
+Amen Thompson|37|7/13|1/2|0|15|8|8|1|0|1
+Taylor Hendricks|23|5/11|0/0|1|11|5|0|0|0|0
+Olivier-Maxence Prosper|7|1/5|2/2|0|4|1|2|0|0|0
+Noah Clowney|8|1/1|0/1|0|2|2|2|0|0|1
+Brandon Miller|26|6/13|4/4|2|18|7|4|0|1|3
+Gradey Dick|15|1/5|0/0|1|3|0|1|0|0|2
+Jalen Slawson|12|2/3|2/4|0|6|4|0|0|2|0
+Victor Wembanyama|28|8/16|6/8|3|25|9|4|0|7|4
+Anthony Black|30|1/7|3/4|0|5|5|6|0|0|3
+Tidjane Salaün|8|0/1|0/0|0|0|2|1|0|0|0
+Jared McCain|32|5/13|3/3|3|16|1|2|0|0|2
+Donovan Clingan|29|5/6|3/4|0|13|16|1|0|2|1
+Kel'el Ware|36|7/15|3/4|0|17|10|4|0|1|2
+Zach Edey|21|5/12|1/3|0|11|5|0|0|1|0
+Reed Sheppard|23|8/12|0/0|7|23|1|1|2|0|0
+Stephon Castle|29|6/9|5/5|2|19|6|8|1|0|1
+Tristan da Silva|35|4/17|0/0|2|10|8|1|0|1|1
+Colin Castleton|4|2/3|0/0|0|4|0|0|0|0|0
+Pete Nance|11|1/2|0/0|1|3|2|0|0|1|1
+Alex Morales|4|0/0|0/0|0|0|0|0|0|0|0
+Matas Buzelis|32|7/17|0/1|0|14|10|3|1|0|1
+Ryan Conwell|4|0/1|0/0|0|0|0|0|0|0|2
+Baba Miller|19|7/9|4/6|1|19|5|2|1|1|1
+Josh Dix|4|0/0|0/0|0|0|0|0|0|0|0
+Emanuel Sharp|22|0/4|0/0|0|0|0|0|1|0|0
+Ja'Kobi Gillespie|18|1/3|0/0|1|3|0|3|0|0|0
+Caleb Wilson|19|3/11|0/0|2|8|4|2|1|1|1
+Zuby Ejiofor|26|4/9|0/2|1|9|5|1|1|2|1
+Labaron Philon Jr.|15|1/5|4/4|1|7|1|3|0|0|1
+Tyler Bilodeau|15|2/4|0/0|2|6|4|0|1|0|1
+Carson Cooper|15|1/2|2/3|0|4|1|1|0|1|1
+Cameron Boozer|25|0/4|2/2|0|2|3|5|0|0|0
+Dylan Cardwell|15|4/5|0/2|0|8|9|1|0|0|0
+Sion James|24|3/5|0/1|0|6|7|0|0|0|1
+Myron Gardner|26|5/9|2/2|5|17|7|1|3|0|2
+Ryan Kalkbrenner|12|1/4|0/0|0|2|3|3|0|1|0
+Brooks Barnhizer|1|0/0|0/0|0|0|0|0|0|0|0
+Maxime Raynaud|22|6/11|0/0|0|12|4|3|0|0|4
+Adou Thiero|2|0/0|0/0|0|0|0|0|0|0|0
+Javon Small|14|1/6|0/0|0|2|2|3|1|0|0
+Morez Johnson Jr.|27|3/5|2/2|1|9|6|0|2|1|3
+Bennett Stirtz|24|4/11|2/2|3|13|4|1|0|0|1
+Kingston Flemings|30|7/13|0/0|2|16|3|5|4|0|0
+Christian Anderson Jr.|25|4/10|7/8|3|18|0|1|2|0|2
+Brayden Burries|37|7/14|7/8|3|24|5|4|3|1|2
+Hannes Steinbach|4|0/1|0/0|0|0|2|0|0|0|0
+Aday Mara|30|4/6|5/7|0|13|11|3|0|2|1
+Nate Ament|27|3/10|2/4|3|11|5|0|1|0|0
+Darius Acuff Jr.|30|4/15|4/6|2|14|6|5|0|1|4
+Alex Karaban|16|3/6|0/0|2|8|4|1|0|1|0
+Keaton Wagler|29|6/9|5/5|4|21|3|1|0|0|2
+Sergio De Larrea|9|2/2|0/1|0|4|1|2|0|0|1
+Joshua Jefferson|14|3/3|0/0|3|9|1|2|0|0|0
+Mikel Brown Jr.|28|4/16|2/2|3|13|1|1|0|1|2
+Grant Nelson|9|2/2|0/1|0|4|1|2|0|0|0
+Jalen Pickett|15|3/7|0/0|1|7|3|6|0|0|0
+Kevin Durant|33|4/13|8/8|0|16|3|5|1|1|2
+Isaiah Hartenstein|32|7/8|0/0|2|16|8|4|1|1|1
+Luke Kornet|20|2/3|4/4|0|8|6|0|0|0|0
+Luka Dončić|35|13/26|8/10|6|40|3|10|2|0|1
+Wendell Carter Jr.|28|2/5|2/4|0|6|6|1|0|0|0
+Collin Sexton|8|3/3|0/0|0|6|0|3|1|1|2
+Shai Gilgeous-Alexander|35|17/25|3/4|3|40|2|9|3|1|1
+Fred VanVleet|30|3/8|0/0|2|8|2|3|1|0|3
+Alex Caruso|29|3/7|4/4|1|11|5|6|4|1|1
+Zach Collins|18|2/3|0/0|2|6|4|2|2|1|0
+Malik Monk|28|5/18|2/2|2|14|6|8|0|0|2
+Bam Adebayo|36|6/12|4/6|1|17|6|3|2|0|4
+Ja Morant|31|5/7|0/1|1|11|1|7|0|0|3
+De'Andre Hunter|30|1/8|1/1|1|4|2|0|0|0|1
+Jordan McLaughlin|8|0/1|0/0|0|0|2|2|0|0|1
+Tyler Herro|36|8/15|0/0|5|21|7|4|0|0|2
+N. Alexander-Walker|32|7/22|8/10|6|28|3|3|1|2|1
+Matisse Thybulle|24|0/3|0/0|0|0|2|2|3|0|0
+Grant Williams|23|1/2|0/0|0|2|2|1|1|1|1
+Jordan Poole|19|4/12|7/7|2|17|1|3|1|0|1
+Kevin Porter Jr.|24|7/13|5/8|0|19|3|4|0|0|1
+Grayson Allen|26|4/8|0/0|3|11|4|3|2|0|3
+Anfernee Simons|26|1/8|2/2|1|5|2|3|1|1|0
+Moritz Wagner|11|2/4|1/2|1|6|4|1|0|0|1
+Robert Williams III|17|6/7|0/0|0|12|4|2|0|1|0
+Kenrich Williams|23|2/4|0/0|1|5|1|0|0|0|1
+Jevon Carter|4|1/1|0/0|0|2|0|0|0|0|0
+Gary Trent Jr.|10|1/3|0/0|0|2|1|0|1|0|1
+Ivica Zubac|25|4/9|3/5|0|11|11|0|0|0|1
+Tobias Harris|25|4/9|2/2|2|12|7|1|0|0|0
+Damian Lillard|26|8/16|5/5|3|24|2|3|1|1|0
+K. Caldwell-Pope|9|0/1|0/0|0|0|0|0|0|0|0
+CJ McCollum|18|1/6|0/1|0|2|3|1|1|1|4
+Steven Adams|13|1/1|0/0|0|2|3|0|0|0|1
+Giannis Antetokounmpo|34|4/15|4/10|0|12|9|4|2|0|5
+Dennis Schröder|28|6/10|0/0|1|13|4|5|0|0|2
+Tim Hardaway Jr.|18|3/6|0/0|2|8|0|1|1|0|0
+Nikola Vučević|25|4/8|1/2|2|11|7|1|1|1|0
+Klay Thompson|26|4/9|1/1|4|13|1|1|0|3|1
+Joel Embiid|28|5/12|8/8|0|18|11|1|0|1|0
+Brook Lopez|23|1/5|1/1|0|3|7|2|1|2|3
+Jrue Holiday|30|8/16|2/2|5|23|4|3|1|0|1
+Andrew Wiggins|6|0/0|0/0|0|0|0|1|0|0|0
+Aaron Gordon|29|8/16|4/4|1|21|10|1|0|0|2
+Pascal Siakam|33|11/16|2/2|2|26|3|3|0|0|0
+Kelly Oubre Jr.|33|5/11|5/5|4|19|2|3|2|1|1
+Bobby Portis|4|0/1|0/0|0|0|0|1|0|0|0
+Larry Nance Jr.|8|0/2|0/0|0|0|1|0|0|0|0
+Norman Powell|27|6/16|2/3|3|17|3|0|0|1|0
+T.J. McConnell|15|0/5|0/0|0|0|3|5|0|1|2
+Brandon Ingram|35|7/19|4/4|0|18|4|6|0|1|0
+Buddy Hield|23|3/6|3/3|3|12|1|3|0|0|2
+Domantas Sabonis|20|2/10|1/2|0|5|11|2|0|0|3
+Marcus Smart|15|2/4|0/0|2|6|0|2|2|0|2
+Julius Randle|35|10/20|3/5|3|26|6|4|2|0|3
+Zach LaVine|20|2/9|2/2|1|7|5|0|0|0|1
+Clint Capela|4|0/0|0/2|0|0|2|0|0|0|0
+Jerami Grant|21|1/6|2/2|1|5|3|0|0|1|2
+Nic Claxton|27|3/6|6/6|0|12|10|5|0|1|3
+Daniel Gafford|32|1/5|2/4|0|4|4|2|0|2|2
+Nikola Jović|22|2/4|1/1|1|6|4|4|0|0|1
+Jake LaRavia|18|6/8|1/1|2|15|4|1|1|0|3
+Walker Kessler|33|5/6|3/4|0|13|14|3|0|3|3
+Blake Wesley|14|4/6|2/2|2|12|3|2|0|0|0
+Andrew Nembhard|33|5/10|0/0|0|10|0|9|1|0|3
+Max Christie|19|1/3|0/0|1|3|3|2|1|1|1
+Jaden Hardy|2|1/1|0/0|1|3|1|0|0|0|0
+Dru Smith|9|2/2|0/0|1|5|1|0|1|0|1
+Jabari Smith Jr.|33|5/12|0/0|3|13|5|0|1|1|2
+Dyson Daniels|36|9/14|0/0|0|18|15|7|5|1|1
+Ousmane Dieng|23|4/8|0/0|1|9|3|5|0|0|3
+Jamal Cain|24|4/5|1/2|0|9|5|1|0|0|2
+Daeqwon Plowden|8|3/7|1/1|1|8|4|1|1|1|0
+Dominick Barlow|29|10/15|0/0|2|22|3|2|2|2|1
+Scoot Henderson|14|0/2|0/0|0|0|1|1|0|0|0
+Sidy Cissoko|11|1/2|2/2|1|5|2|2|0|1|1
+Toumani Camara|37|3/9|0/0|2|8|4|4|2|0|2
+Jabari Walker|12|2/4|0/0|2|6|3|0|0|0|1
+Moussa Diabaté|31|6/10|0/2|0|12|5|3|0|2|0
+Keon Ellis|3|0/0|0/0|0|0|0|0|0|0|0
+Julian Champagnie|28|3/7|1/1|3|10|6|1|1|0|0
+AJ Green|33|2/6|0/0|2|6|1|5|1|0|0
+Scotty Pippen Jr.|18|1/8|5/6|0|7|5|1|0|0|0
+Aaron Nesmith|35|6/15|0/0|2|14|5|5|3|0|0
+Isaiah Stewart|17|5/10|3/4|3|16|5|0|0|2|0
+Precious Achiuwa|21|2/3|1/2|0|5|5|0|2|0|0
+Tyrese Maxey|23|6/11|3/3|3|18|2|9|2|1|1
+Devin Vassell|29|4/13|0/0|0|8|3|7|0|2|0
+Desmond Bane|27|1/10|1/1|0|3|3|1|1|0|3
+Tre Jones|21|6/13|0/0|1|13|1|2|2|0|2
+Jae'Sean Tate|4|0/1|2/2|0|2|3|2|1|0|1
+Naz Reid|31|8/14|0/0|4|20|10|5|2|3|2
+Luguentz Dort|29|1/8|6/6|0|8|3|1|1|0|1
+Dean Wade|15|2/5|0/0|2|6|2|0|1|0|0
+Max Strus|31|5/11|0/0|4|14|5|4|0|0|1
+Caleb Martin|23|1/4|0/0|1|3|5|2|0|1|1
+Deni Avdija|36|13/18|5/6|3|34|9|7|1|0|4
+Gabe Vincent|7|0/4|0/0|0|0|0|1|1|0|2
+Patrick Williams|6|2/3|0/0|2|6|1|1|0|0|0
+Isaac Okoro|22|3/7|0/0|0|6|0|2|0|1|3
+Onyeka Okongwu|29|5/14|3/4|2|15|8|0|1|1|3
+Obi Toppin|21|6/9|2/2|4|18|3|4|0|0|0
+Jay Huff|3|0/0|0/0|0|0|1|1|0|0|0
+Santi Aldama|32|9/16|2/3|4|24|5|2|1|0|2
+Sandro Mamukelashvili|20|4/7|0/1|0|8|5|2|0|0|2
+Jericho Sims|12|0/0|0/0|0|0|2|3|1|0|3
+Austin Reaves|35|7/15|4/4|1|19|2|7|0|0|1
+Jock Landale|18|2/4|0/0|1|5|3|5|3|1|0
+Day'Ron Sharpe|29|2/12|0/0|1|5|9|5|1|1|0
+Naji Marshall|24|5/8|3/3|2|15|3|4|2|0|2
+Davion Mitchell|37|4/8|1/1|2|11|4|9|1|0|2
+Jalen Suggs|32|4/11|2/4|0|10|3|3|3|0|2
+Josh Giddey|30|6/10|1/1|2|15|11|12|0|1|8
+Ziaire Williams|16|0/3|2/2|0|2|1|0|0|1|0
+Corey Kispert|23|4/8|0/0|3|11|6|2|0|0|2
+Alperen Şengün|38|8/13|11/12|1|28|8|6|1|0|6
+Trey Murphy III|29|3/10|2/2|2|10|6|1|2|0|2
+Quentin Grimes|30|7/8|0/0|7|21|6|3|0|0|4

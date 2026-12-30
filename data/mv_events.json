@@ -52,14 +52,14 @@
 [
 "2026-10-26",
 "add",
-"Daniss Jenkins",
+"Ja'Kobe Walter",
 "",
 "2026-10-26"
 ],
 [
 "2026-10-26",
 "add",
-"Ja'Kobe Walter",
+"Daniss Jenkins",
 "",
 "2026-10-26"
 ],
@@ -454,6 +454,20 @@
 "Kevin Porter Jr.",
 "",
 "2026-12-28"
+],
+[
+"2026-12-29",
+"drop",
+"Ryan Conwell",
+"",
+"2026-12-29"
+],
+[
+"2026-12-29",
+"add",
+"Pelle Larsson",
+"",
+"2026-12-29"
 ]
 ],
 "2": [
@@ -831,14 +845,14 @@
 [
 "2026-12-15",
 "drop",
-"Jock Landale",
+"Kevin Porter Jr.",
 "",
 "2026-12-15"
 ],
 [
 "2026-12-15",
 "drop",
-"Kevin Porter Jr.",
+"Jock Landale",
 "",
 "2026-12-15"
 ],
@@ -953,6 +967,13 @@
 "Christian Braun",
 "",
 "2026-12-28"
+],
+[
+"2026-12-30",
+"add",
+"Tobias Harris",
+"",
+"2026-12-29"
 ]
 ],
 "3": [
@@ -1371,15 +1392,15 @@
 ],
 [
 "2026-12-17",
-"drop",
-"Anthony Black",
+"add",
+"Saddiq Bey",
 "trade",
 "2026-12-17"
 ],
 [
 "2026-12-17",
-"add",
-"Saddiq Bey",
+"drop",
+"Anthony Black",
 "trade",
 "2026-12-17"
 ],
@@ -1466,20 +1487,27 @@
 "Jerami Grant",
 "",
 "2026-12-28"
+],
+[
+"2026-12-30",
+"add",
+"Marcus Smart",
+"",
+"2026-12-29"
 ]
 ],
 "4": [
 [
 "2026-10-20",
 "add",
-"Jimmy Butler III",
+"Jusuf Nurkić",
 "",
 "2026-10-20"
 ],
 [
 "2026-10-20",
 "add",
-"Jusuf Nurkić",
+"Jimmy Butler III",
 "",
 "2026-10-20"
 ],
@@ -2944,6 +2972,34 @@
 "Kris Dunn",
 "",
 "2026-12-25"
+],
+[
+"2026-12-30",
+"drop",
+"Cameron Johnson",
+"",
+"2026-12-30"
+],
+[
+"2026-12-30",
+"add",
+"Ronald Holland II",
+"",
+"2026-12-30"
+],
+[
+"2026-12-30",
+"drop",
+"Kris Dunn",
+"",
+"2026-12-30"
+],
+[
+"2026-12-30",
+"add",
+"Jaxson Hayes",
+"",
+"2026-12-30"
 ]
 ],
 "8": [
@@ -3331,6 +3387,34 @@
 "Jordan Goodwin",
 "",
 "2026-12-28"
+],
+[
+"2026-12-30",
+"drop",
+"Gui Santos",
+"",
+"2026-12-29"
+],
+[
+"2026-12-30",
+"drop",
+"Jordan Goodwin",
+"",
+"2026-12-29"
+],
+[
+"2026-12-30",
+"drop",
+"Kenrich Williams",
+"",
+"2026-12-30"
+],
+[
+"2026-12-30",
+"add",
+"Will Riley",
+"",
+"2026-12-30"
 ]
 ],
 "9": [
@@ -3707,15 +3791,15 @@
 ],
 [
 "2026-12-17",
-"add",
-"Anthony Black",
+"drop",
+"Saddiq Bey",
 "trade",
 "2026-12-17"
 ],
 [
 "2026-12-17",
-"drop",
-"Saddiq Bey",
+"add",
+"Anthony Black",
 "trade",
 "2026-12-17"
 ],
@@ -4820,14 +4904,14 @@
 [
 "2026-12-04",
 "drop",
-"Sidy Cissoko",
+"Dillon Brooks",
 "",
 "2026-12-04"
 ],
 [
 "2026-12-04",
 "drop",
-"Dillon Brooks",
+"Sidy Cissoko",
 "",
 "2026-12-04"
 ],

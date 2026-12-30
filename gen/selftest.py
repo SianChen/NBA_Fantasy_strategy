@@ -46,7 +46,8 @@ def fa_out(s):   # 12/27：改成從球員卡資料挑一個現在標 O 的自�
 def drop_top(s): return re.sub(r'(<em class="atype a-drop">可放</em><span>)',r'\1Shai Gilgeous-Alexander、',s,count=1)
 def log_drop(s): return re.sub(r'"g14":\[\[(?:[^\[\]]*,){14}[^\[\]]*\],','"g14":[',s,count=1)
 def card_miss(s): n=re.search(r'id="today".*?<th scope="row" class="pn">([^<]+)<span[^>]*>[^<]*</span></th><td class="avail">',s,re.S); n=n[1] if n else re.search(r'id="today".*?<th scope="row" class="pn">([^<]+)<span',s,re.S)[1]; return s.replace(f'"{n}":{{"t":',f'"{n} X":{{"t":',1)   # 12/29：今日前 10 沒有卡
-CASES=[(card_pw,2),(pre_rank,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14),(poole0,15),(inj_past,16),(title_date,17),(gm_rank,18),(today_stale,19),(text_unapplied,20),(adv_week,21),(no_meme,22),(hist_stale,23),(l7_nobar,24),(hc_wrong,24),(hc_blank,24),(top10_back,24),(gmt_drop,25),(gc_drop,26),(gmt_css,25),(healthy13,29),(no_note,30),(fa_out,32),(drop_top,36),(log_drop,39),(card_miss,40)]
+def raw_waiver(s): return re.sub(r'"o":"waiver（[\d/]+ 清空）"','"o":"waiver（W (Jan 2) 清空）"',s,count=1)   # 12/30
+CASES=[(card_pw,2),(pre_rank,2),(dup_title,6),(auto_title,6),(hl_pct,3),(bc_dup,4),(stamp,8),(power,5),(stale_D,1),(reuse_hl,13),(banned,14),(poole0,15),(inj_past,16),(title_date,17),(gm_rank,18),(today_stale,19),(text_unapplied,20),(adv_week,21),(no_meme,22),(hist_stale,23),(l7_nobar,24),(hc_wrong,24),(hc_blank,24),(top10_back,24),(gmt_drop,25),(gc_drop,26),(gmt_css,25),(healthy13,29),(no_note,30),(fa_out,32),(drop_top,36),(log_drop,39),(card_miss,40),(raw_waiver,41)]
 for f,want in CASES:
     m=f(S); assert m!=S,f.__name__
     p=tempfile.mktemp(suffix='_selftest.html'); open(p,'w').write(m)

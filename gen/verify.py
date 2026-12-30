@@ -479,6 +479,16 @@ for _n in _tp:
 for _n,_d in _pd.items():
     if _d.get('x') and (_d.get('oc') or not _d['S'][0] or not _d.get('id')): bad(40,f'{_n} 補卡資料不完整')
 
+# 41. 跨年日期（12/30 事故 32）：不准印出 Yahoo 原文「W (Jan 2)」或 12/34；球員卡的 waiver 清空日＝Yahoo
+from mvlog import wdate as _wd
+for _nm,_t in (('週報',S),('撿人模擬',_fs)):
+    _x=re.search(r'W \([A-Z][a-z]{2} \d+\)|(?:–|剩 |waiver（)12/(?:3[2-9]|[4-9]\d)(?!\d)',re.sub(r'https?://\S+','',_t))
+    if _x: bad(41,f'{_nm}頁有錯誤日期 {_x[0]}')
+_own={l.split('|')[1]:l.split('|')[4] for l in open(ROOT+'/data/raw/'+os.environ['RAW']+'/fa.txt') if l.count('|')>=8}
+for _n,_d in _pd.items():
+    _w=_wd(_own.get(_n,''))
+    if _w and _d['o']!=f'waiver（{_w} 清空）': bad(41,f'{_n} waiver 清空日 {_d["o"]}，Yahoo 是 {_w}')
+
 if ERR:
     print('\n'.join(ERR)); print(f'FAIL {len(ERR)} 項'); sys.exit(1)
-print('verify OK（40 項全部通過）')
+print('verify OK（41 項全部通過）')

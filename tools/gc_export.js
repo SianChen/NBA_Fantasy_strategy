@@ -4,6 +4,8 @@
 (async () => {
   const S = window.__GC_S || '2026-12-02', E = window.__GC_E;
   // env 卡片（Top referrers / Browsers / Systems / Languages），整段期間
+  // 12/30：小工具還在 Loading… 就讀會存到空殼，先等載完（最多 30 秒）
+  for (let i = 0; i < 60 && [...document.querySelectorAll('div[data-widget]')].some(w => /Loading…/.test(w.innerText)); i++) await new Promise(r => setTimeout(r, 500));
   const env = [];
   for (const w of document.querySelectorAll('div[data-widget]')) {
     const t = w.innerText.replace(/\s+/g, ' ').trim();

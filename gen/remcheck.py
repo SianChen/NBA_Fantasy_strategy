@@ -1,6 +1,6 @@
 # 剩餘場次對照：Yahoo Remaining 對 NBA 賽程（每日最多 10 個先發格、扣傷兵、不檢查位置）。少 3 場以上＝先發沒排好或讀取太早，出版前要重讀
 import json,re,os,datetime
-RAW=os.environ['RAW']; D0=int(RAW[-2:])
+RAW=os.environ['RAW']; D0=int(RAW[-2:])+(31 if RAW[5:7]=='01' else 0)
 T=dict(zip('ATL BOS BKN CHA CHI CLE DAL DEN DET GSW HOU IND LAC LAL MEM MIA MIL MIN NOP NYK OKC ORL PHI PHX POR SAC SAS TOR UTA WAS'.split(),'Hawks|Celtics|Nets|Hornets|Bulls|Cavaliers|Mavericks|Nuggets|Pistons|Warriors|Rockets|Pacers|Clippers|Lakers|Grizzlies|Heat|Bucks|Timberwolves|Pelicans|Knicks|Thunder|Magic|76ers|Suns|Trail Blazers|Kings|Spurs|Raptors|Jazz|Wizards'.split('|')))
 sch=[l.strip().split('|') for l in open('data/raw/'+RAW+f'/sched_w{os.environ["WEEK"]}.txt') if l[0]!='#']
 LAST=max(int(s[0]) for s in sch); cur=None;R={}

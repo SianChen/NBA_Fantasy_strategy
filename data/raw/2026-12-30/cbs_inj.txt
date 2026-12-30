@@ -1,0 +1,104 @@
+# 讀取 2026-12-30T13:33:40.314Z
+Jalen Johnson|PF|Mon, Dec 28|Ankle|Expected to be out until at least Jan 7
+Mouhamed Gueye|PF|Mon, Dec 28|Foot|Expected to be out until at least Jan 11
+Aaron Wiggins|SG|Mon, Dec 28|Achilles|Expected to be out until at least Jan 7
+Asa Newell|PF|Tue, Nov 17|Toe|Expected to be out until at least Mar 17
+Henri Veesaar|C|Mon, Sep 21|Knee|Out for the season
+Devin Carter|PG|Tue, Dec 29|Wrist|Game Time Decision
+Nolan Traore|PG|Mon, Nov 23|Hamstring|Expected to be out until at least Jan 27
+Coby White|PG|Tue, Dec 29|Groin|Expected to be out until at least Jan 7
+Kon Knueppel|SF|Tue, Dec 29|Hamstring|Expected to be out until at least Jan 7
+Jalen Smith|C|Sat, Dec 26|Calf|Expected to be out until at least Jan 4
+Jaylon Tyson|SF|Tue, Dec 29|Ankle|Expected to be out until at least Jan 2
+Nae'Qwan Tomlin|PF|Mon, Dec 14|Back|Expected to be out until at least Jan 6
+Tobi Lawal|PF|Mon, Dec 28|Ankle|Expected to be out until at least Jan 1
+Jett Howard|SF|Mon, Dec 28|Knee|Expected to be out until at least Jan 1
+Dereck Lively II|C|Mon, Dec 28|Foot|Expected to be out until at least Jan 1
+Kyrie Irving|PG|Mon, Dec 28|Knee|Expected to be out until at least Jan 1
+PJ Washington|PF|Mon, Dec 28|Finger|Expected to be out until at least Jan 4
+Derrick Jones Jr.|SF|Tue, Dec 29|Groin|Game Time Decision
+Rui Hachimura|PF|Tue, Dec 29|Illness|Game Time Decision
+Trevon Brazile|PF|Mon, Dec 28|Thumb|Expected to be out until at least Jan 5
+Spencer Jones|SF|Mon, Dec 28|Thumb|Expected to be out until at least Jan 5
+John Collins|PF|Tue, Dec 29|Ankle|Expected to be out until at least Jan 5
+Jalen Duren|C|Mon, Dec 28|Hamstring|Game Time Decision
+Tolu Smith|C|Mon, Dec 28|Knee|Game Time Decision
+Taurean Prince|SF|Sun, Dec 27|Knee|Expected to be out until at least Jan 5
+Cade Cunningham|PG|Sat, Dec 26|Knee|Expected to be out until at least Jan 10
+Will Richard|SG|Tue, Dec 29|Back|Game Time Decision
+Stephen Curry|PG|Tue, Dec 29|Knee|Expected to be out until at least Jan 2
+Kristaps Porzingis|C|Tue, Dec 29|Illness|Expected to be out until at least Jan 15
+Draymond Green|PF|Tue, Dec 29|Not Injury Related|Game Time Decision
+De'Anthony Melton|SG|Tue, Dec 29|Knee|Expected to be out until at least Jan 2
+Jimmy Butler|SF|Thu, Dec 10|Knee|Expected to be out until at least Jan 15
+Moses Moody|SG|Thu, Dec 10|Knee|Expected to be out until at least Jan 15
+Tari Eason|PF|Wed, Dec 30|Thigh|Game Time Decision
+Ben Sheppard|SG|Mon, Dec 28|Knee|Expected to be out until at least Jan 4
+Tyrese Haliburton|PG|Fri, Dec 18|Hamstring|Expected to be out until at least Jan 9
+Quenton Jackson|SG|Wed, Dec 9|Foot|Expected to be out until at least Mar 2
+Darius Garland|PG|Tue, Dec 29|Ankle|Game Time Decision
+Bradley Beal|SG|Tue, Dec 29|Knee|Game Time Decision
+Jordan Miller|SG|Mon, Oct 19|Shoulder|Expected to be out until at least Mar 2
+Cameron Carr|SG|Wed, Dec 30|Hip|Game Time Decision
+Quinten Post|C|Tue, Dec 29|Ankle|Expected to be out until at least Jan 5
+Karim Lopez|SF|Tue, Dec 29|Hamstring|Expected to be out until at least Jan 5
+Kris Murray|PF|Tue, Dec 29|Back|Expected to be out until at least Jan 3
+Ty Jerome|PG|Mon, Dec 28|Hamstring|Expected to be out until at least Jan 5
+Richie Saunders|SG|Mon, Nov 30|Knee|Expected to be out until at least Jan 18
+Gregory Jackson|PF|Mon, Nov 16|Foot|Expected to be out until at least Jan 18
+Ryan Rollins|SG|Tue, Dec 29|Back|Game Time Decision
+Kyle Kuzma|PF|Tue, Dec 29|Abdomen|Game Time Decision
+Jaime Jaquez Jr.|SF|Mon, Dec 28|Ankle|Expected to be out until at least Jan 5
+Myles Turner|C|Mon, Nov 30|Knee|Expected to be out until at least Jan 12
+Jaylen Clark|SG|Tue, Dec 29|Hamstring|Game Time Decision
+Bones Hyland|PG|Tue, Dec 29|Ankle|Game Time Decision
+Terrence Shannon Jr.|SF|Tue, Dec 29|Wrist|Expected to be out until at least Jan 5
+Joan Beringer|C|Mon, Dec 28|Knee|Expected to be out until at least Jan 5
+Jonathan Kuminga|PF|Mon, Dec 28|Shoulder|Expected to be out until at least Jan 27
+Anthony Edwards|SG|Thu, Dec 24|Knee|Expected to be out until at least Jan 18
+Saddiq Bey|SF|Tue, Dec 29|Illness|Game Time Decision
+Miles McBride|SG|Tue, Dec 29|Groin|Expected to be out until at least Jan 6
+Landry Shamet|SF|Tue, Dec 29|Calf|Game Time Decision
+Mohamed Diawara|PF|Tue, Dec 29|Calf|Expected to be out until at least Jan 2
+Tyler Nickel|SF|Mon, Dec 28|Hamstring|Game Time Decision
+Jaylin Williams|PF|Mon, Dec 28|Illness|Expected to be out until at least Jan 6
+Ajay Mitchell|SG|Sat, Dec 19|Knee|Out for the season
+Thomas Sorber|C|Tue, Nov 17|Knee|Expected to be out until at least Jan 31
+Chet Holmgren|PF|Fri, Oct 30|Knee|Expected to be out until at least Jan 2
+Cason Wallace|SG|Mon, Oct 26|Shoulder|Expected to be out until at least Mar 2
+Jalen Williams|SF|Mon, Oct 26|Leg|Expected to be out until at least Mar 2
+Franz Wagner|SF|Tue, Dec 29|Ankle|Game Time Decision
+Noah Penda|SF|Mon, Dec 28|Hamstring|Expected to be out until at least Jan 12
+Paolo Banchero|PF|Mon, Dec 28|Ankle|Expected to be out until at least Jan 5
+Jonathan Isaac|PF|Mon, Dec 28|Knee|Expected to be out until at least Jan 5
+Goga Bitadze|C|Sun, Dec 20|Pectoral|Out for the season
+Izaiyah Nelson|PF|Thu, Dec 10|Ankle|Expected to be out until at least Jan 1
+Jaylen Brown|SF|Wed, Dec 30|Hamstring|Game Time Decision
+Ariel Hukporti|C|Wed, Oct 7|Achilles|Out for the season
+Koa Peat|PF|Tue, Dec 29|Ankle|Expected to be out until at least Jan 2
+Dillon Brooks|SF|Tue, Dec 29|Knee|Expected to be out until at least Jan 2
+Mark Williams|C|Mon, Sep 28|Shoulder|Expected to be out until at least Feb 3
+Vit Krejci|SF|Wed, Nov 11|Ankle|Expected to be out until at least Jan 12
+Shaedon Sharpe|SG|Mon, Sep 28|Knee|Expected to be out until at least Mar 2
+Gabe Vincent|PG|Wed, Dec 30|Knee|Game Time Decision
+Leaky Black|SF|Tue, Dec 29|Foot|Expected to be out until at least Dec 31
+Keegan Murray|PF|Wed, Dec 23|Ankle|Expected to be out until at least Dec 31
+Ben Simmons|SF|Sun, Oct 18|Achilles|Out for the season
+Maliq Brown|PF|Mon, Dec 28|Lower Leg|Game Time Decision
+Jayden Quaintance|PF|Mon, Dec 14|Knee|Expected to be out until at least Jan 1
+De'Aaron Fox|PG|Mon, Dec 14|Hamstring|Expected to be out until at least Jan 6
+Keldon Johnson|SF|Thu, Dec 10|Hamstring|Expected to be out until at least Jan 1
+Immanuel Quickley|PG|Tue, Dec 29|Finger|Game Time Decision
+Nate Bittle|C|Tue, Dec 29|Lower Leg|Game Time Decision
+Trayce Jackson-Davis|C|Tue, Dec 29|Ankle|Expected to be out until at least Jan 5
+Scottie Barnes|PF|Mon, Dec 28|Knee|Expected to be out until at least Jan 5
+Kawhi Leonard|SF|Thu, Dec 17|Knee|Expected to be out until at least Feb 26
+Josh Green|SF|Tue, Dec 29|Ankle|Expected to be out until at least Jan 1
+Jusuf Nurkic|C|Tue, Dec 29|Foot|Expected to be out until at least Jan 1
+Darryn Peterson|SG|Sat, Dec 26|Groin|Expected to be out until at least Jan 4
+Anthony Davis|PF|Tue, Dec 29|Not Injury Related|Expected to be out until at least Jan 2
+Kyshawn George|SG|Mon, Dec 28|Groin|Game Time Decision
+Will Riley|SF|Sun, Dec 27|Head|Game Time Decision
+Tristan Vukcevic|PF|Sun, Dec 27|Hip|Expected to be out until at least Jan 5
+Justin Champagnie|SF|Wed, Oct 28|Foot|Expected to be out until at least Feb 25
+Jamir Watkins|SF|Sat, Oct 17|Knee|Expected to be out until at least Apr 2

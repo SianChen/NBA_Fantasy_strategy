@@ -1,30 +1,10 @@
 [
 {
-"n": "Victor Wembanyama",
-"rk": 1,
-"st": "Q",
-"owner": "TWCA",
-"ret": "12/29",
-"w": 10,
-"slot": "Util",
-"part": "腳踝"
-},
-{
-"n": "Luka Dončić",
-"rk": 3,
-"st": "Q",
-"owner": "啞唬",
-"ret": "12/29",
-"w": 10,
-"slot": "G",
-"part": "股四頭肌"
-},
-{
 "n": "Stephen Curry",
 "rk": 4,
 "st": "O",
 "owner": "啞唬",
-"ret": "12/30",
+"ret": "1/2",
 "w": 10,
 "slot": "IL",
 "part": "膝"
@@ -38,6 +18,16 @@
 "w": 13,
 "slot": "IL",
 "part": "膝"
+},
+{
+"n": "Anthony Davis",
+"rk": 8,
+"st": "O",
+"owner": "波波",
+"ret": "1/2",
+"w": 10,
+"slot": "IL",
+"part": "交易未完成"
 },
 {
 "n": "Kawhi Leonard",
@@ -60,18 +50,8 @@
 "part": "膝"
 },
 {
-"n": "Chet Holmgren",
-"rk": 13,
-"st": "O",
-"owner": "OH",
-"ret": "1/2",
-"w": 10,
-"slot": "IL",
-"part": "膝"
-},
-{
 "n": "Tyrese Haliburton",
-"rk": 14,
+"rk": 15,
 "st": "O",
 "owner": "波波",
 "ret": "1/9",
@@ -80,8 +60,18 @@
 "part": "大腿後側"
 },
 {
-"n": "Cade Cunningham",
+"n": "Chet Holmgren",
 "rk": 16,
+"st": "O",
+"owner": "OH",
+"ret": "1/2",
+"w": 10,
+"slot": "IL",
+"part": "膝"
+},
+{
+"n": "Cade Cunningham",
+"rk": 18,
 "st": "O",
 "owner": "OH",
 "ret": "1/10",
@@ -91,7 +81,7 @@
 },
 {
 "n": "Franz Wagner",
-"rk": 25,
+"rk": 23,
 "st": "O",
 "owner": "啞唬",
 "ret": "12/31",
@@ -100,44 +90,24 @@
 "part": "腳踝"
 },
 {
-"n": "Donovan Clingan",
-"rk": 26,
-"st": "Q",
-"owner": "CBC",
-"ret": "12/29",
-"w": 10,
-"slot": "C",
-"part": "腳踝"
-},
-{
-"n": "LeBron James",
-"rk": 30,
-"st": "Q",
-"owner": "波波",
-"ret": "12/29",
-"w": 10,
-"slot": "F",
-"part": "背"
-},
-{
 "n": "Kyrie Irving",
-"rk": 38,
+"rk": 36,
 "st": "O",
 "owner": "CBC",
 "ret": "1/1",
 "w": 10,
-"slot": "SG",
+"slot": "IL",
 "part": "膝"
 },
 {
-"n": "Kyshawn George",
+"n": "Paolo Banchero",
 "rk": 43,
-"st": "Q",
-"owner": "波波",
-"ret": "12/30",
-"w": 10,
+"st": "O",
+"owner": "金融",
+"ret": "1/5",
+"w": 11,
 "slot": "IL",
-"part": "鼠蹊"
+"part": "腳踝"
 },
 {
 "n": "Ty Jerome",
@@ -150,28 +120,28 @@
 "part": "大腿後側"
 },
 {
-"n": "Paolo Banchero",
-"rk": 47,
-"st": "O",
-"owner": "金融",
-"ret": "1/5",
-"w": 11,
-"slot": "IL",
-"part": "腳踝"
+"n": "Kyshawn George",
+"rk": 48,
+"st": "Q",
+"owner": "波波",
+"ret": "12/30",
+"w": 10,
+"slot": "F",
+"part": "鼠蹊"
 },
 {
-"n": "Joel Embiid",
-"rk": 49,
+"n": "Immanuel Quickley",
+"rk": 53,
 "st": "Q",
-"owner": "叫爸爸",
-"ret": "12/29",
+"owner": "CBC",
+"ret": "12/30",
 "w": 10,
-"slot": "C",
-"part": "腳踝"
+"slot": "PG",
+"part": "手指"
 },
 {
 "n": "Jalen Smith",
-"rk": 58,
+"rk": 56,
 "st": "O",
 "owner": "閃身步",
 "ret": "1/4",
@@ -180,28 +150,8 @@
 "part": "小腿"
 },
 {
-"n": "Moussa Diabaté",
-"rk": 62,
-"st": "O",
-"owner": "TWCA",
-"ret": "12/29",
-"w": 10,
-"slot": "IL",
-"part": "腦震盪"
-},
-{
-"n": "Pascal Siakam",
-"rk": 63,
-"st": "Q",
-"owner": "波波",
-"ret": "12/29",
-"w": 10,
-"slot": "Util",
-"part": "個人因素"
-},
-{
 "n": "Jalen Johnson",
-"rk": 73,
+"rk": 76,
 "st": "O",
 "owner": "CBC",
 "ret": "1/7",
@@ -210,18 +160,18 @@
 "part": "腳踝"
 },
 {
-"n": "Damian Lillard",
-"rk": 76,
-"st": "O",
-"owner": "CBC",
-"ret": "12/29",
+"n": "Tari Eason",
+"rk": 81,
+"st": "Q",
+"owner": "瑰骰",
+"ret": "12/30",
 "w": 10,
-"slot": "IL",
-"part": "小腿"
+"slot": "Util",
+"part": "大腿"
 },
 {
 "n": "Jalen Duren",
-"rk": 85,
+"rk": 83,
 "st": "O",
 "owner": "叫爸爸",
 "ret": "12/30",
@@ -230,8 +180,28 @@
 "part": "大腿後側"
 },
 {
+"n": "Saddiq Bey",
+"rk": 90,
+"st": "Q",
+"owner": "YUMA",
+"ret": "12/30",
+"w": 10,
+"slot": "PF",
+"part": "生病"
+},
+{
+"n": "P.J. Washington",
+"rk": 93,
+"st": "O",
+"owner": "OH",
+"ret": "1/4",
+"w": 11,
+"slot": "BN",
+"part": "手指"
+},
+{
 "n": "Justin Champagnie",
-"rk": 95,
+"rk": 94,
 "st": "O",
 "owner": "自由球員",
 "ret": "2/25",
@@ -240,18 +210,8 @@
 "part": "腳"
 },
 {
-"n": "P.J. Washington",
-"rk": 99,
-"st": "O",
-"owner": "OH",
-"ret": "1/4",
-"w": 11,
-"slot": "C",
-"part": "手指"
-},
-{
 "n": "Myles Turner",
-"rk": 100,
+"rk": 102,
 "st": "O",
 "owner": "波波",
 "ret": "1/12",
@@ -261,7 +221,7 @@
 },
 {
 "n": "Darryn Peterson",
-"rk": 108,
+"rk": 106,
 "st": "O",
 "owner": "OH",
 "ret": "1/4",
@@ -271,7 +231,7 @@
 },
 {
 "n": "Ajay Mitchell",
-"rk": 112,
+"rk": 109,
 "st": "OFS",
 "owner": "自由球員",
 "ret": "10/1",
@@ -280,38 +240,38 @@
 "part": "膝"
 },
 {
-"n": "CJ McCollum",
-"rk": 114,
-"st": "O",
-"owner": "閃身步",
-"ret": "12/29",
+"n": "Jaylen Brown",
+"rk": 119,
+"st": "Q",
+"owner": "YUMA",
+"ret": "12/30",
 "w": 10,
-"slot": "PG",
-"part": "小腿"
+"slot": "IL",
+"part": "大腿後側"
 },
 {
 "n": "De'Anthony Melton",
-"rk": 117,
+"rk": 120,
 "st": "O",
 "owner": "自由球員",
-"ret": "12/30",
+"ret": "1/2",
 "w": 10,
 "slot": null,
 "part": "膝"
 },
 {
 "n": "Coby White",
-"rk": 121,
+"rk": 122,
 "st": "O",
 "owner": "OH",
-"ret": "12/31",
-"w": 10,
-"slot": "PG",
+"ret": "1/7",
+"w": 11,
+"slot": "BN",
 "part": "鼠蹊"
 },
 {
 "n": "Jalen Williams",
-"rk": 124,
+"rk": 125,
 "st": "O",
 "owner": "自由球員",
 "ret": "3/2",
@@ -321,7 +281,7 @@
 },
 {
 "n": "Bones Hyland",
-"rk": 127,
+"rk": 128,
 "st": "O",
 "owner": "叫爸爸",
 "ret": "12/31",
@@ -330,18 +290,8 @@
 "part": "腳踝"
 },
 {
-"n": "Darius Garland",
-"rk": 140,
-"st": "Q",
-"owner": "OH",
-"ret": "12/29",
-"w": 10,
-"slot": "G",
-"part": "腳踝"
-},
-{
 "n": "Rui Hachimura",
-"rk": 143,
+"rk": 141,
 "st": "O",
 "owner": "金融",
 "ret": "12/31",
@@ -350,14 +300,24 @@
 "part": "生病"
 },
 {
-"n": "De'Aaron Fox",
-"rk": 147,
-"st": "O",
+"n": "Ryan Rollins",
+"rk": 142,
+"st": "Q",
 "owner": "功夫",
-"ret": "1/6",
-"w": 11,
+"ret": "12/31",
+"w": 10,
 "slot": "IL",
-"part": "大腿後側"
+"part": "背"
+},
+{
+"n": "Darius Garland",
+"rk": 144,
+"st": "O",
+"owner": "OH",
+"ret": "12/31",
+"w": 10,
+"slot": "G",
+"part": "腳踝"
 },
 {
 "n": "Derrick Jones Jr.",
@@ -366,7 +326,7 @@
 "owner": "CBC",
 "ret": "12/31",
 "w": 10,
-"slot": "BN",
+"slot": "SF",
 "part": "鼠蹊"
 },
 {
@@ -380,23 +340,63 @@
 "part": "腳"
 },
 {
+"n": "De'Aaron Fox",
+"rk": 151,
+"st": "O",
+"owner": "功夫",
+"ret": "1/6",
+"w": 11,
+"slot": "IL",
+"part": "大腿後側"
+},
+{
 "n": "Jusuf Nurkić",
-"rk": 153,
-"st": "Q",
+"rk": 154,
+"st": "O",
 "owner": "waiver",
-"ret": "12/30",
+"ret": "1/1",
 "w": 10,
 "slot": null,
 "part": "腳"
 },
 {
 "n": "Dillon Brooks",
-"rk": 155,
+"rk": 156,
 "st": "O",
 "owner": "閃身步",
-"ret": "12/30",
+"ret": "1/2",
 "w": 10,
 "slot": "IL",
 "part": "膝"
+},
+{
+"n": "Cason Wallace",
+"rk": 157,
+"st": "O",
+"owner": "自由球員",
+"ret": "3/2",
+"w": 19,
+"slot": null,
+"part": "肩"
+},
+{
+"n": "Aaron Wiggins",
+"rk": 158,
+"st": "O",
+"owner": "YUMA",
+"ret": "1/7",
+"w": 11,
+"slot": "IL",
+"part": "阿基里斯腱"
+},
+{
+"n": "Nolan Traore",
+"rk": 161,
+"st": "O",
+"owner": "自由球員",
+"ret": "1/27",
+"w": 14,
+"slot": null,
+"part": "大腿後側"
 }
 ]

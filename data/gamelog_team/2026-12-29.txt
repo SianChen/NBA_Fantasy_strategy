@@ -1,0 +1,201 @@
+LeBron James|PHI
+Jaylen Wells|MEM
+Adem Bona|PHI
+Bronny James|LAL
+Nikola Topić|OKC
+Johnny Furphy|IND
+Justin Edwards|PHI
+Pelle Larsson|MIA
+Cam Spencer|MEM
+Isaiah Crawford|HOU
+Walter Clayton Jr.|DAL
+Jase Richardson|ORL
+VJ Edgecombe|PHI
+Danny Wolf|BKN
+Cedric Coward|MEM
+Carter Bryant|SAS
+Dylan Harper|SAS
+Cooper Flagg|DAL
+Nique Clifford|OKC
+Kobe Sanders|LAC
+Kasparas Jakučionis|MIL
+Cormac Ryan|MIL
+Y. Konan Niederhäuser|LAC
+Noa Essengue|CHI
+Egor Dëmin|BKN
+Liam McNeeley|CHA
+Zaccharie Risacher|DAL
+Amen Thompson|HOU
+Taylor Hendricks|MEM
+Olivier-Maxence Prosper|MEM
+Noah Clowney|BKN
+Brandon Miller|CHA
+Gradey Dick|LAC
+Jalen Slawson|IND
+Victor Wembanyama|SAS
+Anthony Black|ORL
+Tidjane Salaün|CHA
+Jared McCain|OKC
+Donovan Clingan|POR
+Kel'el Ware|MIL
+Zach Edey|MEM
+Reed Sheppard|HOU
+Stephon Castle|SAS
+Tristan da Silva|ORL
+Colin Castleton|ORL
+Pete Nance|MIL
+Alex Morales|ORL
+Matas Buzelis|CHI
+Ryan Conwell|MIA
+Baba Miller|LAC
+Josh Dix|OKC
+Emanuel Sharp|SAC
+Ja'Kobi Gillespie|SAS
+Caleb Wilson|CHI
+Zuby Ejiofor|ATL
+Labaron Philon Jr.|PHI
+Tyler Bilodeau|BKN
+Carson Cooper|LAL
+Cameron Boozer|MEM
+Dylan Cardwell|SAC
+Sion James|CHA
+Myron Gardner|MIA
+Ryan Kalkbrenner|CHA
+Brooks Barnhizer|OKC
+Maxime Raynaud|SAC
+Adou Thiero|LAL
+Javon Small|MEM
+Morez Johnson Jr.|DAL
+Bennett Stirtz|OKC
+Kingston Flemings|ATL
+Christian Anderson Jr.|CHA
+Brayden Burries|MIL
+Hannes Steinbach|CHA
+Aday Mara|OKC
+Nate Ament|MIL
+Darius Acuff Jr.|SAC
+Alex Karaban|SAC
+Keaton Wagler|LAC
+Sergio De Larrea|DAL
+Joshua Jefferson|BKN
+Mikel Brown Jr.|BKN
+Grant Nelson|BKN
+Jalen Pickett|LAC
+Kevin Durant|HOU
+Isaiah Hartenstein|OKC
+Luke Kornet|SAS
+Luka Dončić|LAL
+Wendell Carter Jr.|ORL
+Collin Sexton|LAL
+Shai Gilgeous-Alexander|OKC
+Fred VanVleet|HOU
+Alex Caruso|OKC
+Zach Collins|CHI
+Malik Monk|SAC
+Bam Adebayo|MIA
+Ja Morant|POR
+De'Andre Hunter|SAC
+Jordan McLaughlin|SAS
+Tyler Herro|MIL
+N. Alexander-Walker|ATL
+Matisse Thybulle|LAL
+Grant Williams|CHA
+Jordan Poole|BKN
+Kevin Porter Jr.|ORL
+Grayson Allen|CHA
+Anfernee Simons|PHI
+Moritz Wagner|BKN
+Robert Williams III|POR
+Kenrich Williams|OKC
+Jevon Carter|ORL
+Gary Trent Jr.|POR
+Ivica Zubac|IND
+Tobias Harris|SAS
+Damian Lillard|POR
+K. Caldwell-Pope|PHI
+CJ McCollum|ATL
+Steven Adams|HOU
+Giannis Antetokounmpo|MIA
+Dennis Schröder|CHA
+Tim Hardaway Jr.|MIA
+Nikola Vučević|ORL
+Klay Thompson|MIA
+Joel Embiid|PHI
+Brook Lopez|LAC
+Jrue Holiday|POR
+Andrew Wiggins|MIA
+Aaron Gordon|LAC
+Pascal Siakam|IND
+Kelly Oubre Jr.|IND
+Bobby Portis|MIA
+Larry Nance Jr.|IND
+Norman Powell|CHI
+T.J. McConnell|IND
+Brandon Ingram|LAC
+Buddy Hield|CHI
+Domantas Sabonis|SAC
+Marcus Smart|HOU
+Julius Randle|BKN
+Zach LaVine|SAC
+Clint Capela|HOU
+Jerami Grant|MEM
+Nic Claxton|CHI
+Daniel Gafford|DAL
+Nikola Jović|MIA
+Jake LaRavia|LAL
+Walker Kessler|LAL
+Blake Wesley|IND
+Andrew Nembhard|IND
+Max Christie|DAL
+Jaden Hardy|LAL
+Dru Smith|MIA
+Jabari Smith Jr.|HOU
+Dyson Daniels|ATL
+Ousmane Dieng|MIL
+Jamal Cain|ORL
+Daeqwon Plowden|SAC
+Dominick Barlow|PHI
+Scoot Henderson|POR
+Sidy Cissoko|POR
+Toumani Camara|POR
+Jabari Walker|PHI
+Moussa Diabaté|CHA
+Keon Ellis|BKN
+Julian Champagnie|SAS
+AJ Green|MIL
+Scotty Pippen Jr.|MEM
+Aaron Nesmith|IND
+Isaiah Stewart|MEM
+Precious Achiuwa|SAC
+Tyrese Maxey|PHI
+Devin Vassell|SAS
+Desmond Bane|ORL
+Tre Jones|CHI
+Jae'Sean Tate|HOU
+Naz Reid|CHA
+Luguentz Dort|ATL
+Dean Wade|PHI
+Max Strus|LAC
+Caleb Martin|DAL
+Deni Avdija|POR
+Gabe Vincent|SAC
+Patrick Williams|CHI
+Isaac Okoro|CHI
+Onyeka Okongwu|ATL
+Obi Toppin|IND
+Jay Huff|IND
+Santi Aldama|DAL
+Sandro Mamukelashvili|LAL
+Jericho Sims|MIL
+Austin Reaves|LAL
+Jock Landale|ATL
+Day'Ron Sharpe|BKN
+Naji Marshall|DAL
+Davion Mitchell|MIA
+Jalen Suggs|ORL
+Josh Giddey|CHI
+Ziaire Williams|LAL
+Corey Kispert|ATL
+Alperen Şengün|HOU
+Trey Murphy III|BKN
+Quentin Grimes|LAL

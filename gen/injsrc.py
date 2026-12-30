@@ -39,6 +39,7 @@ for _,n in rows:
     if part=='-':
         m=re.search(r'\((\w+)',e[3]); part=m.group(1).lower() if m else '-'
     if part=='not injury related': part='-'
+    if part=='-' and 'trade pending' in e[3]: part='trade'   # 12/30 Anthony Davis
     off=OFF.get(n)
     if not off:
         off='-'
