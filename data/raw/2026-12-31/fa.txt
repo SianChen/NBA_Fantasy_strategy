@@ -1,0 +1,75 @@
+S|Matisse Thybulle|LAL SG,SF||FA|32|77|25%|2.3 5.2 0.5 0.5 1.3 6.3 2.4 1.1 2.3 0.8 1
+S|Justin Champagnie|WAS SF,PF|O|FA|4|93|1%|3 5 0.8 0.8 0.5 7.3 7.5 1.3 0.5 0.5 0
+S|Ajay Mitchell|OKC PG,SG,SF|OFS|FA|25|110|20%|6.8 13.8 2.6 3.2 1 17.2 3.5 4 1 0.3 1.7
+S|De'Anthony Melton|GSW PG,SG|O|FA|24|119|12%|3.2 8.3 1.3 1.6 2.3 10 3.8 3.2 1.5 0.6 1.9
+S|Kris Dunn|DEN PG,SG||W (Jan 2)|31|124|27%|2.3 5.3 0.7 0.9 0.6 5.9 3.7 3.7 2 0.4 1.4
+S|Jalen Williams|OKC SF,PF|O|FA|3|127|38%|5 13 2.7 3.3 1 13.7 4.7 3.3 1.3 0.7 1.3
+S|Sam Merrill|CLE SG,SF||W (Jan 3)|27|131|18%|3.1 6.9 0.8 1 2.2 9.1 3 2.3 1 0.3 0.6
+S|Caleb Martin|DAL SF,PF||FA|24|132|11%|2.9 6.2 0.6 0.6 1.5 7.8 3.5 2.8 1.1 0.3 0.9
+S|Reed Sheppard|HOU PG,SG||FA|30|137|24%|3.3 8 0.7 0.8 2.1 9.4 1.7 2.4 1.4 0.3 0.9
+S|Cameron Johnson|DEN SF,PF||W (Jan 2)|28|139|30%|4.1 9.5 1.4 1.7 1.8 11.5 3.4 2.3 1.3 0.2 1.2
+S|Derrick Jones Jr.|DEN SF,PF|O|W (Jan 2)|30|145|16%|3.8 7.2 1.4 2.3 1.4 10.4 4.6 1 1.1 0.8 1
+S|Jordan Goodwin|PHX PG,SG||W (Jan 1)|29|150|10%|2.7 6.9 0.5 0.7 1.7 7.6 4.5 2.6 1.2 0.2 0.6
+S|Buddy Hield|CHI SG,SF||FA|31|152|12%|3.7 7.8 0.5 0.6 2.5 10.6 3.2 2 0.8 0.2 1.1
+S|Zach Edey|MEM C||FA|29|155|76%|3.5 6 1.9 2.3 0.1 9 7 0.9 0.3 1.2 1.2
+S|Cason Wallace|OKC PG,SG,SF|O|FA|3|156|16%|2.7 6.7 0 0 1 6.3 2.7 1.3 2.3 0 1
+S|Nolan Traore|BKN PG|O|FA|14|160|4%|4.9 9.6 1.5 2.1 1.5 12.9 1.6 2.7 1.1 0.4 1.4
+S|Robert Williams III|POR C||FA|26|167|7%|2.6 3.9 0.7 1 0 5.8 6.5 0.9 0.5 1.1 0.8
+S|Jake LaRavia|LAL SF,PF||FA|32|168|8%|2.7 5.7 0.8 1.3 1.1 7.2 4.3 1.9 1.3 0.5 1
+S|Dean Wade|PHI SF,PF||FA|22|170|1%|1.6 3.6 0.5 0.7 1.1 4.7 4.2 1.7 1 0.5 0.3
+S|Ziaire Williams|LAL SG,SF||FA|30|175|4%|3 5.9 0.9 1.1 1.6 8.4 2.6 1.3 0.9 0.2 0.6
+S|Isaiah Jackson|LAC C||FA|26|176|5%|3.1 5.1 0.8 1.4 0.1 7.1 4.5 1.5 1.1 0.8 1
+S|Meleek Thomas|CLE SG||FA|28|177|4%|4.2 9.3 0.4 0.5 2 10.8 2.5 1.7 1 0.2 1.1
+S|Naji Marshall|DAL SG,SF,PF||FA|27|178|10%|3.8 8.2 1.8 2.4 1 10.3 2.4 2.8 1.6 0.1 1.5
+S|Ryan Kalkbrenner|CHA C||FA|31|179|8%|2 3 0.9 1.1 0 5 5.3 1.6 0.4 1.2 0.9
+S|Isaiah Stewart|MEM PF,C||FA|29|180|10%|4 7.7 1.6 1.9 0.9 10.5 4.4 0.6 0.2 1.1 1
+S|Luguentz Dort|ATL SG,SF||FA|30|181|12%|3.3 8.6 2 2.4 1.7 10.3 3.4 1.4 1.2 0.2 0.9
+S|Ja'Kobe Walter|TOR PG,SG||W (Jan 1)|33|189|21%|3.4 9.2 1.9 2.5 2.1 10.8 3.6 2 1.1 0.2 0.9
+S|Mo Bamba|UTA C||FA|21|191|3%|2.8 4.1 0.6 1.1 0.3 6.6 5.6 0.9 0.2 1.3 0.7
+S|Joan Beringer|MIN PF,C|O|FA|25|195|8%|1.9 3 1.4 2.2 0 5.3 6.2 0.6 0.6 1.4 0.7
+S|Sam Hauser|BOS SF,PF||FA|33|196|5%|2.7 6.2 0.2 0.2 2.2 7.8 2.7 1.3 0.6 0.2 0.3
+S|Khaman Maluach|PHX C||FA|33|197|39%|2.9 4.8 1.5 2 0.1 7.4 6.6 0.8 0.4 1 1.2
+S|Jaylen Wells|MEM SG,SF||FA|35|198|13%|3.5 7.5 1.2 1.6 1.8 10 3.5 1.3 0.7 0.1 0.6
+S|De'Andre Hunter|SAC SF,PF|Q|W (Jan 2)|29|201|40%|4.8 10.8 2.6 3.4 2 14.1 4.6 2 0.6 0.2 1.6
+S|Leaky Black|SAC SF,PF|O|FA|24|202|1%|1.3 3.5 0.2 0.3 0.8 3.6 2.8 1.3 1.3 0.5 0.2
+S|Danny Wolf|BKN PF,C||FA|28|203|13%|3 7 0.9 1.3 2 8.9 5.5 2.2 0.5 0.4 1.4
+S|Kenrich Williams|OKC PF,C||W (Jan 2)|33|204|10%|3.2 7.1 0.6 1 1.5 8.6 4 1.6 0.7 0.3 0.5
+S|Keegan Murray|SAC SF,PF|O|FA|17|205|48%|4.3 10.5 1 1.4 1.2 10.8 4.6 1.5 0.9 0.6 1.2
+S|Jerami Grant|MEM SF,PF||FA|25|207|7%|3.3 7.4 1.9 2.4 1.7 10.2 2 1.6 0.5 0.8 1
+S|Julian Strawther|DEN SG,SF||W (Jan 2)|15|208|11%|4.1 8.7 1.7 2.1 1.6 11.5 3 2.1 0.7 0.1 1.3
+S|Mike Conley|BOS PG||FA|13|209|0%|1.7 3.1 0.7 0.7 1.2 5.3 1.4 2.6 0.8 0.1 0.6
+S|T.J. McConnell|IND PG||FA|19|210|5%|3.3 7.1 0.4 0.5 0.1 7 2.3 4.6 1.1 0.3 1.3
+S|Patrick Williams|CHI SF,PF||FA|24|212|1%|2.4 5.3 0.5 0.5 1.3 6.5 2.8 1.5 0.8 0.5 1
+S|Max Strus|LAC SF,PF||FA|26|213|20%|2.9 7.8 0.7 0.9 2 8.6 4.6 2.8 0.8 0 1.2
+S|Goga Bitadze|ORL C|OFS|FA|25|214|1%|2.4 3.8 1 1.5 0 5.7 6.1 0.9 0.3 1.1 0.8
+S|Jordan Poole|BKN PG,SG||FA|29|216|9%|2.9 7.2 3.3 3.6 1.7 10.8 1.6 2.3 0.6 0.2 1.3
+S|K. Caldwell-Pope|PHI SG,SF||FA|34|217|2%|2.1 4.8 0.4 0.5 1.4 5.9 2.4 1.4 0.9 0.3 0.5
+S|Jamison Battle|TOR SF,PF||FA|29|218|2%|3.4 7.1 0.7 0.9 2.1 9.6 3.2 0.5 0.5 0 0.5
+S|Sandro Mamukelashvili|LAL PF,C||FA|33|219|19%|2.9 6.7 1 1.2 1.1 7.9 3.9 1.4 0.6 0.5 0.8
+S|Bilal Coulibaly|WAS SG,SF||FA|33|220|6%|2.4 5.3 0.8 1.2 0.7 6.4 3.4 0.9 0.9 0.8 0.7
+S|Jaylin Sellers|CHI SG||FA|9|221|0%|2.2 5.2 0.7 0.9 1.4 6.6 0.9 2 1.2 0.1 0.6
+L|Kasparas Jakučionis|MIL PG,SG||FA|2|25|4%|5 9 3 3 1.5 14.5 3.5 4 2.5 0 1
+L|Svi Mykhailiuk|UTA SG,SF||FA|3|51|1%|4.3 7 0.7 0.7 3.7 13 3 1.3 0.3 0.7 0.7
+L|Reed Sheppard|HOU PG,SG||FA|3|53|24%|4.7 10 1.3 2 3.3 14 1.3 2 2.7 0.7 1.3
+L|Santi Aldama|DAL PF||FA|2|55|7%|7.5 12 2.5 3 3.5 21 4 2 0.5 0 2.5
+L|Robert Williams III|POR C||FA|2|62|7%|4.5 5 0 0 0 9 7 1.5 0 1 0.5
+L|Sam Merrill|CLE SG,SF||W (Jan 3)|2|66|18%|4.5 9.5 0 0 3.5 12.5 7 2.5 0.5 0 1.5
+L|Tarris Reed Jr.|SAS C||FA|1|67|0%|3 5 1 1 0 7 9 2 0 1 0
+L|Myron Gardner|MIA SG,SF||FA|2|69|0%|3.5 6 1 1 3.5 11.5 4 0.5 1.5 0 2
+L|Isaiah Stewart|MEM PF,C||FA|3|81|10%|3.7 8 2 2.3 1.3 10.7 5 0.3 1 1 0.3
+L|Jock Landale|ATL C||FA|3|88|1%|3 5 0.3 0.3 0.7 7 4 2.7 1 0.3 0
+L|Matisse Thybulle|LAL SG,SF||FA|3|89|25%|2 5.3 0.3 0.3 1.3 5.7 1.7 1.3 3.3 0.3 0.7
+L|Carter Bryant|SAS SF,PF||FA|3|96|6%|5.3 9.7 1.3 1.7 2.7 14.7 3 1 0.7 0 0.7
+L|Daeqwon Plowden|SAC SG,SF||FA|2|102|0%|2 4.5 0.5 0.5 1 5.5 4.5 1 1 1 0
+L|Jay Huff|IND C||FA|2|103|2%|4.5 6.5 0 0 1.5 10.5 2 1 0.5 0.5 0.5
+L|John Ukomadu|WAS SF||FA|3|105|1%|2.3 5.7 1.3 2 1 7 5.7 1.3 2 1 1
+L|Anfernee Simons|PHI PG,SG||FA|4|107|8%|4 9.3 0.5 0.5 3 11.5 2.5 2 0.5 0.3 0.5
+L|Alex Karaban|SAC SF||FA|1|108|0%|3 6 0 0 2 8 4 1 0 1 0
+L|Jalen Wilson|ATL SF,PF||FA|1|110|0%|2 7 10 10 2 16 6 1 0 0 2
+L|Bub Carrington|WAS PG,SG||FA|3|111|2%|2.7 5 1.3 1.7 2.3 9 2.3 3.3 1.3 0.3 1.7
+L|Jarace Walker|IND SF,PF||FA|1|112|1%|5 7 1 1 2 13 4 4 0 0 3
+L|Jordan Goodwin|PHX PG,SG||W (Jan 1)|3|114|10%|2.3 7 0.7 1.3 1.3 6.7 5 2 2 0.7 0.3
+L|Luke Kornet|SAS C||FA|3|116|1%|1.7 2 1.3 1.3 0 4.7 5 0.3 0.7 1 0.3
+L|Baba Miller|LAC PF|Q|FA|2|120|11%|5.5 8.5 2.5 4 1 14.5 7.5 1 0.5 1 2
+L|Gui Santos|GSW SF,PF||W (Jan 1)|4|125|19%|4.8 10 1.8 2.8 1.8 13 6 4 0 0.8 1.3
+L|Sion James|CHA SG,SF||FA|3|126|1%|3.7 5.7 0.7 1 1.7 9.7 3.7 0.7 1 0 0.7
