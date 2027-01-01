@@ -16,6 +16,9 @@ setTimeout(async () => {
   const PID = {};
   const pid = a => { const m = (a && a.getAttribute('href') || '').match(/players\/(\d+)/); if (m) PID[tx(a)] = m[1]; };
   try {
+    // 1/1：Yahoo 太平洋時間午夜（台灣 16:00）才換日；換日前近 7／14 天平均少昨天的比賽、單日名單是空的 → 停下來等
+    const ek = ((await get(`${base}/6`)).documentElement.innerHTML.replace(/\\/g, '').match(/"editKey":"(\d{4}-\d\d-\d\d)"/) || [])[1];
+    log('yahoo day ' + ek); if (!ek || ek <= DAYQ) throw new Error('Yahoo 還沒換日（' + ek + '），先不要抓');
     let T = '', Ls = '';
     for (let t = 1; t <= 12; t++) {
       const rows = [], l7 = [];

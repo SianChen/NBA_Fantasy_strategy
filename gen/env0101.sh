@@ -1,0 +1,4 @@
+export RAW=2027-01-01 MV_TODAY=2027-01-01 MV_GEND=2026-12-31 INJ_TODAY=2027-01-01 GM_PREV=304280c WEEK=10
+export MV_TEXT=text_mv0101.json ADV_TEXT=text_adv0101.json GM_TEXT=text_gm0101.json INJ_TEXT=text_inj0101.json WK_TEXT=text_wk0101.json
+export READ_AT='2027/01/01 16:22' LIVE_TEXT=gen/text0101.json
+export VERIFY_PREV=304280c   # 上一個發布版

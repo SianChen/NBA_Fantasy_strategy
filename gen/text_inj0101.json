@@ -1,0 +1,9 @@
+{
+ "intro": "從 Yahoo 本季排名裡挑出有傷病標記（O、Q、D、P、OFS）的 NBA 球員，不論有沒有人持有，取排名前 40。歸隊時間對照三個來源：CBS Sports 和 ESPN（Rotowire），兩個都是 1/1 下午直接讀網站當下的頁面；再加上 1/1 比賽的 NBA 官方傷病報告（美東凌晨 3:00 那份，今天 6 場，公鹿還沒繳）。CBS、ESPN 取較晚的日期，只寫 game-time decision 的看 ESPN 寫的下一個比賽日；官方報告列 1/1 缺陣的，最快算到 1/2；寫到下個賽季的標成本季報銷。長條從 1/1 畫到 1/30，顏色分第 10 週（12/28–1/3）、第 11 週（1/4–1/10）和更晚。",
+ "hl": [
+  "<b>Cooper Flagg 降級成 D</b>（瑰骰）：手臂挫傷，官方今晚列 doubtful，人還站在先發 G。這一組前一版五五波，現在瑰骰領先，他休息一晚也還撐得住。",
+  "<b>Podziemski 至少缺兩週</b>（閃身步）：腹斜肌拉傷，歸隊看到 1/15，已經送進 IL。昨天一起倒的還有 Zion 背（金融）、Anunoby 腳趾（叫爸爸）、Kessler 生病（功夫），都看 1/2。",
+  "<b>今晚先發要盯的</b>：Tatum 和 Robinson 都是輪休標 Q（功夫、叫爸爸），Sarr 拇指（OH）、Poeltl 肋骨（閃身步）、Quickley 手指（CBC）、Edgecombe 背（唐粉）、Eason 大腿（瑰骰）也是 Q，Gafford 膝蓋是 D（啞唬）。",
+  "<b>OH 先發站著三個 O</b>：Peterson 1/4、Washington 1/4、White 1/7，今晚官方把前兩位列 Out。Curry 膝蓋最快 1/2（啞唬），Davis 官方寫的是不在隊上，交易走完最快 1/2（波波）。"
+ ]
+}

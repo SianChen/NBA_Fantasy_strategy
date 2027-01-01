@@ -324,3 +324,11 @@
 - 12/30：GoatCounter 的系統／瀏覽器小工具沒載完就讀會存到「Loading…」，gc_export.js 先等載完。交易未完成（trade pending）的球員，傷兵表寫「交易未完成」，不寫「未說明」。
 - 12/30：Quickley 的 Yahoo 期間平均仍差 1 次出手，重新核對本週總數後續登 l14_lag.txt 一天。
 - 12/30 使用者指定：異動評等加 Z：淨效益 −3 或更差＝Z、黑底白字；−1.5 到 −3 之間仍是 F。S≥+3、A≥+1.5、B≥+0.5、C≥−0.5、D≥−1.5 不變。verify 42＋selftest grade_z。
+
+## 2027/1/1 事故 33（都在上線前抓到）
+- Yahoo 太平洋時間午夜（台灣 16:00）才換日，換日後大約 15 分鐘內近 7／14 天平均還在補。collect_full.js 開頭檢查 editKey，還沒換日就停；抓完看 per／pown／rkraw「場數 >0 但沒數據」要是 0。
+- 剛換日時部分球隊頁的近 7 天整隊是空的（啞唬、波波、瑰骰寫 0 場），verify 第 15 項擋下。用 tools/fill_l7.py 拿 pown.txt 的 S_AL7 補，兩邊都有數字時場數要一致。
+- 單日名單分鐘可能是 mm:ss，daycheck 要連秒數一起加（每隊剛好 240）。
+- Yahoo 換球員名字寫法（Bobby Portis Jr.、Christian Anderson）：tools/normname.py ALIAS 統一。
+- 分析頁 build_data.py 的 last 參數改成 ISO 日期，可跨年。
+- 三分只有命中數（3PTM），沒有出手數，不准寫「三分 N 投全中」。

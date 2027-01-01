@@ -9,7 +9,9 @@ def canon():
         if ' ' in n: k[(n[0],n.split(' ',1)[1])][n]+=v
     return c,k
 C,K=canon()
+ALIAS={'Bobby Portis Jr.':'Bobby Portis','Christian Anderson':'Christian Anderson Jr.'}   # 1/1：同 gen/mvlog.py NAMEFIX，Yahoo 兩種寫法換來換去，球員卡會對不到本季數據
 def fix(n):
+    if n in ALIAS: return ALIAS[n]
     if ' ' not in n or n in C and not re.match(r'[A-Z]\. ',n): 
         # 全名：只有在紀錄裡只出現縮寫時才換成縮寫
         return n

@@ -9,8 +9,13 @@ def envparse(s):
 REFN = {'sianchen.github.io/NBA_Fantasy_strategy': '戰報首頁', 'sianchen.github.io/NBA_Fantasy_strategy/fatool.html': '撿人模擬頁', 'sianchen.github.io/NBA_Fantasy_strategy/en/index.html': '英文戰報',
         'sianchen.github.io/NBA_Fantasy_strategy/en/fatool.html': '英文撿人模擬', 'sianchen.github.io/NBA_Fantasy_strategy/index.html': '戰報首頁', '(unknown)': '(未知，多為直接開啟)'}
 SN = {1: '叫爸爸', 2: '功夫', 3: 'YUMA', 4: 'OH', 5: 'CBC', 6: '啞唬', 7: '唐粉', 8: 'TWCA', 9: '金融', 10: '閃身步', 11: '波波', 12: '瑰骰'}
+import datetime as _dt
+def days_to(last):   # 2027/1/1：last 改成 ISO 日期，可跨年
+    a = _dt.date(2026, 12, 2); z = _dt.date.fromisoformat(last)
+    return [(a + _dt.timedelta(days=i)).isoformat() for i in range((z - a).days + 1)]
+def lab_(d): return f'{int(d[5:7])}/{int(d[8:])}'
 def build(PAY, last):
-    F = PAY['gc']; DAYS = [f'2026-12-{d:02d}' for d in range(2, last + 1)]
+    F = PAY['gc']; DAYS = days_to(last)
     ENV = {e.split(' ')[0].lower(): e for e in PAY['env']}
     W = {}
     for g, key, ren in [('systems', 'systems', None), ('browsers', 'browsers', None), ('languages', 'languages', None), ('referrers', 'top', REFN)]:
@@ -59,8 +64,8 @@ def build(PAY, last):
     add('kpi', 'h2h', '對戰矩陣點格子次數', sump('report/matrix/'), R)
     add('kpi', 'playersim', '球員卡→撿人模擬', sump('report/player-sim/'), R)
     add('kpi', 'playernosim', '球員卡上「不在可撿名單」', sump('report/player-nosim/'), R)
-    for d in range(2, last + 1):
-        D = F.get(f'gc_2026-12-{d:02d}.txt', {}); lab = f'12/{d}'
+    for d in DAYS:
+        D = F.get(f'gc_{d}.txt', {}); lab = lab_(d)
         add('simday', lab, lab, sum(v for k, v in D.items() if re.search(r'report/select/fm-[ab]/', k)), R)
         add('h2hday', lab, lab, sum(v for k, v in D.items() if re.search(r'report/matrix/', k)), R)
     mr = collections.Counter()
@@ -83,22 +88,22 @@ def build(PAY, last):
             r['pct'] = None
     return rows, M, DAYS
 if __name__ == '__main__':
-    pay, ppay, out, last, readl, prevl = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5], sys.argv[6]
+    pay, ppay, out, last, readl, prevl = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6]
     PAY = json.load(open(pay)); PP = json.load(open(ppay))
     rows, M, DAYS = build(PAY, last)
-    prow, OM, _ = build(PP, last)  # 上一版：同一套算法套在上一版的 GoatCounter 匯出
+    prow, OM, _ = build(PP, PP['tot'][-1][0])  # 上一版：同一套算法套在上一版的 GoatCounter 匯出
     OLD = {(r['group'], r['key']): r for r in prow}
     PFX = {'player': 'report/player/', 'injf': 'report/injury-filter/', 'pick': 'fatool/pick/', 'range': 'report/range/'}
     for r in rows:
         o = OLD.get((r['group'], r['key']))
         r['prev_n'] = o['n'] if o else 0; r['prev_pct'] = o['pct'] if o else None
         if r['group'] in PFX and not o: r['prev_n'] = OM.get(PFX[r['group']] + r['key'], 0)
-        if r['group'] == 'kpi' and r['key'] == 'perday': r['prev_n'] = round(OM['report'] / (int(PP['tot'][-1][0][-2:]) - 1), 1)
+        if r['group'] == 'kpi' and r['key'] == 'perday': r['prev_n'] = round(OM['report'] / len(days_to(PP['tot'][-1][0])), 1)
         r['dn'] = round(r['n'] - r['prev_n'], 1)
     os.makedirs(out, exist_ok=True)
     code = open(__file__).read()
     json.dump({'rows': rows, 'meta': [{'label': 'build_data.py', 'value': code, 'type': 'code', 'lang': 'python'},
-               {'label': 'Input', 'value': f'GoatCounter fantasy-shit 儀表板：各路徑每日造訪（12/2–12/{last}，{readl} 讀取，中英文合併）；系統、瀏覽器、語言、來源為同期間全站事件數。上一版（prev_n、prev_pct）是 {prevl}。'}]},
+               {'label': 'Input', 'value': f'GoatCounter fantasy-shit 儀表板：各路徑每日造訪（12/2–{lab_(last)}，{readl} 讀取，中英文合併）；系統、瀏覽器、語言、來源為同期間全站事件數。上一版（prev_n、prev_pct）是 {prevl}。'}]},
               open(f'{out}/metrics.json', 'w'), ensure_ascii=False)
     F = PAY['gc']; TOT = {d: (n, h) for d, n, h in PAY['tot']}
     def g(d, p): return F.get(f'gc_{d}.txt', {}).get(p, 0)
