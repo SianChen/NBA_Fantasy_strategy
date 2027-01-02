@@ -332,3 +332,8 @@
 - Yahoo 換球員名字寫法（Bobby Portis Jr.、Christian Anderson）：tools/normname.py ALIAS 統一。
 - 分析頁 build_data.py 的 last 參數改成 ISO 日期，可跨年。
 - 三分只有命中數（3PTM），沒有出手數，不准寫「三分 N 投全中」。
+
+## 2027/1/2 事故 34（上線前抓到）
+- 各隊點評卡片的長字串在 375px 手機把頁面撐寬 8px，球員卡因此超出畫面。卡片加 minmax(0,1fr)＋overflow-wrap:anywhere；verify 第 12 項改用 375px 檢查。
+- ESPN 有球員沒寫說明（Ernest Udeh Jr.），gen/injsrc.py md() 找不到日期時回「-」。
+- 可撿推薦的球員隔天可能被禁賽或標 O（Kris Dunn）：下一版要在傷兵重點說清楚。

@@ -4,7 +4,8 @@ import os,re,datetime as dt
 ROOT=os.path.join(os.path.dirname(__file__),'..'); R=ROOT+'/data/raw/'+os.environ['RAW']+'/'
 TODAY=dt.date.fromisoformat(os.environ['INJ_TODAY']); WD=TODAY.strftime('%A'); MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 AL={'PJ Washington':'P.J. Washington','Jabari Smith':'Jabari Smith Jr.','Jimmy Butler':'Jimmy Butler III','Nicolas Claxton':'Nic Claxton','Gregory Jackson':'GG Jackson','Dom Barlow':'Dominick Barlow'}
-def md(s): m=re.search(r'([A-Z][a-z]{2}) (\d+)',s); return f'{MON.index(m.group(1))+1}/{m.group(2)}'
+def md(s):
+    m=re.search(r'([A-Z][a-z]{2}) (\d+)',s); return f'{MON.index(m.group(1))+1}/{m.group(2)}' if m else '-'   # 1/2：ESPN 有人沒寫說明
 def rd(fn):
     L=open(R+fn).read().splitlines(); return L[0],[x.split('|') for x in L[1:] if x.count('|')>=4]
 ch,C=rd('cbs_inj.txt'); eh,E=rd('espn_inj.txt')

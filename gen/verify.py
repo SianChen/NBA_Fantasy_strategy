@@ -133,18 +133,18 @@ if P.endswith('/index.html') and os.path.exists(ROOT+'/en/index.html'):
 for f in os.listdir(ROOT+'/gen'):
     if f.endswith('.py') and re.search(r"os\.environ\.get\('(RAW|MV_TODAY|MV_GEND|INJ_TODAY|GM_PREV|MV_TEXT|ADV_TEXT|GM_TEXT|INJ_TEXT)',\s*'",open(ROOT+'/gen/'+f).read()): bad(11,f'gen/{f} 還有環境變數預設值')
 
-# 12. 手機寬度（400px）把每個摺疊區塊展開後，頁面不能左右溢出（12/20 事故：九類熱度表撐到 879px）
+# 12. 手機寬度（375px，1/2 事故 34：400px 沒事、375px 球隊卡撐出 8px，球員卡全部出界）把每個摺疊區塊展開後，頁面不能左右溢出（12/20 事故：九類熱度表撐到 879px）
 try:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw_:
-        br=pw_.chromium.launch(); pg=br.new_page(viewport={'width':400,'height':900}); jserr=[]
+        br=pw_.chromium.launch(); pg=br.new_page(viewport={'width':375,'height':900}); jserr=[]
         pg.on('pageerror',lambda e:jserr.append(str(e)))
         for PP in [P]+([ROOT+'/en/index.html'] if P.endswith('/index.html') else []):
           pg.goto('file://'+os.path.abspath(PP)); pg.wait_for_timeout(500)
-          if pg.evaluate('document.documentElement.scrollWidth')>402: bad(12,f'{PP[-14:]} 400px 寬頁面就溢出')
+          if pg.evaluate('document.documentElement.scrollWidth')>376: bad(12,f'{PP[-14:]} 375px 寬頁面就溢出')
           for i in range(pg.evaluate("document.querySelectorAll('details').length")):
             w=pg.evaluate(f"(()=>{{document.querySelectorAll('details').forEach(d=>d.open=false);const d=document.querySelectorAll('details')[{i}];d.open=true;return [document.documentElement.scrollWidth,(d.closest('section')||{{}}).id]}})()")
-            if w[0]>402: bad(12,f'{PP[-14:]} 400px 寬展開 #{w[1]} 的摺疊區塊後頁面寬 {w[0]}px')
+            if w[0]>376: bad(12,f'{PP[-14:]} 375px 寬展開 #{w[1]} 的摺疊區塊後頁面寬 {w[0]}px')
         if jserr: bad(12,f'JS 錯誤：{jserr[:2]}')
         br.close()
 except ImportError: bad(12,'沒有 playwright，無法檢查版面')

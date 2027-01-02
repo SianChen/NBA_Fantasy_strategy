@@ -1,1 +1,1 @@
-{"description": "GoatCounter 每日戰報、撿人模擬造訪與全站事件數（12/2–1/1，中英文合併；1/1 只到 14:56）。", "source": {"format": "csv", "kind": "file", "name": "daily.csv", "url": "/_blob/43d007c3688184e6e76099549bc12513"}, "updated": {"at": "2027-01-01T14:56:00+08:00", "by": "Claude"}}
+{"description": "GoatCounter 每日戰報、撿人模擬造訪與全站事件數（12/2–1/2，中英文合併；1/2 只到 18:14）。", "source": {"format": "csv", "kind": "file", "name": "daily.csv", "url": "/_blob/401a9682cc5ac7230eb6fa6e2cbdc6f0"}, "updated": {"at": "2027-01-02T18:14:00+08:00", "by": "Claude"}}
